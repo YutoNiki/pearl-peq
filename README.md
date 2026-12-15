@@ -26,9 +26,28 @@
 
 ## スクリーンショット / Screenshots
 
-| Top | 10-Band PEQ | Presets | DAC |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/01_top.jpg" width="200" alt="Top" /> | <img src="docs/screenshots/02_eq.jpg" width="200" alt="10-Band PEQ" /> | <img src="docs/screenshots/03_presets.jpg" width="200" alt="Presets" /> | <img src="docs/screenshots/04_dac.jpg" width="200" alt="DAC" /> |
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Top</strong><br />
+      <img src="docs/screenshots/01_top.jpg" width="260" alt="Top" />
+    </td>
+    <td align="center" width="50%">
+      <strong>10-Band PEQ</strong><br />
+      <img src="docs/screenshots/02_eq.jpg" width="260" alt="10-Band PEQ" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Presets</strong><br />
+      <img src="docs/screenshots/03_presets.jpg" width="260" alt="Presets" />
+    </td>
+    <td align="center" width="50%">
+      <strong>DAC</strong><br />
+      <img src="docs/screenshots/04_dac.jpg" width="260" alt="DAC" />
+    </td>
+  </tr>
+</table>
 
 ## ダウンロード / Download
 
