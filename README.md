@@ -9,6 +9,17 @@ Kotlin + Jetpack Compose（Material Design 3）で独自実装し、Android の 
 > - This software is provided **"AS IS"** without warranty of any kind. Use at your own risk; the author is not responsible for any device malfunction, data loss, or hearing damage.
 > - 本ソフトウェアは無保証（AS IS）で提供されます。ハードウェアの不具合や音量による聴覚への影響を含め、利用はすべて自己責任でお願いします。
 
+## スクリーンショット / Screenshots
+
+| Top | 10-Band PEQ | Presets | DAC |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01_top.jpg" width="200" alt="Top" /> | <img src="docs/screenshots/02_eq.jpg" width="200" alt="10-Band PEQ" /> | <img src="docs/screenshots/03_presets.jpg" width="200" alt="Presets" /> | <img src="docs/screenshots/04_dac.jpg" width="200" alt="DAC" /> |
+
+## ダウンロード / Download
+
+最新の APK は [Releases](https://github.com/YutoNiki/blackpearl-eq/releases/latest) からダウンロードできます。
+Android 端末で「提供元不明のアプリのインストール」を許可した上でインストールしてください。
+
 ## 主な機能 / Features
 
 - **Top 画面**
