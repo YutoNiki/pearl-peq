@@ -261,8 +261,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     </div>
     <div class="ctl"><label>外観モード</label>
       <div class="pseg" id="c-theme">
-        <button data-v="dark" class="on">ダーク（OLED黒）</button>
-        <button data-v="light">ライト（石膏白）</button>
+        <button data-v="dark" class="on">ダーク</button>
+        <button data-v="light">ライト</button>
       </div>
     </div>
     <div class="ctl"><label>表示</label>
@@ -580,7 +580,7 @@ let cfg={acc:'bronze',theme:'dark',view:'single'}, apps=[];
 function build(){
   stage.innerHTML='';apps=[];
   const list=cfg.view==='single'?[{light:cfg.theme==='light',cap:null}]
-    :[{light:false,cap:'ダーク（OLED黒）'},{light:true,cap:'ライト（石膏白）'}];
+    :[{light:false,cap:'ダーク'},{light:true,cap:'ライト'}];
   list.forEach(x=>{
     const w=document.createElement('div');w.className='pwrap';
     w.innerHTML=(x.cap?`<div class="cap">${x.cap}</div>`:'')+`<div class="phone"><div class="phone-in"></div></div>`;
