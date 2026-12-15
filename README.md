@@ -1,25 +1,34 @@
+<p align="center">
+  <img src="docs/icon.svg" width="128" height="128" alt="PearlPEQ icon" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/YutoNiki/pearl-peq/stargazers"><img src="https://img.shields.io/github/stars/YutoNiki/pearl-peq?style=social" alt="Stars" /></a>
+  <a href="https://github.com/YutoNiki/pearl-peq/network/members"><img src="https://img.shields.io/github/forks/YutoNiki/pearl-peq?style=social" alt="Forks" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4c1" alt="MIT License" /></a>
+  <a href="https://github.com/YutoNiki/pearl-peq/releases/latest"><img src="https://img.shields.io/badge/platform-Android%2010%2B-007ec6" alt="Android 10+" /></a>
+</p>
+
 # PearlPEQ
 
-**PearlPEQ** は、TRN Black Pearl（Walkplay `TE-C` / VID `0x3302`・PID `0x43E8`）向けの**非公式** Android コントロールアプリです。
-Kotlin + Jetpack Compose（Material Design 3）で独自実装し、Android の USB Host API から HID レポート（Report ID `0x4B`）を直接送受信します。
+<p align="center">
+  <a href="https://github.com/YutoNiki/pearl-peq/releases/latest"><img src="https://img.shields.io/github/v/release/YutoNiki/pearl-peq?label=release" alt="Release" /></a>
+  <a href="https://github.com/YutoNiki/pearl-peq/commits/main"><img src="https://img.shields.io/github/commits-since/YutoNiki/pearl-peq/latest" alt="Commits since latest release" /></a>
+  <a href="https://github.com/YutoNiki/pearl-peq/graphs/contributors"><img src="https://img.shields.io/github/contributors/YutoNiki/pearl-peq" alt="Contributors" /></a>
+  <a href="https://github.com/YutoNiki/pearl-peq/releases"><img src="https://img.shields.io/github/downloads/YutoNiki/pearl-peq/total" alt="Downloads" /></a>
+</p>
 
-> **Disclaimer / 免責事項**
-> - This is an **unofficial**, independent open-source project. It is **not affiliated with, endorsed by, or sponsored by TRN or Walkplay**. All product names and trademarks belong to their respective owners.
-> - 本アプリは個人が開発した**非公式**のオープンソースプロジェクトであり、**TRN および Walkplay とは一切関係ありません**。記載されている製品名・商標は各権利者に帰属します。
-> - This software is provided **"AS IS"** without warranty of any kind. Use at your own risk; the author is not responsible for any device malfunction, data loss, or hearing damage.
-> - 本ソフトウェアは無保証（AS IS）で提供されます。ハードウェアの不具合や音量による聴覚への影響を含め、利用はすべて自己責任でお願いします。
+**PearlPEQ** は、TRN Black Pearl（Walkplay `TE-C` / VID `0x3302`・PID `0x43E8`）向けの**非公式** Android コントロールアプリです。Kotlin + Jetpack Compose で独自実装し、Android の USB Host API から HID レポート（Report ID `0x4B`）を直接送受信します。
+
+<h3 align="center">
+  <a href="https://eucaly-labs.net/pearl-peq/">👉 Try the App UI Demo right now, no install needed 👈</a>
+</h3>
 
 ## スクリーンショット / Screenshots
 
 | Top | 10-Band PEQ | Presets | DAC |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/01_top.jpg" width="200" alt="Top" /> | <img src="docs/screenshots/02_eq.jpg" width="200" alt="10-Band PEQ" /> | <img src="docs/screenshots/03_presets.jpg" width="200" alt="Presets" /> | <img src="docs/screenshots/04_dac.jpg" width="200" alt="DAC" /> |
-
-## インタラクティブ UI モック / Live UI Demo
-
-ブラウザ上で 5 画面（Top・EQ・DAC 設定・プリセット・設定）の操作感を確認できます。
-
-👉 **[PearlPEQ App UI Demo を開く（GitHub Pages）](https://eucaly-labs.net/pearl-peq/)**
 
 ## ダウンロード / Download
 
@@ -47,10 +56,17 @@ Android 端末で「提供元不明のアプリのインストール」を許可
   - アクセント（ブロンズ / モノクロ / 端末アクセントカラー）
   - 言語切替（日本語 / English）
 
+## Disclaimer / 免責事項
+
+- This is an **unofficial**, independent open-source project. It is **not affiliated with, endorsed by, or sponsored by TRN or Walkplay**. All product names and trademarks belong to their respective owners.
+- 本アプリは個人が開発した**非公式**のオープンソースプロジェクトであり、**TRN および Walkplay とは一切関係ありません**。記載されている製品名・商標は各権利者に帰属します。
+- This software is provided **"AS IS"** without warranty of any kind. Use at your own risk; the author is not responsible for any device malfunction, data loss, or hearing damage.
+- 本ソフトウェアは無保証（AS IS）で提供されます。ハードウェアの不具合や音量による聴覚への影響を含め、利用はすべて自己責任でお願いします。
+
 ## 構成 / Structure
 
 - `android/` — Android アプリ本体（Kotlin + Jetpack Compose）
-- `docs/` — GitHub Pages 用インタラクティブ UI モック（`index.html`）およびスクリーンショット
+- `docs/` — GitHub Pages 用 App UI Demo（`index.html`）・アイコン・スクリーンショット
 - `mockup/` — ローカル確認用 UI モック
 
 ## License
