@@ -18,13 +18,13 @@
   <a href="https://github.com/YutoNiki/pearl-peq/releases"><img src="https://img.shields.io/github/downloads/YutoNiki/pearl-peq/total" alt="Downloads" /></a>
 </p>
 
-**PearlPEQ** は、TRN Black Pearl（Walkplay `TE-C` / VID `0x3302`・PID `0x43E8`）向けの**非公式** Android コントロールアプリです。Kotlin + Jetpack Compose で独自実装し、Android の USB Host API から HID レポート（Report ID `0x4B`）を直接送受信します。
+**PearlPEQ** is an **unofficial**, open-source Android controller app for the **TRN Black Pearl** USB DAC (Walkplay `TE-C`, VID `0x3302` / PID `0x43E8`). Built from scratch with Kotlin and Jetpack Compose, it communicates directly with the device via Android's USB Host API using HID reports (Report ID `0x4B`).
 
 <h3 align="center">
   <a href="https://eucaly-labs.net/pearl-peq/">👉 Try the App UI Demo right now, no install needed 👈</a>
 </h3>
 
-## スクリーンショット / Screenshots
+## Screenshots
 
 <table>
   <tr>
@@ -49,44 +49,45 @@
   </tr>
 </table>
 
-## ダウンロード / Download
+## Download & Install
 
-最新の APK は [Releases](https://github.com/YutoNiki/pearl-peq/releases/latest) からダウンロードできます。
-Android 端末で「提供元不明のアプリのインストール」を許可した上でインストールしてください。
+Download the latest APK from the [Releases](https://github.com/YutoNiki/pearl-peq/releases/latest) page.
 
-## 主な機能 / Features
+1. Download `PearlPEQ-v1.0.0.apk` on your Android device (Android 10+).
+2. Enable **Install unknown apps** when prompted and install the APK.
+3. Connect your TRN Black Pearl via USB-C and grant USB access permission.
 
-- **Top 画面**
-  - 再生中の曲名・アーティスト名・アルバムアートワーク表示（通知へのアクセス経由）
-  - 再生バー（経過時間・総時間・シーク対応）＋再生コントロール
-  - シグナルパス表示・現在の EQ / DAC 設定サマリー
-- **10バンド PEQ**
-  - 20Hz〜20kHz 周波数特性グラフのリアルタイム描画
-  - 10本コンソールフェーダー（ダブルタップで `0.0 dB` リセット、誤操作防止ロック付き）
-  - バンドごとの詳細設定（PK / LS / HS / LP / HP、周波数、Q、ゲイン）
-  - EQ ON / BYPASS ワンタップ比較、プリセットプルダウン切替
-- **DAC 設定**
-  - デジタルフィルター 5 種（FAST-LL / FAST-PC / SLOW-LL / SLOW-PC / NON-OS）＋インパルス応答グラフ
-  - 動作モード（Class-H / Class-AB）、出力ゲイン（Low / High）、左右バランス（-15〜+15 dB）
-- **プリセット管理**
-  - 内蔵 5 種＋マイプリセットの保存・適用・名前変更・削除
-- **設定 / Settings**
-  - テーマ（ダーク / ライト / システム連動）
-  - アクセント（ブロンズ / モノクロ / 端末アクセントカラー）
-  - 言語切替（日本語 / English）
+## Features
 
-## Disclaimer / 免責事項
+- **Now Playing (Top)**
+  - Displays current track title, artist, and album artwork (via Notification Access)
+  - Playback seek bar with elapsed/total duration and transport controls
+  - Live signal-path and EQ / DAC configuration summary
+- **10-Band Parametric EQ**
+  - Real-time 20 Hz – 20 kHz frequency response analyzer
+  - 10 console-style vertical faders with double-tap `0.0 dB` reset and accidental-touch lock
+  - Per-band detail sheet supporting `PK`, `LS`, `HS`, `LP`, and `HP` filters (Frequency, Q, Gain)
+  - One-tap **EQ ON / BYPASS** A/B comparison and quick preset dropdown
+- **DAC Settings**
+  - 5 digital filters (`FAST-LL`, `FAST-PC`, `SLOW-LL`, `SLOW-PC`, `NON-OS`) with impulse-response visualization
+  - Amp architecture (`Class-H` / `Class-AB`), output gain (`Low` / `High`), and L/R channel balance (`-15` to `+15 dB`)
+- **Preset Management**
+  - 5 built-in presets plus custom user preset creation, renaming, and deletion
+- **Settings & Personalization**
+  - Dark / Light / System theme
+  - Bronze, Monochrome, and Dynamic Color (Material You) accent palettes
+  - English and Japanese language switching
+
+## Disclaimer
 
 - This is an **unofficial**, independent open-source project. It is **not affiliated with, endorsed by, or sponsored by TRN or Walkplay**. All product names and trademarks belong to their respective owners.
-- 本アプリは個人が開発した**非公式**のオープンソースプロジェクトであり、**TRN および Walkplay とは一切関係ありません**。記載されている製品名・商標は各権利者に帰属します。
 - This software is provided **"AS IS"** without warranty of any kind. Use at your own risk; the author is not responsible for any device malfunction, data loss, or hearing damage.
-- 本ソフトウェアは無保証（AS IS）で提供されます。ハードウェアの不具合や音量による聴覚への影響を含め、利用はすべて自己責任でお願いします。
 
-## 構成 / Structure
+## Project Structure
 
-- `android/` — Android アプリ本体（Kotlin + Jetpack Compose）
-- `docs/` — GitHub Pages 用 App UI Demo（`index.html`）・アイコン・スクリーンショット
-- `mockup/` — ローカル確認用 UI モック
+- `android/` — Android application source code (Kotlin + Jetpack Compose)
+- `docs/` — Interactive Web UI Demo (`index.html`), app icon, and screenshots for GitHub Pages
+- `mockup/` — Local HTML UI prototype
 
 ## License
 

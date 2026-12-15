@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -253,25 +253,25 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 <div class="page">
   <aside class="panel">
     <h1>App UI Demo</h1>
-    <div class="ctl"><label>アクセント配色</label>
+    <div class="ctl"><label>Accent</label>
       <div class="pseg" id="c-acc">
-        <button data-v="bronze" class="on">ブロンズ（推奨）</button>
-        <button data-v="mono">モノクロ</button>
+        <button data-v="bronze" class="on">Bronze</button>
+        <button data-v="mono">Monochrome</button>
       </div>
     </div>
-    <div class="ctl"><label>外観モード</label>
+    <div class="ctl"><label>Appearance</label>
       <div class="pseg" id="c-theme">
-        <button data-v="dark" class="on">ダーク</button>
-        <button data-v="light">ライト</button>
+        <button data-v="dark" class="on">Dark</button>
+        <button data-v="light">Light</button>
       </div>
     </div>
-    <div class="ctl"><label>表示</label>
+    <div class="ctl"><label>View</label>
       <div class="pseg" id="c-view">
-        <button data-v="single" class="on">1台</button>
-        <button data-v="compare">ダーク×ライト比較</button>
+        <button data-v="single" class="on">Single</button>
+        <button data-v="compare">Dark × Light</button>
       </div>
     </div>
-    <p class="note">Top・EQ・DAC設定・プリセット・設定の5画面すべて操作できます。</p>
+    <p class="note">All 5 screens (Top, EQ, DAC, Presets, Settings) are fully interactive.</p>
     <div class="log" id="log"><span class="c">// HID TX Log (Report ID 0x4B)</span>
 </div>
   </aside>
@@ -382,7 +382,7 @@ function miniCurve(bands){let d='';for(let i=0;i<=64;i++){const f=20*1000**(i/64
 function newState(isLight=false){return {tab:'top',prevTab:'top',animDir:'',conn:true,playing:true,pos:84,dur:225,
   bands:clone(BUILTIN[4].bands),eqOn:true,sel:0,locked:false,preset:'vshape',dirty:false,
   userPresets:[],ddOpen:false,sheet:false,filter:5,mode:1,gain:0,bal:0,
-  light:isLight,mono:false,lang:'ja',toast:null};}
+  light:isLight,mono:false,lang:'en',toast:null};}
 
 class DapApp{
   constructor(root,state){this.root=root;this.S=state;this.drag=null;this.lastTap={i:-1,t:0};this.bind();this.render();}
@@ -580,7 +580,7 @@ let cfg={acc:'bronze',theme:'dark',view:'single'}, apps=[];
 function build(){
   stage.innerHTML='';apps=[];
   const list=cfg.view==='single'?[{light:cfg.theme==='light',cap:null}]
-    :[{light:false,cap:'ダーク'},{light:true,cap:'ライト'}];
+    :[{light:false,cap:'Dark'},{light:true,cap:'Light'}];
   list.forEach(x=>{
     const w=document.createElement('div');w.className='pwrap';
     w.innerHTML=(x.cap?`<div class="cap">${x.cap}</div>`:'')+`<div class="phone"><div class="phone-in"></div></div>`;
