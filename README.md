@@ -15,9 +15,15 @@ Kotlin + Jetpack Compose（Material Design 3）で独自実装し、Android の 
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/01_top.jpg" width="200" alt="Top" /> | <img src="docs/screenshots/02_eq.jpg" width="200" alt="10-Band PEQ" /> | <img src="docs/screenshots/03_presets.jpg" width="200" alt="Presets" /> | <img src="docs/screenshots/04_dac.jpg" width="200" alt="DAC" /> |
 
+## インタラクティブ UI モック / Live UI Demo
+
+ブラウザ上で 5 画面（Top・EQ・DAC 設定・プリセット・設定）の操作感を確認できます。
+
+👉 **[PearlPEQ UI Mockup を開く（GitHub Pages）](https://eucaly-labs.net/pearl-peq/)**
+
 ## ダウンロード / Download
 
-最新の APK は [Releases](https://github.com/YutoNiki/blackpearl-eq/releases/latest) からダウンロードできます。
+最新の APK は [Releases](https://github.com/YutoNiki/pearl-peq/releases/latest) からダウンロードできます。
 Android 端末で「提供元不明のアプリのインストール」を許可した上でインストールしてください。
 
 ## 主な機能 / Features
@@ -44,7 +50,8 @@ Android 端末で「提供元不明のアプリのインストール」を許可
 ## 構成 / Structure
 
 - `android/` — Android アプリ本体（Kotlin + Jetpack Compose）
-- `mockup/` — ブラウザ確認用デザインモック
+- `docs/` — GitHub Pages 用インタラクティブ UI モック（`index.html`）およびスクリーンショット
+- `mockup/` — ローカル確認用 UI モック
 
 ## License
 
