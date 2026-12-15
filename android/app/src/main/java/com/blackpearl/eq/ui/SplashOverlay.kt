@@ -99,7 +99,7 @@ half4 main(float2 fragCoord) {
 
     // Gentle radial vignette + smooth global fade-out near end of animation
     float vig = 1.0 - smoothstep(0.45, 0.95, r);
-    float tailFade = 1.0 - smoothstep(0.65, 0.98, iTime);
+    float tailFade = 1.0 - smoothstep(0.60, 0.96, iTime);
     col *= vig * tailFade;
 
     return half4(clamp(col, 0.0, 1.0), 1.0);
@@ -112,7 +112,7 @@ fun SplashOverlay() {
     LaunchedEffect(Unit) {
         progress.animateTo(
             targetValue = 1f,
-            animationSpec = tween(durationMillis = 2300, easing = LinearEasing)
+            animationSpec = tween(durationMillis = 1650, easing = LinearEasing)
         )
     }
     val p = progress.value

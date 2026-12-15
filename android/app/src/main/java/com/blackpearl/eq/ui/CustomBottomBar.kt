@@ -1,5 +1,7 @@
 package com.blackpearl.eq.ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -38,11 +41,12 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun ProtrudingBottomBar(
     currentTab: AppTab,
+    strings: AppStrings,
     onSelectTab: (AppTab) -> Unit
 ) {
-    val barHeight = 64.dp
-    val circleSize = 76.dp
-    val protrusion = 16.dp
+    val barHeight = 62.dp
+    val circleSize = 68.dp
+    val protrusion = 14.dp
 
     Box(
         modifier = Modifier
@@ -51,15 +55,14 @@ fun ProtrudingBottomBar(
             .height(barHeight + protrusion),
         contentAlignment = Alignment.BottomCenter
     ) {
-        // Bar surface
         Surface(
-            color = MaterialTheme.colorScheme.surfaceContainer,
+            color = MaterialTheme.colorScheme.background,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(barHeight)
         ) {
             Column {
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -68,30 +71,29 @@ fun ProtrudingBottomBar(
                 ) {
                     NavSideItem(
                         icon = Icons.Default.Equalizer,
-                        label = "EQ",
+                        label = strings.tabEq,
                         selected = currentTab == AppTab.EQ,
                         onClick = { onSelectTab(AppTab.EQ) },
                         modifier = Modifier.weight(1f)
                     )
                     NavSideItem(
                         icon = Icons.Default.Bookmark,
-                        label = "プリセット",
+                        label = strings.tabPresets,
                         selected = currentTab == AppTab.PRESETS,
                         onClick = { onSelectTab(AppTab.PRESETS) },
                         modifier = Modifier.weight(1f)
                     )
-                    // Center gap for protruding Top button
-                    Spacer(modifier = Modifier.width(circleSize + 6.dp))
+                    Spacer(modifier = Modifier.width(circleSize + 10.dp))
                     NavSideItem(
                         icon = Icons.Default.Tune,
-                        label = "DAC設定",
+                        label = strings.tabDac,
                         selected = currentTab == AppTab.DAC,
                         onClick = { onSelectTab(AppTab.DAC) },
                         modifier = Modifier.weight(1f)
                     )
                     NavSideItem(
                         icon = Icons.Default.Settings,
-                        label = "設定",
+                        label = strings.tabSettings,
                         selected = currentTab == AppTab.SETTINGS,
                         onClick = { onSelectTab(AppTab.SETTINGS) },
                         modifier = Modifier.weight(1f)
@@ -100,38 +102,36 @@ fun ProtrudingBottomBar(
             }
         }
 
-        // Protruding center circular "Top" button (SMBC-style)
+        // Obsidian Medallion Center Button (headphones icon only)
         val isTop = currentTab == AppTab.TOP
+        val borderColor = if (isTop) MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
+        else MaterialTheme.colorScheme.outline
         Surface(
             onClick = { onSelectTab(AppTab.TOP) },
             shape = CircleShape,
-            color = if (isTop) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.primaryContainer,
-            shadowElevation = if (isTop) 8.dp else 4.dp,
+            border = BorderStroke(1.dp, borderColor),
+            shadowElevation = if (isTop) 10.dp else 6.dp,
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .size(circleSize)
         ) {
-            val contentColor = if (isTop) MaterialTheme.colorScheme.onPrimary
-            else MaterialTheme.colorScheme.onPrimaryContainer
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier.padding(4.dp)
+            Box(
+                modifier = Modifier.background(
+                    Brush.radialGradient(
+                        colors = listOf(
+                            MaterialTheme.colorScheme.surfaceContainerHigh,
+                            MaterialTheme.colorScheme.background
+                        )
+                    )
+                ),
+                contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Default.Headphones,
                     contentDescription = "Top",
-                    tint = contentColor,
-                    modifier = Modifier.size(28.dp)
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = "Top",
-                    color = contentColor,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1
+                    tint = if (isTop) MaterialTheme.colorScheme.onPrimaryContainer
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(30.dp)
                 )
             }
         }
@@ -146,8 +146,8 @@ private fun NavSideItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val tint = if (selected) MaterialTheme.colorScheme.primary
-    else MaterialTheme.colorScheme.onSurfaceVariant
+    val tint = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
+    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
     Column(
         modifier = modifier
             .clickable(
@@ -163,14 +163,15 @@ private fun NavSideItem(
             imageVector = icon,
             contentDescription = label,
             tint = tint,
-            modifier = Modifier.size(23.dp)
+            modifier = Modifier.size(20.dp)
         )
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.height(3.dp))
         Text(
             text = label,
             color = tint,
-            fontSize = 10.5.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            fontSize = 9.5.sp,
+            letterSpacing = 0.4.sp,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

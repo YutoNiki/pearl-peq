@@ -3,509 +3,597 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Black Pearl EQ – デザインモック</title>
+<title>Black Pearl EQ – Modern Flagship DAP</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Roboto,"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;background:#d9dce3;color:#1b1d22;min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Display","Hiragino Sans","Noto Sans JP",sans-serif;background:#d6d8df;color:#1b1d22;min-height:100vh}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-/* ===== page controls ===== */
-.page{display:flex;gap:24px;padding:20px;align-items:flex-start}
-.panel{flex:0 0 330px;width:330px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 12px #0001;position:sticky;top:20px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;gap:14px}
-.panel h1{font-size:17px}
-.panel p.note{font-size:12px;color:#666;line-height:1.5}
+.page{display:flex;gap:28px;padding:20px;align-items:flex-start;justify-content:center}
+.panel{flex:0 0 300px;width:300px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 12px #0001;position:sticky;top:20px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;gap:14px}
+.panel h1{font-size:16px}
+.panel p.note{font-size:12px;color:#666;line-height:1.55}
 .ctl label{display:block;font-size:12px;color:#555;margin-bottom:6px;font-weight:600}
-.pseg{display:flex;background:#eef0f4;border-radius:10px;padding:3px}
-.pseg button{flex:1;padding:7px 4px;border-radius:8px;font-size:13px}
+.pseg{display:flex;background:#eef0f4;border-radius:10px;padding:3px;gap:2px}
+.pseg button{flex:1;padding:7px 4px;border-radius:8px;font-size:12px}
 .pseg button.on{background:#fff;box-shadow:0 1px 3px #0002;font-weight:700}
-.sw{display:flex;gap:8px;align-items:center}
-.sw>button{width:28px;height:28px;border-radius:50%;border:3px solid transparent}
-.sw>button.on{border-color:#1b1d22}
-.log{flex:1;min-height:120px;background:#11151c;color:#9fe8ff;border-radius:10px;padding:10px;font:11px/1.5 ui-monospace,Menlo,monospace;overflow:auto;white-space:pre-wrap;word-break:break-all}
-.log .c{color:#7d8899}
-.stage{flex:1;min-width:0;display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.pbtn{width:100%;padding:10px 12px;border-radius:10px;background:#111;color:#fff;font-size:12.5px;font-weight:600}
+.log{flex:1;min-height:100px;background:#0d0e11;color:#d6be96;border-radius:10px;padding:10px;font:11px/1.5 ui-monospace,Menlo,monospace;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.log .c{color:#6f7480}
+.stage{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
 .pwrap{display:flex;flex-direction:column;align-items:center;gap:10px}
-.pwrap .cap{font-size:13px;font-weight:700;color:#333;background:#fff;padding:4px 12px;border-radius:99px}
-/* ===== phone ===== */
-.phone{width:390px;height:844px;border-radius:48px;background:#000;padding:10px;box-shadow:0 20px 50px #0004}
-.phone-in{width:100%;height:100%;border-radius:40px;overflow:hidden;position:relative}
-/* ===== app (themed by CSS vars) ===== */
-.app{height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--on);position:relative;user-select:none;-webkit-user-select:none}
-.sbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600}
-.gbar{height:22px;display:flex;justify-content:center;align-items:center;background:var(--nav)}
-.gbar i{width:120px;height:4px;border-radius:2px;background:var(--on);opacity:.5}
-.top{display:flex;align-items:center;gap:10px;padding:6px 16px 10px}
-.top .dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}
-.top .dot.off{background:#888;box-shadow:none}
-.top .name{flex:1;line-height:1.25}
-.top .name b{font-size:16px;display:block}
-.top .name small{font-size:11.5px;color:var(--on2)}
-.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
-.ib:active{background:var(--surface2)}
-.ib svg,.nav svg,.btn svg{width:22px;height:22px;fill:currentColor}
-.content{flex:1;overflow-y:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
-.content::-webkit-scrollbar{display:none}
-.card{background:var(--surface);border-radius:var(--r-lg);padding:14px;border:var(--card-border)}
-.card h3{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.card h3 .sub{font-weight:400;color:var(--on2);font-size:12px;margin-left:auto}
-.row{display:flex;align-items:center;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:var(--r-pill);border:1px solid var(--outline);font-size:13px;white-space:nowrap}
-.chip svg{width:18px;height:18px;fill:currentColor}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:var(--r-pill);font-size:14px;font-weight:600}
-.btn.fill{background:var(--accent);color:var(--on-accent)}
-.btn.tonal{background:var(--accent-soft);color:var(--on-accent-soft)}
-.btn.out{border:1px solid var(--outline)}
-.btn svg{width:18px;height:18px}
-/* graph */
-.graph{display:block;width:100%;height:auto;touch-action:none}
-.graph .grid{stroke:var(--grid);stroke-width:1}
-.graph .zero{stroke:var(--on2);stroke-width:1;opacity:.5}
-.graph text{fill:var(--on2);font-size:9px}
-.graph .curve{fill:none;stroke:var(--accent);stroke-width:2.5}
-.graph .area{fill:var(--accent);opacity:.13}
-.graph .pt{fill:var(--surface2);stroke:var(--accent);stroke-width:1.5}
-.graph .pt.sel{fill:var(--accent)}
-.graph .ptn{fill:var(--on);font-size:9px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.graph .ptn.sel{fill:var(--on-accent)}
-/* band chips */
-.bands{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.bands::-webkit-scrollbar{display:none}
-.bchip{flex:0 0 auto;min-width:52px;padding:6px 8px;border-radius:var(--r-md);background:var(--surface2);text-align:center;line-height:1.2;border:1px solid transparent}
-.bchip b{display:block;font-size:13px}
-.bchip small{font-size:10.5px;color:var(--on2)}
-.bchip.on{background:var(--accent-soft);color:var(--on-accent-soft);border-color:var(--sel-border)}
-.bchip.on small{color:inherit;opacity:.85}
-/* segmented */
-.seg{display:flex;border:1px solid var(--outline);border-radius:var(--r-pill);overflow:hidden}
-.seg button{flex:1;padding:9px 4px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px}
-.seg button+button{border-left:1px solid var(--outline)}
-.seg button.on{background:var(--accent-soft);color:var(--on-accent-soft)}
-.seg button svg{width:16px;height:16px;fill:currentColor}
-/* horizontal slider */
-.hrow{display:grid;grid-template-columns:48px 30px 1fr 30px 66px;align-items:center;gap:4px;margin-top:12px}
-.hrow.dis{opacity:.35;pointer-events:none}
-.hlab{font-size:12.5px;color:var(--on2)}
-.hval{text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
-.stp{width:30px;height:30px;border-radius:50%;background:var(--surface2);font-size:17px;line-height:1}
-.htrack{position:relative;height:36px;touch-action:none;cursor:pointer}
-.htrack::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--trk);transform:translateY(-50%);background:var(--track);border-radius:var(--trk)}
-.hfill{position:absolute;top:50%;height:var(--trk);transform:translateY(-50%);background:var(--accent);border-radius:var(--trk)}
-.hthumb{position:absolute;top:50%;transform:translate(-50%,-50%)}
-/* vertical slider */
-.vgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
-.vcol{display:flex;flex-direction:column;align-items:center;gap:6px}
-.vval{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;height:14px}
-.vtrack{position:relative;width:100%;height:190px;touch-action:none;cursor:pointer}
-.vtrack::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--trk);transform:translateX(-50%);background:var(--track);border-radius:var(--trk)}
-.vfill{position:absolute;left:50%;width:var(--trk);transform:translateX(-50%);background:var(--accent);border-radius:var(--trk)}
-.vthumb{position:absolute;left:50%;transform:translate(-50%,-50%)}
-.vcol.sel .vval{color:var(--accent)}
-.vlab{font-size:10.5px;font-weight:700;padding:4px 0;width:100%;border-radius:6px;background:var(--surface2);white-space:nowrap;letter-spacing:-.3px}
-.vcol.sel .vlab{background:var(--accent-soft);color:var(--on-accent-soft)}
-.vtype{font-size:9.5px;color:var(--on2);text-align:center;white-space:nowrap}
-/* filter cards */
-.fcard{display:flex;gap:10px;align-items:center;padding:11px;border-radius:var(--r-md);border:1px solid var(--outline);margin-top:8px;text-align:left;width:100%}
-.fcard.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--sel-glow)}
-.fcard .ft{flex:1;line-height:1.35}
-.fcard .ft b{font-size:13.5px;display:block}
-.fcard.on .ft b{color:var(--accent-strong)}
-.fcard .ft small{font-size:11.5px;color:var(--on2)}
-.fcard svg.w{width:64px;height:38px;flex:0 0 auto}
-.fcard svg.w path{fill:none;stroke:var(--accent);stroke-width:1.6}
-.radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--on2);flex:0 0 auto;display:grid;place-items:center}
-.fcard.on .radio{border-color:var(--accent)}
-.fcard.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.pwrap .cap{font-size:12.5px;font-weight:700;color:#222;background:#fff;padding:4px 14px;border-radius:99px}
+
+/* ===== Phone Shell ===== */
+.phone{width:390px;height:844px;border-radius:48px;background:#000;padding:10px;box-shadow:0 24px 60px #0005}
+.phone-in{width:100%;height:100%;border-radius:40px;overflow:hidden;position:relative;background:#09090b}
+
+/* ===== Modern Flagship DAP Design System ===== */
+.dap{
+  --bg:#09090b;
+  --surf:#111114;
+  --surf2:#18181c;
+  --line:rgba(255,255,255,.075);
+  --line-hi:rgba(255,255,255,.15);
+  --txt:#f2f2f4;
+  --txt2:#8b8b93;
+  --txt3:#52525a;
+  --acc:#c9aa78;      /* Restrained warm titanium-bronze */
+  --acc-hi:#e2cba1;
+  --acc-dim:rgba(201,170,120,.14);
+  --acc-line:rgba(201,170,120,.38);
+  height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--txt);position:relative;user-select:none;-webkit-user-select:none;overflow:hidden;
+}
+.dap.light{
+  --bg:#f5f4f1;
+  --surf:#ffffff;
+  --surf2:#eceae4;
+  --line:rgba(0,0,0,.075);
+  --line-hi:rgba(0,0,0,.15);
+  --txt:#141416;
+  --txt2:#6c6b66;
+  --txt3:#9e9c95;
+  --acc:#9a7b4c;
+  --acc-hi:#7c6137;
+  --acc-dim:rgba(154,123,76,.12);
+  --acc-line:rgba(154,123,76,.35);
+}
+.dap.mono{
+  --acc:#e4e4e7;--acc-hi:#ffffff;--acc-dim:rgba(255,255,255,.10);--acc-line:rgba(255,255,255,.32);
+}
+.dap.light.mono{
+  --acc:#18181b;--acc-hi:#000000;--acc-dim:rgba(0,0,0,.08);--acc-line:rgba(0,0,0,.28);
+}
+
+.sbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:12.5px;font-weight:600;color:var(--txt2);position:relative;z-index:3}
+.gbar{height:18px;display:flex;justify-content:center;align-items:center;background:var(--bg);position:relative;z-index:3}
+.gbar i{width:116px;height:3.5px;border-radius:2px;background:var(--txt);opacity:.25}
+
+/* Top Header — ultra minimal architectural bar */
+.hdr{display:flex;align-items:center;padding:4px 16px 10px;gap:10px;border-bottom:1px solid var(--line);position:relative;z-index:3}
+.hdr .led{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);flex:0 0 auto}
+.hdr .led.off{background:var(--txt3);box-shadow:none}
+.hdr .brand{flex:1;min-width:0}
+.hdr .brand b{display:block;font-size:13px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase}
+.hdr .brand small{display:block;font-size:10px;letter-spacing:1px;color:var(--txt2);margin-top:1px}
+.hdr .sig-badge{display:flex;align-items:center;gap:6px;padding:4px 9px;border-radius:4px;border:1px solid var(--line-hi);background:var(--surf);font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.4px;color:var(--txt2)}
+.hdr .sig-bars{display:flex;align-items:flex-end;gap:1.5px;height:10px;width:11px}
+.hdr .sig-bars i{flex:1;background:var(--acc);border-radius:1px;animation:eqb 1.05s ease-in-out infinite}
+.hdr .sig-bars i:nth-child(2){animation-delay:-.3s;animation-duration:.82s}
+.hdr .sig-bars i:nth-child(3){animation-delay:-.6s;animation-duration:1.2s}
+@keyframes eqb{0%,100%{height:24%}50%{height:100%}}
+.ib{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--txt2);transition:color .15s,background .15s}
+.ib:hover{color:var(--txt);background:var(--surf2)}
+.ib svg,.bnav svg{width:19px;height:19px;fill:currentColor}
+
+/* Body & Transitions */
+.body-wrap{flex:1;min-height:0;position:relative;overflow:hidden;z-index:2}
+.scr{height:100%;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column}
+.scr::-webkit-scrollbar{display:none}
+.scr.noscroll{overflow:hidden}
+.anim-r{animation:slideR .24s cubic-bezier(.2,0,0,1)}
+.anim-l{animation:slideL .24s cubic-bezier(.2,0,0,1)}
+@keyframes slideR{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.micro{font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--txt2)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+/* ===== SCREEN 1: TOP (Flagship Now Playing) ===== */
+.top-scr{padding:14px 22px 22px;position:relative;justify-content:space-between;min-height:100%}
+.ambient{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(201,170,120,.22),rgba(70,85,120,.14) 50%,transparent 72%);filter:blur(26px);pointer-events:none}
+.dap.light .ambient{opacity:.45}
+.sig-strip{display:flex;justify-content:center;gap:8px;align-items:center;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.9px;color:var(--txt2);padding-bottom:12px}
+.sig-strip span.hi{color:var(--acc)}
+.sig-strip i{width:2px;height:2px;border-radius:50%;background:var(--txt3)}
+.art-box{width:236px;height:236px;margin:0 auto;border-radius:8px;position:relative;overflow:hidden;background:linear-gradient(145deg,#252220,#111114 55%,#1b2029);box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 0 1px var(--line-hi);display:grid;place-items:center}
+.art-box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 22%,rgba(255,245,225,.14),transparent 52%)}
+.art-box .vinyl{width:128px;height:128px;border-radius:50%;border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;position:relative}
+.art-box .vinyl::after{content:"";width:56px;height:56px;border-radius:50%;border:1px solid rgba(201,170,120,.32)}
+.art-box svg{position:absolute;width:30px;height:30px;fill:var(--acc);opacity:.85}
+.meta{margin-top:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.meta .t{font-size:19px;font-weight:600;letter-spacing:-.2px;line-height:1.25}
+.meta .a{font-size:12.5px;color:var(--txt2);margin-top:3px}
+.meta .src{font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:1px;color:var(--txt3);padding:4px 7px;border:1px solid var(--line);border-radius:4px}
+/* Precision hairline seekbar */
+.seek{margin-top:18px}
+.htrack{position:relative;height:24px;touch-action:none;cursor:pointer}
+.htrack::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);background:var(--line-hi);border-radius:2px}
+.hfill{position:absolute;top:50%;height:2px;transform:translateY(-50%);background:var(--acc);border-radius:2px}
+.hthumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:var(--acc-hi);box-shadow:0 0 0 3px var(--bg),0 0 10px var(--acc)}
+.seek-t{display:flex;justify-content:space-between;font:500 10.5px/1 ui-monospace,Menlo,monospace;color:var(--txt2);margin-top:2px}
+/* Sculptural minimal transport */
+.tctrl{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:10px}
+.tctrl .skip{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--txt2)}
+.tctrl .skip:hover{color:var(--txt)}
+.tctrl .skip svg{width:24px;height:24px;fill:currentColor}
+.tctrl .play{width:54px;height:54px;border-radius:50%;border:1px solid var(--acc-line);background:var(--surf);color:var(--txt);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.tctrl .play svg{width:26px;height:26px;fill:currentColor}
+/* Acoustic quick strip */
+.ac-strip{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ac-item{display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.ac-item b{font-size:12.5px;font-weight:600}
+.ac-toggle{padding:5px 11px;border-radius:4px;border:1px solid var(--line-hi);font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.8px;color:var(--txt2)}
+.ac-toggle.on{border-color:var(--acc-line);background:var(--acc-dim);color:var(--acc-hi)}
+
+/* ===== SCREEN 2: EQ (Precision Instrument) ===== */
+.eq-top{display:flex;align-items:center;gap:6px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.dd-wrap{position:relative}
+.dd-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:6px;border:1px solid var(--line-hi);background:var(--surf);font-size:12.5px;font-weight:600}
+.dd-btn svg{width:15px;height:15px;fill:currentColor;color:var(--txt2)}
+.dd{position:absolute;top:calc(100% + 6px);left:0;min-width:190px;background:var(--surf2);border:1px solid var(--line-hi);border-radius:10px;padding:6px 0;box-shadow:0 16px 36px rgba(0,0,0,.55);z-index:12}
+.dd .sec{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--txt3);padding:6px 14px 4px}
+.dd .div{height:1px;background:var(--line);margin:4px 0}
+.dd button{width:100%;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13px;text-align:left}
+.dd button:hover{background:var(--line)}
+.dd button.on{color:var(--acc-hi);font-weight:600}
+.dd button svg{width:15px;height:15px;fill:currentColor}
+/* Borderless OLED Analyzer */
+.eq-graph-box{padding:8px 14px 6px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--surf),var(--bg))}
+.graph{display:block;width:100%;height:auto}
+.graph .grid{stroke:var(--line);stroke-width:.8}
+.graph .zero{stroke:var(--line-hi);stroke-width:1}
+.graph text{fill:var(--txt3);font:500 8.5px ui-monospace,Menlo,monospace}
+.graph .curve{fill:none;stroke:var(--acc-hi);stroke-width:1.9;filter:drop-shadow(0 0 6px rgba(201,170,120,.35))}
+.graph .area{fill:url(#dapGrad)}
+.graph .pt{fill:var(--bg);stroke:var(--acc);stroke-width:1.3}
+.graph .pt.sel{fill:var(--acc-hi);stroke:var(--bg);stroke-width:1.5}
+/* Console Faders */
+.eq-faders-wrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 10px 8px}
+.eq-fhead{display:flex;align-items:center;padding:0 6px 8px;gap:8px}
+.vgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(10,1fr);gap:1px}
+.vcol{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0}
+.vval{font:600 9.5px/1 ui-monospace,Menlo,monospace;color:var(--txt2);height:12px}
+.vcol.sel .vval{color:var(--acc-hi)}
+.vtrack{position:relative;width:100%;flex:1;min-height:110px;touch-action:none;cursor:ns-resize}
+.vtrack::before{content:"";position:absolute;top:10px;bottom:10px;left:50%;width:2px;transform:translateX(-50%);background:var(--line-hi);border-radius:1px}
+.vtrack::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:1px;transform:translate(-50%,-50%);background:var(--line-hi)}
+.vfill{position:absolute;left:50%;width:2px;transform:translateX(-50%);background:var(--acc)}
+.vthumb{position:absolute;left:50%;transform:translate(-50%,-50%);width:22px;height:13px;border-radius:3px;background:linear-gradient(180deg,#2a2a30,#18181c 49%,#111114 51%,#1e1e23);border:1px solid var(--line-hi);box-shadow:0 3px 8px rgba(0,0,0,.55)}
+.dap.light .vthumb{background:linear-gradient(180deg,#fff,#e6e4de);box-shadow:0 2px 5px rgba(0,0,0,.15)}
+.vthumb::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1.5px;transform:translateY(-50%);background:var(--acc-hi);border-radius:1px}
+.vcol.sel .vthumb{border-color:var(--acc-line)}
+.vlab{font:600 9.5px/1 ui-monospace,Menlo,monospace;padding:5px 0;width:92%;border-radius:4px;color:var(--txt2);border:1px solid transparent;transition:all .15s}
+.vlab:hover{border-color:var(--line-hi);color:var(--txt)}
+.vcol.sel .vlab{border-color:var(--acc-line);background:var(--acc-dim);color:var(--acc-hi)}
+.vtype{font:500 8.5px/1 ui-monospace,Menlo,monospace;color:var(--txt3)}
+.dim{opacity:.3;transition:opacity .15s}
+
+/* ===== SCREEN 3: DAC (Architectural Spec Sheet) ===== */
+.sec-blk{padding:16px 18px;border-bottom:1px solid var(--line)}
+.sec-blk:last-child{border-bottom:none}
+.sec-hdr{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sec-hdr .val{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--acc-hi)}
+.imp-box{height:84px;border:1px solid var(--line);border-radius:8px;background:var(--surf);padding:8px 12px;margin-bottom:12px;display:flex;align-items:center}
+.imp-box svg{width:100%;height:100%}
+.imp-box path{fill:none;stroke:var(--acc-hi);stroke-width:1.8;filter:drop-shadow(0 0 5px rgba(201,170,120,.35))}
+.imp-box line{stroke:var(--line);stroke-width:1}
+.f-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surf)}
+.f-row{display:flex;align-items:center;gap:12px;padding:11px 12px;text-align:left;width:100%;border-bottom:1px solid var(--line);transition:background .15s}
+.f-row:last-child{border-bottom:none}
+.f-row.on{background:var(--acc-dim)}
+.f-ind{width:4px;height:24px;border-radius:2px;background:transparent;flex:0 0 auto}
+.f-row.on .f-ind{background:var(--acc)}
+.f-row .ft{flex:1;line-height:1.35}
+.f-row .ft b{display:block;font:600 12.5px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.5px}
+.f-row.on .ft b{color:var(--acc-hi)}
+.f-row .ft small{display:block;font-size:11px;color:var(--txt2);margin-top:2px}
+.seg{display:flex;border:1px solid var(--line-hi);border-radius:6px;overflow:hidden;background:var(--surf)}
+.seg button{flex:1;padding:10px 6px;font-size:12px;font-weight:600;color:var(--txt2);display:flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--acc-dim);color:var(--acc-hi)}
+.seg button svg{width:14px;height:14px;fill:currentColor}
 .bal{display:flex;align-items:center;gap:8px}
 .bal .htrack{flex:1}
-.bal b{width:16px;text-align:center}
-.balv{text-align:center;font-size:13px;color:var(--on2);margin-top:2px}
-/* presets */
-.plist{display:flex;flex-direction:column}
-.pitem{display:flex;align-items:center;gap:12px;padding:10px 4px;border-radius:var(--r-md);text-align:left;width:100%}
-.pitem+.pitem{border-top:1px solid var(--grid)}
-.pitem .pi{flex:1}
-.pitem .pi b{font-size:14px;display:block}
-.pitem .pi small{font-size:11.5px;color:var(--on2)}
-.pitem svg.mini{width:70px;height:28px}
-.pitem svg.mini path{fill:none;stroke:var(--accent);stroke-width:1.6}
-.pitem.on .pi b{color:var(--accent-strong)}
-.pitem .ib svg{width:20px;height:20px}
-/* nav */
-.nav{display:flex;background:var(--nav);border-top:var(--nav-border);padding:8px 8px 6px}
-.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--on2)}
-.nav .ico{width:60px;height:32px;border-radius:16px;display:grid;place-items:center}
-.nav button.on{color:var(--nav-on)}
-.nav button.on .ico{background:var(--nav-ind)}
-/* sheet */
-.scrim{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:5}
-.sheet{width:100%;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 18px 24px;border-top:var(--card-border)}
-.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--on2);opacity:.5;margin:0 auto 12px}
-.sheet h3{font-size:16px;margin-bottom:12px;display:flex;align-items:center}
+.bal b{font:600 11px ui-monospace,Menlo,monospace;color:var(--txt2);width:14px;text-align:center}
+.stp{width:28px;height:28px;border-radius:6px;border:1px solid var(--line-hi);background:var(--surf);font-size:15px;color:var(--txt2)}
+.stp:hover{color:var(--txt)}
+
+/* ===== SCREEN 4 & 5: PRESETS & SETTINGS ===== */
+.p-btn{width:100%;padding:12px;border-radius:8px;border:1px solid var(--acc-line);background:var(--acc-dim);color:var(--acc-hi);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.p-btn svg{width:17px;height:17px;fill:currentColor}
+.p-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.p-row:last-child{border-bottom:none}
+.p-row .pi{flex:1;text-align:left}
+.p-row .pi b{display:block;font-size:13.5px;font-weight:600}
+.p-row.on .pi b{color:var(--acc-hi)}
+.p-row .pi small{display:block;font-size:11.5px;color:var(--txt2);margin-top:2px}
+.p-row svg.mini{width:64px;height:24px}
+.p-row svg.mini path{fill:none;stroke:var(--acc);stroke-width:1.6}
+
+/* ===== Bottom Navigation (Refined Architectural Bar + Medallion) ===== */
+.bnav-wrap{position:relative;height:76px;display:flex;align-items:flex-end;z-index:4}
+.bnav{width:100%;height:62px;background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center}
+.bnav .side{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:500;letter-spacing:.4px;color:var(--txt3);transition:color .15s}
+.bnav .side.on{color:var(--acc-hi);font-weight:600}
+.bnav .gap{width:78px;flex:0 0 78px}
+.medallion{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 28%,var(--surf2),var(--bg) 75%);border:1px solid var(--line-hi);color:var(--txt2);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.55);transition:all .2s}
+.medallion.on{border-color:var(--acc-line);color:var(--acc-hi);box-shadow:0 8px 24px rgba(0,0,0,.65),0 0 18px var(--acc-dim)}
+.medallion svg{width:29px;height:29px;fill:currentColor}
+
+/* Sheet & Empty & Toast */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);display:flex;align-items:flex-end;z-index:20}
+.sheet{width:100%;background:var(--surf);border-top:1px solid var(--line-hi);border-radius:20px 20px 0 0;padding:10px 18px 24px}
+.sheet .grab{width:34px;height:3px;border-radius:2px;background:var(--txt3);margin:0 auto 12px}
+.sheet h3{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center}
 .sheet h3 .ib{margin-left:auto}
-.mitem{display:flex;gap:14px;align-items:center;width:100%;padding:14px 6px;font-size:15px;text-align:left}
-.mitem svg{width:22px;height:22px;fill:currentColor}
-.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;color:var(--on2)}
-.empty svg{width:72px;height:72px;fill:var(--accent);opacity:.8}
-.empty b{color:var(--on);font-size:17px}
-.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--on);color:var(--bg);padding:9px 16px;border-radius:var(--r-md);font-size:13px;z-index:6;white-space:nowrap;animation:fade 1.6s forwards}
-@keyframes fade{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
-/* ===== theme: official ===== */
-.t-official{--r-lg:12px;--r-md:8px;--r-pill:8px;--trk:4px;--card-border:1px solid #232c3a;--nav-border:1px solid #232c3a;--sel-glow:0 0 0 1px var(--accent),0 0 14px #1ec8f033}
-.t-official .hthumb,.t-official .vthumb{width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #1ec8f033,0 0 10px #1ec8f099}
-.t-official .top .name b{color:var(--accent);letter-spacing:.5px}
-.t-official .card h3::before{content:"";width:3px;height:14px;background:var(--accent);border-radius:2px}
-.t-official .seg button.on{background:var(--accent);color:var(--on-accent)}
-.t-official .nav .ico{height:28px}
-.t-official .nav button.on .ico{background:none}
-.t-official .nav button.on{text-shadow:0 0 10px #1ec8f088}
-.t-official .bchip{border-color:#2a3442}
-/* ===== theme: material ===== */
-.t-material{--r-lg:24px;--r-md:16px;--r-pill:999px;--trk:14px;--card-border:none;--nav-border:none;--sel-glow:none}
-.t-material .hthumb{width:4px;height:34px;border-radius:2px;background:var(--accent);box-shadow:0 0 0 4px var(--surface)}
-.t-material .vthumb{width:30px;height:4px;border-radius:2px;background:var(--accent);box-shadow:0 0 0 4px var(--surface)}
-.t-material .vtrack::before,.t-material .vfill{width:12px}
-.t-material .bchip{border-radius:12px}
-.t-material .fcard{border-color:transparent;background:var(--surface2)}
-.t-material .fcard.on{background:var(--accent-soft);border-color:transparent}
-.t-material .chip{background:var(--surface2);border-color:transparent}
+.bands{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+.bands::-webkit-scrollbar{display:none}
+.bchip{flex:0 0 auto;padding:6px 10px;border-radius:5px;border:1px solid var(--line);background:var(--bg);font:600 11px ui-monospace,Menlo,monospace;color:var(--txt2)}
+.bchip.on{border-color:var(--acc-line);background:var(--acc-dim);color:var(--acc-hi)}
+.hrow{display:grid;grid-template-columns:46px 28px 1fr 28px 66px;align-items:center;gap:5px;margin-top:12px}
+.hrow.dis{opacity:.3;pointer-events:none}
+.hlab{font-size:11.5px;color:var(--txt2)}
+.hval{text-align:right;font:600 12.5px ui-monospace,Menlo,monospace;color:var(--txt)}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:32px;color:var(--txt2)}
+.empty svg{width:48px;height:48px;fill:var(--acc)}
+.empty b{color:var(--txt);font-size:15px}
+.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--surf2);border:1px solid var(--line-hi);color:var(--txt);padding:8px 16px;border-radius:8px;font-size:12px;z-index:25;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
 <div class="page">
   <aside class="panel">
-    <h1>Black Pearl EQ デザインモック</h1>
-    <div class="ctl" id="c-view"><label>表示</label><div class="pseg">
-      <button data-v="single" class="on">1台（切替）</button><button data-v="compare">4パターン比較</button></div></div>
-    <div class="ctl" id="c-theme"><label>テーマ</label><div class="pseg">
-      <button data-v="official" class="on">公式サイト風</button><button data-v="material">Android標準風</button></div></div>
-    <div class="ctl" id="c-eq"><label>EQ操作方式</label><div class="pseg">
-      <button data-v="graph" class="on">A: グラフ＋詳細</button><button data-v="sliders">B: 10本スライダー</button></div></div>
-    <div class="ctl" id="c-seed"><label>壁紙カラー（Android標準風のみ）</label><div class="sw">
-      <button data-v="220" style="background:#4a6fb5" class="on"></button>
-      <button data-v="145" style="background:#4f8f5c"></button>
-      <button data-v="330" style="background:#b5577f"></button>
-      <button data-v="30" style="background:#b8783c"></button>
-      <span style="flex:1"></span>
-      <div class="pseg" id="c-dark" style="width:120px"><button data-v="light">ライト</button><button data-v="dark" class="on">ダーク</button></div>
-    </div></div>
-    <p class="note">モック内の操作はすべて動きます（グラフの点をドラッグ、スライダー、プリセット保存など）。下のログは、実機ならDACへ送るHIDコマンドを解析済みプロトコルで計算したものです。</p>
-    <div class="log" id="log"><span class="c">// HID送信ログ（Report ID 0x4B）</span>
+    <h1>Modern Flagship DAP</h1>
+    <div class="ctl"><label>アクセント配色</label>
+      <div class="pseg" id="c-acc">
+        <button data-v="bronze" class="on">ブロンズ（推奨）</button>
+        <button data-v="mono">モノクロ</button>
+      </div>
+    </div>
+    <div class="ctl"><label>外観モード</label>
+      <div class="pseg" id="c-theme">
+        <button data-v="dark" class="on">ダーク（OLED黒）</button>
+        <button data-v="light">ライト（石膏白）</button>
+      </div>
+    </div>
+    <div class="ctl"><label>表示</label>
+      <div class="pseg" id="c-view">
+        <button data-v="single" class="on">1台</button>
+        <button data-v="compare">ダーク×ライト比較</button>
+      </div>
+    </div>
+    <p class="note">40万円クラスのフラッグシップDAP（Astell&amp;Kern / Sony Signature / B&amp;O 等）を意識し、過度な装飾やカード枠を削ぎ落とした静かな高級感を目指しました。<br><br>Top・EQ・DAC設定・プリセット・設定の5画面すべて操作できます。</p>
+    <div class="log" id="log"><span class="c">// HID TX Log (Report ID 0x4B)</span>
 </div>
   </aside>
   <div class="stage" id="stage"></div>
 </div>
 <script>
-/* ================= DSP / protocol ================= */
-const FS = 96000;
-const TYPES = {1:'LS',2:'PK',3:'HS',4:'LP',5:'HP'};
-const TYPE_ORDER = [2,1,3,4,5];
-const DEF_F = [31,62,125,250,500,1000,2000,4000,8000,16000];
+const FS=96000, TYPES={1:'LS',2:'PK',3:'HS',4:'LP',5:'HP'}, TYPE_ORDER=[2,1,3,4,5];
+const DEF_F=[31,62,125,250,500,1000,2000,4000,8000,16000];
+const TAB_IDX={eq:0,presets:1,top:2,dac:3,settings:4};
 function coeffs(b){
-  const A=Math.pow(10,b.g/40), w=2*Math.PI*b.f/FS, cs=Math.cos(w), sn=Math.sin(w), al=sn/(2*b.q);
+  const A=10**(b.g/40),w=2*Math.PI*b.f/FS,cs=Math.cos(w),sn=Math.sin(w),al=sn/(2*b.q);
   let b0,b1,b2,a0,a1,a2;
   if(b.t===2){b0=1+al*A;b1=-2*cs;b2=1-al*A;a0=1+al/A;a1=-2*cs;a2=1-al/A;}
   else if(b.t===1){const s=2*Math.sqrt(A)*al;b0=A*((A+1)-(A-1)*cs+s);b1=2*A*((A-1)-(A+1)*cs);b2=A*((A+1)-(A-1)*cs-s);a0=(A+1)+(A-1)*cs+s;a1=-2*((A-1)+(A+1)*cs);a2=(A+1)+(A-1)*cs-s;}
   else if(b.t===3){const s=2*Math.sqrt(A)*al;b0=A*((A+1)+(A-1)*cs+s);b1=-2*A*((A-1)+(A+1)*cs);b2=A*((A+1)+(A-1)*cs-s);a0=(A+1)-(A-1)*cs+s;a1=2*((A-1)-(A+1)*cs);a2=(A+1)-(A-1)*cs-s;}
   else if(b.t===4){b0=(1-cs)/2;b1=1-cs;b2=(1-cs)/2;a0=1+al;a1=-2*cs;a2=1-al;}
-  else {b0=(1+cs)/2;b1=-(1+cs);b2=(1+cs)/2;a0=1+al;a1=-2*cs;a2=1-al;}
+  else{b0=(1+cs)/2;b1=-(1+cs);b2=(1+cs)/2;a0=1+al;a1=-2*cs;a2=1-al;}
   return [b0/a0,b1/a0,b2/a0,a1/a0,a2/a0];
 }
-function magDb(c,f){
-  const w=2*Math.PI*f/FS,c1=Math.cos(w),c2=Math.cos(2*w),s1=Math.sin(w),s2=Math.sin(2*w);
-  const nr=c[0]+c[1]*c1+c[2]*c2, ni=-(c[1]*s1+c[2]*s2), dr=1+c[3]*c1+c[4]*c2, di=-(c[3]*s1+c[4]*s2);
-  return 10*Math.log10((nr*nr+ni*ni)/(dr*dr+di*di));
-}
+function magDb(c,f){const w=2*Math.PI*f/FS,c1=Math.cos(w),c2=Math.cos(2*w),s1=Math.sin(w),s2=Math.sin(2*w);
+  const nr=c[0]+c[1]*c1+c[2]*c2,ni=-(c[1]*s1+c[2]*s2),dr=1+c[3]*c1+c[4]*c2,di=-(c[3]*s1+c[4]*s2);
+  return 10*Math.log10((nr*nr+ni*ni)/(dr*dr+di*di));}
 function totalDb(bands,f){let s=0;for(const b of bands){if(b.t===2&&b.g===0)continue;s+=magDb(coeffs(b),f);}return s;}
-const i32=n=>{n=Math.max(-2147483648,Math.min(2147483647,Math.round(n)));return [n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];};
-const u16=n=>{n=Math.round(n)&0xffff;return [n&255,n>>8];};
-function bandCmd(i,b){
-  const c=coeffs(b), out=[1,9,0x18,0,i,0,0];
-  [c[0],c[1],c[2],-c[3],-c[4]].forEach(v=>out.push(...i32(v*1073741824)));
-  out.push(...u16(b.f),...u16(b.q*256),...u16(b.g*256),b.t,0,0);
-  return out;
-}
-const hex=a=>a.map(x=>x.toString(16).padStart(2,'0')).join(' ');
 const logEl=document.getElementById('log');
-function log(tag,label,bytes){
-  logEl.insertAdjacentHTML('beforeend',`<span class="c">// ${tag}${label}</span>\n${bytes?hex(bytes)+'\n':''}`);
-  logEl.scrollTop=logEl.scrollHeight;
-}
+function log(t){logEl.insertAdjacentHTML('beforeend',`<span class="c">// ${t}</span>\n`);logEl.scrollTop=logEl.scrollHeight;}
 
-/* ================= data ================= */
 const FILTERS=[
- {n:'FAST-LL',d:'低遅延フィルタ。厚みと力強さのある暖かい音。ボーカルやスローテンポの曲に。',k:'min',s:1},
- {n:'FAST-PC',d:'位相補償フィルタ。自然な音の再現。テンポの速い、激しい曲に。',k:'lin',s:1},
- {n:'SLOW-LL',d:'緩やかな低遅延フィルタ。音場と解像感が向上。交響曲などに。',k:'min',s:2.4},
- {n:'SLOW-PC',d:'緩やかな位相補償フィルタ。クリアで自然、モニター的な音。',k:'lin',s:2.4},
- {n:'NON-OS',d:'非オーバーサンプリング。信号本来の特性をそのまま保持。',k:'nos',s:1},
+ {n:'FAST-LL',k:'min',s:1},{n:'FAST-PC',k:'lin',s:1},{n:'SLOW-LL',k:'min',s:2.4},{n:'SLOW-PC',k:'lin',s:2.4},{n:'NON-OS',k:'nos',s:1}
 ];
-const mk=(gs,extra={})=>DEF_F.map((f,i)=>({f,q:.75,g:gs[i]||0,t:2,...(extra[i]||{})}));
+const mk=(gs,ex={})=>DEF_F.map((f,i)=>({f,q:.75,g:gs[i]||0,t:2,...(ex[i]||{})}));
 const BUILTIN=[
- {id:'flat',name:'Flat',desc:'すべて0 dB',bands:mk([])},
- {id:'bass',name:'Bass Boost',desc:'低域を強調',bands:mk([0,0,0,0,0,0,0,0,0,0],{0:{t:1,f:80,q:.7,g:6}})},
- {id:'vocal',name:'Vocal',desc:'中域を前に',bands:mk([-2,-1,0,1,2,3,2.5,1,0,-1])},
- {id:'bright',name:'Bright',desc:'高域を明るく',bands:mk([0,0,0,0,0,0,1,2,0,0],{8:{t:3,f:6000,q:.7,g:4}})},
- {id:'v',name:'V-Shape',desc:'ドンシャリ',bands:mk([5,4,2,0,-2,-2,0,2,4,4])},
+ {id:'flat',name:'Flat',bands:mk([])},
+ {id:'bass',name:'Bass Boost',bands:mk([0,0,0,0,0,0,0,0,0,0],{0:{t:1,f:80,q:.7,g:6}})},
+ {id:'vocal',name:'Vocal',bands:mk([-2,-1,0,1,2,3,2.5,1,0,-1])},
+ {id:'bright',name:'Bright',bands:mk([0,0,0,0,0,0,1,2,0,0],{8:{t:3,f:6000,q:.7,g:4}})},
+ {id:'vshape',name:'V-Shape',bands:mk([5,4,2,0,-2,-2,0,2,4,4])},
 ];
 const clone=o=>JSON.parse(JSON.stringify(o));
-const loadUser=()=>{try{return JSON.parse(localStorage.getItem('bp_user')||'[]')}catch(e){return[]}};
-const saveUser=u=>localStorage.setItem('bp_user',JSON.stringify(u));
-function newState(){return {tab:'eq',sel:0,bands:clone(BUILTIN[0].bands),preset:'flat',dirty:false,filter:5,mode:1,gain:0,bal:0,conn:true,sheet:null,toast:null};}
-
-/* ================= icons ================= */
 const P={
  eq:'M10 20h4V4h-4v16zm-6 0h4v-8H4v8zM16 9v11h4V9h-4z',
  tune:'M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z',
  lib:'M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z',
- usb:'M15 7v4h1v2h-3V5h2l-3-4-3 4h2v8H8v-2.07c.7-.37 1.2-1.08 1.2-1.93 0-1.21-.99-2.2-2.2-2.2S4.8 7.79 4.8 9c0 .85.5 1.56 1.2 1.93V13c0 1.11.89 2 2 2h3v3.05c-.71.37-1.2 1.1-1.2 1.95 0 1.22.99 2.2 2.2 2.2s2.2-.98 2.2-2.2c0-.85-.49-1.58-1.2-1.95V15h3c1.11 0 2-.89 2-2v-2h1V7h-4z',
+ hp:'M12 3a9 9 0 00-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1c0-3.87 3.13-7 7-7s7 3.13 7 7v1h-4v8h4c1.1 0 2-.9 2-2v-7a9 9 0 00-9-9z',
+ set:'M19.14 12.94a7.43 7.43 0 00.05-.94c0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96a7.04 7.04 0 00-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84a.48.48 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.48.48 0 00.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z',
  pow:'M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z',
- more:'M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
+ usb:'M15 7v4h1v2h-3V5h2l-3-4-3 4h2v8H8v-2.07c.7-.37 1.2-1.08 1.2-1.93 0-1.21-.99-2.2-2.2-2.2S4.8 7.79 4.8 9c0 .85.5 1.56 1.2 1.93V13c0 1.11.89 2 2 2h3v3.05c-.71.37-1.2 1.1-1.2 1.95 0 1.22.99 2.2 2.2 2.2s2.2-.98 2.2-2.2c0-.85-.49-1.58-1.2-1.95V15h3c1.11 0 2-.89 2-2v-2h1V7h-4z',
  save:'M17 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z',
  reset:'M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z',
  check:'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
  close:'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
  down:'M7 10l5 5 5-5z',
- edit:'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z',
+ lock:'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z',
+ unlock:'M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z',
+ play:'M8 5v14l11-7z',pause:'M6 19h4V5H6v14zm8-14v14h4V5h-4z',
+ prev:'M6 6h2v12H6zm3.5 6l8.5 6V6z',next:'M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z',
+ note:'M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z',
  del:'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z',
 };
-const ic=(k)=>`<svg viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
-
-/* ================= theme ================= */
-function themeVars(o){
-  if(o.theme==='official') return {bg:'#11151c',surface:'#181e27',surface2:'#212935',on:'#e6edf5',on2:'#8693a5',accent:'#1ec8f0','accent-strong':'#4fd8f7','on-accent':'#04212b','accent-soft':'rgba(30,200,240,.13)','on-accent-soft':'#7fe3ff',outline:'#2a3646',grid:'#222b37',track:'#2c3644','sel-border':'#1ec8f0',nav:'#141920','nav-on':'#1ec8f0','nav-ind':'transparent'};
-  const h=o.seed;
-  if(o.dark) return {bg:`hsl(${h} 14% 8%)`,surface:`hsl(${h} 16% 12%)`,surface2:`hsl(${h} 15% 18%)`,on:`hsl(${h} 25% 92%)`,on2:`hsl(${h} 10% 68%)`,accent:`hsl(${h} 65% 78%)`,'accent-strong':`hsl(${h} 70% 82%)`,'on-accent':`hsl(${h} 60% 16%)`,'accent-soft':`hsl(${h} 30% 26%)`,'on-accent-soft':`hsl(${h} 70% 90%)`,outline:`hsl(${h} 8% 36%)`,grid:`hsl(${h} 10% 20%)`,track:`hsl(${h} 25% 25%)`,'sel-border':'transparent',nav:`hsl(${h} 16% 11%)`,'nav-on':`hsl(${h} 25% 92%)`,'nav-ind':`hsl(${h} 30% 28%)`};
-  return {bg:`hsl(${h} 35% 98%)`,surface:`hsl(${h} 35% 94.5%)`,surface2:`hsl(${h} 25% 89%)`,on:`hsl(${h} 20% 12%)`,on2:`hsl(${h} 10% 40%)`,accent:`hsl(${h} 50% 40%)`,'accent-strong':`hsl(${h} 55% 35%)`,'on-accent':'#fff','accent-soft':`hsl(${h} 60% 87%)`,'on-accent-soft':`hsl(${h} 60% 15%)`,outline:`hsl(${h} 10% 72%)`,grid:`hsl(${h} 15% 87%)`,track:`hsl(${h} 40% 84%)`,'sel-border':'transparent',nav:`hsl(${h} 30% 93%)`,'nav-on':`hsl(${h} 20% 12%)`,'nav-ind':`hsl(${h} 60% 85%)`};
-}
-
-/* ================= helpers ================= */
+const ic=k=>`<svg viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
 const fmtF=f=>f>=1000?(+(f/1000).toFixed(f%1000?1:0))+'k':String(f);
-const fmtG=g=>(g>0?'+':'')+g.toFixed(1);
+const fmtG=g=>(Math.abs(g)<.05?0:g)>0?'+'+g.toFixed(1):(Math.abs(g)<.05?0:g).toFixed(1);
+const fmtT=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const MAP={
-  f:{to:r=>20*Math.pow(1000,r),from:v=>Math.log10(v/20)/3,round:v=>v<1000?Math.round(v):Math.round(v/10)*10,step:(v,d)=>v*Math.pow(2,d/12),fmt:v=>fmtF(v)+' Hz'},
-  q:{to:r=>0.1*Math.pow(100,r),from:v=>Math.log10(v/0.1)/2,round:v=>Math.round(v*100)/100,step:(v,d)=>v+d*0.05,fmt:v=>v.toFixed(2)},
-  g:{to:r=>-10+20*r,from:v=>(v+10)/20,round:v=>Math.round(v*10)/10,step:(v,d)=>v+d*0.5,fmt:v=>fmtG(v)+' dB',bi:true},
-  bal:{to:r=>-15+30*r,from:v=>(v+15)/30,round:v=>Math.round(v),step:(v,d)=>v+d,fmt:v=>String(v),bi:true},
+ f:{to:r=>20*1000**r,from:v=>Math.log10(v/20)/3,round:v=>v<1000?Math.round(v):Math.round(v/10)*10,step:(v,d)=>v*2**(d/12),fmt:v=>fmtF(v)+' Hz'},
+ q:{to:r=>.1*100**r,from:v=>Math.log10(v/.1)/2,round:v=>Math.round(v*100)/100,step:(v,d)=>v+d*.05,fmt:v=>v.toFixed(2)},
+ g:{to:r=>-10+20*r,from:v=>(v+10)/20,round:v=>Math.round(v*10)/10,step:(v,d)=>v+d*.5,fmt:v=>fmtG(v)+' dB',bi:true},
 };
-const LIM={f:[20,20000],q:[0.1,10],g:[-10,10],bal:[-15,15]};
-function waveD(k,s){ // mini impulse response sketch
-  let d='';const W=64,H=38,mid=H/2;
+const LIM={f:[20,20000],q:[.1,10],g:[-10,10]};
+const I18N={
+ ja:{conn:'接続中',disconn:'未接続',tabEq:'EQ',tabPresets:'プリセット',tabDac:'DAC',tabSettings:'設定',
+  eqTitle:'EQUALIZER',filter:'FILTER',mode:'AMP',gain:'GAIN',myPresets:'マイプリセット',builtInPresets:'内蔵プリセット',
+  custom:'カスタム',edited:' *',tapDetail:'周波数タップで詳細',locked:'ロック中',bandDetail:n=>`BAND ${n} パラメータ`,freq:'周波数',
+  dacFilterTitle:'DIGITAL FILTER',dacModeTitle:'AMP ARCHITECTURE',outGainTitle:'OUTPUT GAIN',balTitle:'CHANNEL BALANCE',
+  balCenter:'L 0.0  ·  R 0.0 dB',balL:v=>`L 0.0  ·  R ${v}.0 dB`,balR:v=>`L -${v}.0  ·  R 0.0 dB`,
+  saveCurrent:'現在のEQを保存',count:n=>`${n}件`,noPresets:'保存されたプリセットはありません',
+  appearance:'外観・テーマ',darkMode:'テーマ',light:'ライト',dark:'ダーク',palette:'アクセント',palBronze:'ブロンズ',palMono:'モノクロ',langTitle:'言語 / LANGUAGE',
+  noDac:'DAC未接続',noDacSub:'TRN Black Pearl を USB-C で接続すると自動で認識します',rescan:'USBデバイスを再検索',
+  tFlat:'フラットに戻しました',tSaved:n=>`「${n}」を保存しました`,tApplied:n=>`「${n}」を適用`,tDel:'削除しました',tConn:'接続しました',tDisconn:'接続を解除しました',promptName:'プリセット名',
+  fDesc:['低遅延・厚みと温かみのあるボーカル向き','位相補償・自然な再現と締まったリズム','緩やかな低遅延・広がりのある音場','緩やかな位相補償・クリアでモニター調','非オーバーサンプリング・原音忠実'],
+  pDesc:{flat:'すべて 0.0 dB',bass:'低域ブースト',vocal:'中域をクリアに',bright:'高域に艶を足す',vshape:'低域・高域を強調',user:'マイプリセット'}},
+ en:{conn:'CONNECTED',disconn:'DISCONNECTED',tabEq:'EQ',tabPresets:'Presets',tabDac:'DAC',tabSettings:'Settings',
+  eqTitle:'EQUALIZER',filter:'FILTER',mode:'AMP',gain:'GAIN',myPresets:'MY PRESETS',builtInPresets:'BUILT-IN',
+  custom:'Custom',edited:' *',tapDetail:'Tap freq to edit',locked:'Locked',bandDetail:n=>`BAND ${n} PARAMETERS`,freq:'Freq',
+  dacFilterTitle:'DIGITAL FILTER',dacModeTitle:'AMP ARCHITECTURE',outGainTitle:'OUTPUT GAIN',balTitle:'CHANNEL BALANCE',
+  balCenter:'L 0.0  ·  R 0.0 dB',balL:v=>`L 0.0  ·  R ${v}.0 dB`,balR:v=>`L -${v}.0  ·  R 0.0 dB`,
+  saveCurrent:'Save Current EQ',count:n=>`${n}`,noPresets:'No saved presets yet',
+  appearance:'APPEARANCE',darkMode:'Theme',light:'Light',dark:'Dark',palette:'Accent',palBronze:'Bronze',palMono:'Monochrome',langTitle:'LANGUAGE / 言語',
+  noDac:'No DAC Connected',noDacSub:'Connect TRN Black Pearl via USB-C to detect automatically',rescan:'Rescan USB',
+  tFlat:'Reset to Flat',tSaved:n=>`Saved "${n}"`,tApplied:n=>`Applied "${n}"`,tDel:'Deleted',tConn:'Connected',tDisconn:'Disconnected',promptName:'Preset name',
+  fDesc:['Low-latency · Warm, full-bodied vocals','Phase-compensated · Tight natural rhythm','Slow low-latency · Expansive soundstage','Slow phase-compensated · Neutral monitor','Non-oversampling · Pure original signal'],
+  pDesc:{flat:'All bands 0.0 dB',bass:'Sub-bass warmth',vocal:'Forward presence',bright:'Airy treble detail',vshape:'Dynamic Lows & Highs',user:'User preset'}}
+};
+
+function waveD(k,sc,W=300,H=68){
+  let d='';const m=H/2+6;
   for(let x=0;x<=W;x++){
-    let t,y;
-    if(k==='nos'){t=(x-30)/7;y=Math.exp(-t*t)*0.9-0.08*Math.exp(-(((x-44)/5)**2));}
-    else if(k==='lin'){t=(x-32)/(2.2*s);y=t===0?1:Math.sin(Math.PI*t)/(Math.PI*t);y*=Math.exp(-Math.abs(x-32)/(9*s));}
-    else{t=(x-12)/(2.2*s);y=x<12?Math.exp(-(((x-12)/3)**2)):(t===0?1:Math.sin(Math.PI*t)/(Math.PI*t))*Math.exp(-(x-12)/(10*s));}
-    d+=(x?'L':'M')+x+','+(mid-y*15).toFixed(1);
+    const nx=x/W*64;let t,y;
+    if(k==='nos'){t=(nx-28)/7;y=Math.exp(-t*t)*.92-.08*Math.exp(-(((nx-42)/5)**2));}
+    else if(k==='lin'){t=(nx-32)/(2.2*sc);y=t===0?1:Math.sin(Math.PI*t)/(Math.PI*t);y*=Math.exp(-Math.abs(nx-32)/(9.5*sc));}
+    else{t=(nx-12)/(2.2*sc);y=nx<12?Math.exp(-(((nx-12)/3)**2)):(t===0?1:Math.sin(Math.PI*t)/(Math.PI*t))*Math.exp(-(nx-12)/(10.5*sc));}
+    d+=(x?'L':'M')+x+','+(m-y*(H*.56)).toFixed(1);
   }
   return d;
 }
-function miniCurve(bands){let d='';for(let i=0;i<=70;i++){const f=20*Math.pow(1000,i/70);const y=14-totalDb(bands,f)*1.1;d+=(i?'L':'M')+i+','+clamp(y,1,27).toFixed(1);}return d;}
+function miniCurve(bands){let d='';for(let i=0;i<=64;i++){const f=20*1000**(i/64);const y=12-totalDb(bands,f)*1.0;d+=(i?'L':'M')+i+','+clamp(y,1,23).toFixed(1);}return d;}
 
-/* ================= App ================= */
-class App{
-  constructor(root,opts,tag,state){this.root=root;this.o=opts;this.tag=tag?`[${tag}] `:'';this.s=state||newState();this.drag=null;this.bind();this.render();}
-  setOpts(o){this.o=o;this.render();}
-  bind(){
-    const r=this.root;
-    r.addEventListener('pointerdown',e=>this.down(e));
-    r.addEventListener('pointermove',e=>{if(this.drag)this.move(e)});
-    r.addEventListener('pointerup',e=>this.up(e));
-    r.addEventListener('pointercancel',e=>this.up(e));
-    r.addEventListener('click',e=>this.click(e));
-  }
-  /* ---- sending (mock) ---- */
-  sendBand(i){
-    const b=this.s.bands[i];
-    log(this.tag,`バンド${i+1} ${TYPES[b.t]} ${b.f}Hz Q${b.q.toFixed(2)} ${fmtG(b.g)}dB`,bandCmd(i,b));
-    log(this.tag,'（実機では他9バンドも同時送信）→ 適用',[1,10,4,0,0,0xff,0xff]);
-  }
-  sendAll(label){this.s.bands.forEach((b,i)=>log(this.tag,i?`バンド${i+1}`:label+' バンド1',bandCmd(i,b)));log(this.tag,'適用',[1,10,4,0,0,0xff,0xff]);}
-  sendBal(){const v=this.s.bal;const L=v>0?-v:0,R=v<0?v:0;log(this.tag,`バランス ${v} → L${L}dB R${R}dB`,[1,0x16,4,0,0,L&255,0]);log(this.tag,'',[1,0x16,4,1,0,R&255,0]);}
-  toast(t){this.s.toast=t;clearTimeout(this._tt);this._tt=setTimeout(()=>{this.s.toast=null;this.render()},1600);}
-  markDirty(){this.s.dirty=true;}
-  /* ---- pointer ---- */
-  down(e){
-    const el=e.target.closest('[data-drag]');if(!el)return;
-    const k=el.dataset.drag;
-    if(k==='graph'){
-      const svg=el,rc=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
-      const x=(e.clientX-rc.left)/rc.width*vb.width,y=(e.clientY-rc.top)/rc.height*vb.height;
-      let best=-1,bd=1e9;this.s.bands.forEach((b,i)=>{const p=this.ptPos(b);const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i;}});
-      if(bd>36){return;}
-      this.s.sel=best;this.drag={k,sel:'svg[data-drag="graph"]',band:best};
-    }else if(k==='v'){const i=+el.dataset.band;this.s.sel=i;this.drag={k,sel:`[data-drag="v"][data-band="${i}"]`,band:i};}
-    else{this.drag={k,key:el.dataset.key,sel:`[data-drag="h"][data-key="${el.dataset.key}"]`};}
-    e.preventDefault();this.root.setPointerCapture(e.pointerId);this.drag.moved=false;this.move(e);
-  }
-  move(e){
-    const d=this.drag,el=this.root.querySelector(d.sel);if(!el)return;
-    const rc=el.getBoundingClientRect();d.moved=true;
-    if(d.k==='graph'){
-      const vb=el.viewBox.baseVal,G=this.G;
-      const x=(e.clientX-rc.left)/rc.width*vb.width,y=(e.clientY-rc.top)/rc.height*vb.height;
-      const b=this.s.bands[d.band];
-      b.f=MAP.f.round(clamp(20*Math.pow(1000,x/G.W),20,20000));
-      if(b.t<=3)b.g=clamp(Math.round((15-(y-G.T)/G.H*30)*10)/10,-10,10);
-    }else if(d.k==='v'){
-      const r=1-clamp((e.clientY-rc.top)/rc.height,0,1);
-      this.s.bands[d.band].g=Math.round((-10+20*r)*2)/2;
-    }else{
-      const r=clamp((e.clientX-rc.left)/rc.width,0,1),m=MAP[d.key];
-      const v=m.round(clamp(m.to(r),...LIM[d.key]));
-      if(d.key==='bal')this.s.bal=v;else this.s.bands[this.s.sel][d.key]=v;
-    }
-    if(d.k!=='h'||d.key!=='bal')this.markDirty();
-    this.render();
-  }
-  up(e){
-    const d=this.drag;if(!d)return;this.drag=null;
-    if(d.moved){this.noClick=true;setTimeout(()=>this.noClick=false,50);
-      if(d.key==='bal')this.sendBal();else this.sendBand(d.band??this.s.sel);}
-  }
-  /* ---- click actions ---- */
-  click(e){
-    if(this.noClick)return;
-    const el=e.target.closest('[data-act]');if(!el)return;
-    const s=this.s,a=el.dataset.act,arg=el.dataset.arg;
-    switch(a){
-      case 'tab':s.tab=arg;break;
-      case 'sel':s.sel=+arg;break;
-      case 'type':{const b=s.bands[s.sel];b.t=+arg;if(b.t>=4){b.g=0;b.q=.71;}this.markDirty();this.sendBand(s.sel);break;}
-      case 'step':{const [k,dir]=arg.split(':');const m=MAP[k];
-        if(k==='bal'){s.bal=clamp(m.round(m.step(s.bal,+dir)),...LIM.bal);this.sendBal();}
-        else{const b=s.bands[s.sel];b[k]=clamp(m.round(m.step(b[k],+dir)),...LIM[k]);this.markDirty();this.sendBand(s.sel);}break;}
-      case 'reset':s.bands=clone(BUILTIN[0].bands);s.preset='flat';s.dirty=false;this.sendAll('リセット');this.toast('フラットに戻しました');break;
-      case 'save':{const n=prompt('プリセット名',s.dirty?'My EQ':(this.findPreset(s.preset)?.name||'My EQ'));if(!n)return;
-        const u=loadUser();const id='u'+Date.now();u.push({id,name:n,desc:'マイプリセット',bands:clone(s.bands)});saveUser(u);s.preset=id;s.dirty=false;this.toast(`「${n}」を保存しました`);break;}
-      case 'apply':{const p=this.findPreset(arg);s.bands=clone(p.bands);s.preset=arg;s.dirty=false;this.sendAll(`プリセット「${p.name}」`);this.toast(`「${p.name}」を適用`);break;}
-      case 'pmenu':s.sheet={kind:'preset',id:arg};break;
-      case 'rename':{const u=loadUser(),p=u.find(x=>x.id===arg);const n=prompt('新しい名前',p.name);if(n){p.name=n;saveUser(u);}s.sheet=null;break;}
-      case 'delete':{saveUser(loadUser().filter(x=>x.id!==arg));if(s.preset===arg)s.preset=null;s.sheet=null;this.toast('削除しました');break;}
-      case 'filter':s.filter=+arg;log(this.tag,`DACフィルター ${FILTERS[s.filter-1].n}`,[1,0x11,1,s.filter]);break;
-      case 'mode':s.mode=+arg;log(this.tag,`動作モード ${s.mode?'Class-AB':'Class-H'}`,[1,0x1d,1,s.mode]);break;
-      case 'gain':s.gain=+arg;log(this.tag,`出力ゲイン ${s.gain?'High':'Low'}`,[1,0x19,1,s.gain]);break;
-      case 'sheet':s.sel=+arg;s.sheet={kind:'band'};break;
-      case 'close':s.sheet=null;break;
-      case 'conn':s.conn=!s.conn;if(s.conn){log(this.tag,'接続: 初期化 / 状態読み出し',[1,3,2,0,0]);log(this.tag,'',[0x80,0x0c]);log(this.tag,'',[0x80,0x11]);log(this.tag,'',[0x80,0x1d]);log(this.tag,'',[0x80,0x19]);}break;
-      case 'scrim':if(e.target===el)s.sheet=null;else return;break;
-    }
-    this.render();
-  }
-  findPreset(id){return BUILTIN.find(p=>p.id===id)||loadUser().find(p=>p.id===id);}
-  /* ---- render parts ---- */
-  get G(){return this._G;}
-  ptPos(b){const G=this._G;const x=Math.log10(b.f/20)/3*G.W;const db=b.t<=3?b.g:totalDb(this.s.bands,b.f);return [x,G.T+(15-clamp(db,-15,15))/30*G.H];}
-  graph(h,inter){
-    const W=334,T=8,H=h-T-18;this._G={W,T,H};
-    const gy=db=>T+(15-db)/30*H, fx=f=>Math.log10(f/20)/3*W;
-    let g='';
-    [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(f=>{const x=fx(f);g+=`<line class="grid" x1="${x}" x2="${x}" y1="${T}" y2="${T+H}"/>`;if(f>20&&f<20000)g+=`<text x="${x}" y="${h-4}" text-anchor="middle">${fmtF(f)}</text>`;});
-    [-12,-6,6,12].forEach(db=>{g+=`<line class="grid" x1="0" x2="${W}" y1="${gy(db)}" y2="${gy(db)}"/><text x="3" y="${gy(db)-3}">${db>0?'+':''}${db}</text>`;});
+function newState(isLight=false){return {tab:'top',prevTab:'top',animDir:'',conn:true,playing:true,pos:84,dur:225,
+  bands:clone(BUILTIN[4].bands),eqOn:true,sel:0,locked:false,preset:'vshape',dirty:false,
+  userPresets:[],ddOpen:false,sheet:false,filter:5,mode:1,gain:0,bal:0,
+  light:isLight,mono:false,lang:'ja',toast:null};}
+
+class DapApp{
+  constructor(root,state){this.root=root;this.S=state;this.drag=null;this.lastTap={i:-1,t:0};this.bind();this.render();}
+  T(){return I18N[this.S.lang];}
+  findPreset(id){return BUILTIN.find(p=>p.id===id)||this.S.userPresets.find(p=>p.id===id);}
+  presetLabel(){const p=this.findPreset(this.S.preset);return (p?p.name:this.T().custom)+(this.S.dirty?this.T().edited:'');}
+  toast(t){this.S.toast=t;clearTimeout(this._tt);this._tt=setTimeout(()=>{this.S.toast=null;this.render();},1500);}
+  graphSvg(){
+    const W=342,h=142,T=10,H=h-T-18,gy=db=>T+(15-db)/30*H,fx=f=>Math.log10(f/20)/3*W;
+    const stopCol=this.S.mono?(this.S.light?'#18181b':'#ffffff'):(this.S.light?'#9a7b4c':'#c9aa78');
+    let g=`<defs><linearGradient id="dapGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${stopCol}" stop-opacity=".22"/><stop offset="100%" stop-color="${stopCol}" stop-opacity="0"/></linearGradient></defs>`;
+    [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(f=>{const x=fx(f);g+=`<line class="grid" x1="${x}" x2="${x}" y1="${T}" y2="${T+H}"/>`;if(f>20&&f<20000)g+=`<text x="${x}" y="${h-3}" text-anchor="middle">${fmtF(f)}</text>`;});
+    [-12,-6,6,12].forEach(db=>{g+=`<line class="grid" x1="0" x2="${W}" y1="${gy(db)}" y2="${gy(db)}"/><text x="2" y="${gy(db)-3}">${db>0?'+':''}${db}</text>`;});
     g+=`<line class="zero" x1="0" x2="${W}" y1="${gy(0)}" y2="${gy(0)}"/>`;
-    let d='';const N=180;for(let i=0;i<=N;i++){const f=20*Math.pow(1000,i/N);d+=(i?'L':'M')+(i/N*W).toFixed(1)+','+gy(clamp(totalDb(this.s.bands,f),-15,15)).toFixed(1);}
+    let d='';for(let i=0;i<=160;i++){const f=20*1000**(i/160);d+=(i?'L':'M')+(i/160*W).toFixed(1)+','+gy(clamp(totalDb(this.S.bands,f),-15,15)).toFixed(1);}
     g+=`<path class="area" d="${d}L${W},${gy(0)}L0,${gy(0)}Z"/><path class="curve" d="${d}"/>`;
-    this.s.bands.forEach((b,i)=>{const [x,y]=this.ptPos(b),sel=i===this.s.sel,r=inter?(sel?11:9):(sel?7:5);
-      g+=`<circle class="pt ${sel?'sel':''}" cx="${x}" cy="${y}" r="${r}"/>`;if(inter)g+=`<text class="ptn ${sel?'sel':''}" x="${x}" y="${y}">${i+1}</text>`;});
-    return `<svg class="graph" viewBox="0 0 ${W} ${h}" ${inter?'data-drag="graph"':''}>${g}</svg>`;
+    this.S.bands.forEach((b,i)=>{const x=fx(b.f),y=gy(clamp(b.t<=3?b.g:totalDb(this.S.bands,b.f),-15,15)),sel=i===this.S.sel;
+      g+=`<circle class="pt ${sel?'sel':''}" cx="${x}" cy="${y}" r="${sel?5:3.2}"/>`;});
+    return `<svg class="graph" viewBox="0 0 ${W} ${h}">${g}</svg>`;
   }
-  hs(key,label,val,dis){
-    const m=MAP[key],r=clamp(m.from(val),0,1)*100;
+  hs(k,lbl,val,dis){const m=MAP[k],r=clamp(m.from(val),0,1)*100;
     const fill=m.bi?`left:${Math.min(50,r)}%;width:${Math.abs(r-50)}%`:`left:0;width:${r}%`;
-    return `<div class="hrow ${dis?'dis':''}"><div class="hlab">${label}</div><button class="stp" data-act="step" data-arg="${key}:-1">−</button>
-      <div class="htrack" data-drag="h" data-key="${key}"><div class="hfill" style="${fill}"></div><div class="hthumb" style="left:${r}%"></div></div>
-      <button class="stp" data-act="step" data-arg="${key}:1">+</button><div class="hval">${m.fmt(val)}</div></div>`;
+    return `<div class="hrow ${dis?'dis':''}"><div class="hlab">${lbl}</div><button class="stp" data-act="step" data-arg="${k}:-1">−</button>
+    <div class="htrack" data-drag="h" data-key="${k}"><div class="hfill" style="${fill}"></div><div class="hthumb" style="left:${r}%"></div></div>
+    <button class="stp" data-act="step" data-arg="${k}:1">+</button><div class="hval">${m.fmt(val)}</div></div>`;}
+  screenTop(){
+    const S=this.S,t=this.T(),pct=S.pos/S.dur*100;
+    return `<div class="top-scr">
+      <div class="ambient"></div>
+      <div class="sig-strip"><span class="hi">PCM 32-BIT / 48 kHz</span><i></i><span>${FILTERS[S.filter-1].n}</span><i></i><span>${S.mode?'CLASS-AB':'CLASS-H'}</span></div>
+      <div class="art-box"><div class="vinyl"></div>${ic('note')}</div>
+      <div class="meta"><div><div class="t">Night Drive</div><div class="a">Black Pearl Sessions</div></div><span class="src">SPOTIFY</span></div>
+      <div class="seek">
+        <div class="htrack" data-drag="seek"><div class="hfill" style="left:0;width:${pct}%"></div><div class="hthumb" style="left:${pct}%"></div></div>
+        <div class="seek-t"><span>${fmtT(S.pos)}</span><span>${fmtT(S.dur)}</span></div>
+      </div>
+      <div class="tctrl">
+        <button class="skip" data-act="prev">${ic('prev')}</button>
+        <button class="play" data-act="play">${ic(S.playing?'pause':'play')}</button>
+        <button class="skip" data-act="next">${ic('next')}</button>
+      </div>
+      <div class="ac-strip">
+        <div class="ac-item" data-act="tab" data-arg="eq"><span class="micro">${t.eqTitle}</span><b>${this.presetLabel()}</b></div>
+        <div class="ac-item" data-act="tab" data-arg="dac"><span class="micro">${t.gain}</span><b class="mono">${S.gain?'HIGH':'LOW'}</b></div>
+        <button class="ac-toggle ${S.eqOn?'on':''}" data-act="eqon">${S.eqOn?'PEQ ON':'BYPASS'}</button>
+      </div>
+    </div>`;
   }
-  detail(){
-    const b=this.s.bands[this.s.sel];
-    return `<div class="seg">${TYPE_ORDER.map(t=>`<button class="${b.t===t?'on':''}" data-act="type" data-arg="${t}">${b.t===t?ic('check'):''}${TYPES[t]}</button>`).join('')}</div>
-      ${this.hs('f','周波数',b.f)}${this.hs('q','Q',b.q)}${this.hs('g','ゲイン',b.g,b.t>=4)}`;
+  screenEq(){
+    const S=this.S,t=this.T();
+    const dd=S.ddOpen?`<div class="dd">${S.userPresets.length?`<div class="sec">${t.myPresets}</div>${S.userPresets.map(p=>`<button class="${S.preset===p.id&&!S.dirty?'on':''}" data-act="apply" data-arg="${p.id}">${p.name}${S.preset===p.id&&!S.dirty?ic('check'):''}</button>`).join('')}<div class="div"></div>`:''}
+      <div class="sec">${t.builtInPresets}</div>${BUILTIN.map(p=>`<button class="${S.preset===p.id&&!S.dirty?'on':''}" data-act="apply" data-arg="${p.id}">${p.name}${S.preset===p.id&&!S.dirty?ic('check'):''}</button>`).join('')}</div>`:'';
+    return `<div class="eq-top">
+      <div class="dd-wrap"><button class="dd-btn" data-act="dd">${this.presetLabel()}${ic('down')}</button>${dd}</div>
+      <span style="flex:1"></span>
+      <button class="ac-toggle ${S.eqOn?'on':''}" data-act="eqon">${S.eqOn?'ON':'BYPASS'}</button>
+      <button class="ib" data-act="reset">${ic('reset')}</button>
+      <button class="ib" data-act="save">${ic('save')}</button>
+    </div>
+    <div class="eq-graph-box"><div class="${S.eqOn?'':'dim'}">${this.graphSvg()}</div></div>
+    <div class="eq-faders-wrap">
+      <div class="eq-fhead"><span class="micro">10-BAND PARAMETRIC</span><span style="flex:1"></span>
+        <span style="font-size:10.5px;color:${S.locked?'var(--acc-hi)':'var(--txt3)'}">${S.locked?t.locked:t.tapDetail}</span>
+        <button class="ib" style="width:28px;height:28px;color:${S.locked?'var(--acc-hi)':'var(--txt2)'}" data-act="lock">${ic(S.locked?'lock':'unlock')}</button>
+      </div>
+      <div class="vgrid ${S.eqOn?'':'dim'}">${S.bands.map((b,i)=>{
+        const r=(1-(b.g+10)/20)*100,top=Math.min(50,r),hh=Math.abs(r-50);
+        return `<div class="vcol ${i===S.sel?'sel':''}"><div class="vval">${b.t<=3?fmtG(b.g):'—'}</div>
+        <div class="vtrack" data-drag="v" data-band="${i}" style="${b.t>=4||S.locked?'opacity:.35;pointer-events:none':''}"><div class="vfill" style="top:${top}%;height:${hh}%"></div><div class="vthumb" style="top:${r}%"></div></div>
+        <button class="vlab" data-act="sheet" data-arg="${i}">${fmtF(b.f)}</button><div class="vtype">${TYPES[b.t]}</div></div>`;}).join('')}</div>
+    </div>`;
   }
-  presetBar(){
-    const p=this.findPreset(this.s.preset);const name=(p?p.name:'カスタム')+(this.s.dirty?'（編集中）':'');
-    return `<div class="row"><button class="chip" data-act="tab" data-arg="presets">${ic('lib')}${name}${ic('down')}</button><span style="flex:1"></span>
-      <button class="ib" data-act="reset" title="リセット">${ic('reset')}</button><button class="ib" data-act="save" title="保存">${ic('save')}</button></div>`;
+  screenDac(){
+    const S=this.S,t=this.T(),f=FILTERS[S.filter-1],bl=S.bal===0?t.balCenter:S.bal<0?t.balL(S.bal):t.balR(S.bal),bp=(S.bal+15)/30*100;
+    return `<div class="sec-blk">
+      <div class="sec-hdr"><span class="micro">${t.dacFilterTitle}</span><span class="val">${f.n}</span></div>
+      <div class="imp-box"><svg viewBox="0 0 300 68"><line x1="0" y1="40" x2="300" y2="40"/><path d="${waveD(f.k,f.s,300,68)}"/></svg></div>
+      <div class="f-list">${FILTERS.map((fl,i)=>`<button class="f-row ${S.filter===i+1?'on':''}" data-act="filter" data-arg="${i+1}"><span class="f-ind"></span><div class="ft"><b>${fl.n}</b><small>${t.fDesc[i]}</small></div></button>`).join('')}</div>
+    </div>
+    <div class="sec-blk"><div class="sec-hdr"><span class="micro">${t.dacModeTitle}</span><span class="val">${S.mode?'CLASS-AB':'CLASS-H'}</span></div>
+      <div class="seg"><button class="${S.mode===0?'on':''}" data-act="mode" data-arg="0">Class-H</button><button class="${S.mode===1?'on':''}" data-act="mode" data-arg="1">Class-AB</button></div>
+    </div>
+    <div class="sec-blk"><div class="sec-hdr"><span class="micro">${t.outGainTitle}</span><span class="val">${S.gain?'HIGH':'LOW'}</span></div>
+      <div class="seg"><button class="${S.gain===0?'on':''}" data-act="gain" data-arg="0">Low</button><button class="${S.gain===1?'on':''}" data-act="gain" data-arg="1">High</button></div>
+    </div>
+    <div class="sec-blk"><div class="sec-hdr"><span class="micro">${t.balTitle}</span><span class="val">${bl}</span></div>
+      <div class="bal"><b>L</b><button class="stp" data-act="bal" data-arg="-1">−</button><div class="htrack" data-drag="bal"><div class="hfill" style="left:${Math.min(50,bp)}%;width:${Math.abs(bp-50)}%"></div><div class="hthumb" style="left:${bp}%"></div></div><button class="stp" data-act="bal" data-arg="1">+</button><b>R</b></div>
+    </div>`;
   }
-  eqScreen(){
-    const s=this.s;
-    if(this.o.eq==='graph'){
-      return `${this.presetBar()}
-      <div class="card">${this.graph(220,true)}<div style="font-size:11px;color:var(--on2);text-align:center;margin-top:4px">点をドラッグして周波数・ゲインを調整</div></div>
-      <div class="bands">${s.bands.map((b,i)=>`<button class="bchip ${i===s.sel?'on':''}" data-act="sel" data-arg="${i}"><b>${fmtF(b.f)}</b><small>${TYPES[b.t]} ${b.t<=3?fmtG(b.g):''}</small></button>`).join('')}</div>
-      <div class="card"><h3>バンド ${s.sel+1}<span class="sub">${TYPES[s.bands[s.sel].t]} · ${fmtF(s.bands[s.sel].f)}Hz</span></h3>${this.detail()}</div>`;
-    }
-    return `${this.presetBar()}
-      <div class="card" style="padding:10px 12px">${this.graph(150,false)}</div>
-      <div class="card"><h3>ゲイン<span class="sub">周波数ラベルをタップで詳細</span></h3>
-      <div class="vgrid">${s.bands.map((b,i)=>{const r=(1-(b.g+10)/20)*100;const top=Math.min(50,r),hh=Math.abs(r-50);
-        return `<div class="vcol ${i===s.sel?'sel':''}"><div class="vval">${b.t<=3?fmtG(b.g):'—'}</div>
-        <div class="vtrack" data-drag="v" data-band="${i}" style="${b.t>=4?'opacity:.3;pointer-events:none':''}"><div class="vfill" style="top:${top}%;height:${hh}%"></div><div class="vthumb" style="top:${r}%"></div></div>
-        <button class="vlab" data-act="sheet" data-arg="${i}">${fmtF(b.f)}</button><div class="vtype">${TYPES[b.t]}</div></div>`}).join('')}</div></div>`;
+  screenPresets(){
+    const S=this.S,t=this.T();
+    const row=(p,u)=>`<div class="p-row ${S.preset===p.id&&!S.dirty?'on':''}"><button class="pi" data-act="apply" data-arg="${p.id}"><b>${p.name}</b><small>${u?t.pDesc.user:t.pDesc[p.id]}</small></button><svg class="mini" viewBox="0 0 64 24"><path d="${miniCurve(p.bands)}"/></svg>${u?`<button class="ib" data-act="delp" data-arg="${p.id}">${ic('del')}</button>`:''}</div>`;
+    return `<div class="sec-blk"><button class="p-btn" data-act="save">${ic('save')}${t.saveCurrent}</button></div>
+    <div class="sec-blk"><div class="sec-hdr"><span class="micro">${t.myPresets}</span><span class="val">${t.count(S.userPresets.length)}</span></div>
+      ${S.userPresets.length?S.userPresets.map(p=>row(p,true)).join(''):`<div style="font-size:12px;color:var(--txt3);padding:4px 0">${t.noPresets}</div>`}
+    </div>
+    <div class="sec-blk"><div class="sec-hdr"><span class="micro">${t.builtInPresets}</span></div>${BUILTIN.map(p=>row(p,false)).join('')}</div>`;
   }
-  dacScreen(){
-    const s=this.s;const bl=s.bal===0?'中央':s.bal<0?`L寄り（R −${-s.bal} dB）`:`R寄り（L −${s.bal} dB）`;
-    return `<div class="card"><h3>DACデジタルフィルター</h3>${FILTERS.map((f,i)=>`<button class="fcard ${s.filter===i+1?'on':''}" data-act="filter" data-arg="${i+1}"><div class="radio"></div><div class="ft"><b>${f.n}</b><small>${f.d}</small></div><svg class="w" viewBox="0 0 64 38"><path d="${waveD(f.k,f.s)}"/></svg></button>`).join('')}</div>
-      <div class="card"><h3>DAC動作モード</h3><div class="seg"><button class="${s.mode===0?'on':''}" data-act="mode" data-arg="0">${s.mode===0?ic('check'):''}Class-H</button><button class="${s.mode===1?'on':''}" data-act="mode" data-arg="1">${s.mode===1?ic('check'):''}Class-AB</button></div></div>
-      <div class="card"><h3>出力ゲイン</h3><div class="seg"><button class="${s.gain===0?'on':''}" data-act="gain" data-arg="0">${s.gain===0?ic('check'):''}Low</button><button class="${s.gain===1?'on':''}" data-act="gain" data-arg="1">${s.gain===1?ic('check'):''}High</button></div></div>
-      <div class="card"><h3>左右バランス</h3><div class="bal"><b>L</b><button class="stp" data-act="step" data-arg="bal:-1">−</button><div class="htrack" data-drag="h" data-key="bal"><div class="hfill" style="left:${Math.min(50,(s.bal+15)/30*100)}%;width:${Math.abs((s.bal+15)/30*100-50)}%"></div><div class="hthumb" style="left:${(s.bal+15)/30*100}%"></div></div><button class="stp" data-act="step" data-arg="bal:1">+</button><b>R</b></div><div class="balv">${bl}</div></div>`;
+  screenSettings(){
+    const S=this.S,t=this.T();
+    return `<div class="sec-blk"><div class="sec-hdr"><span class="micro">${t.appearance}</span></div>
+      <div style="font-size:11.5px;color:var(--txt2);margin-bottom:8px">${t.darkMode}</div>
+      <div class="seg" style="margin-bottom:14px"><button class="${!S.light?'on':''}" data-act="theme" data-arg="dark">${t.dark}</button><button class="${S.light?'on':''}" data-act="theme" data-arg="light">${t.light}</button></div>
+      <div style="font-size:11.5px;color:var(--txt2);margin-bottom:8px">${t.palette}</div>
+      <div class="seg"><button class="${!S.mono?'on':''}" data-act="acc" data-arg="bronze">${t.palBronze}</button><button class="${S.mono?'on':''}" data-act="acc" data-arg="mono">${t.palMono}</button></div>
+    </div>
+    <div class="sec-blk"><div class="sec-hdr"><span class="micro">${t.langTitle}</span></div>
+      <div class="seg"><button class="${S.lang==='ja'?'on':''}" data-act="lang" data-arg="ja">日本語</button><button class="${S.lang==='en'?'on':''}" data-act="lang" data-arg="en">English</button></div>
+    </div>`;
   }
-  presetsScreen(){
-    const s=this.s,u=loadUser();
-    const item=(p,user)=>`<div class="pitem ${s.preset===p.id?'on':''}"><button class="pi" style="text-align:left" data-act="apply" data-arg="${p.id}"><b>${p.name}${s.preset===p.id?' ✓':''}</b><small>${p.desc}</small></button>
-      <svg class="mini" viewBox="0 0 70 28"><path d="${miniCurve(p.bands)}"/></svg>${user?`<button class="ib" data-act="pmenu" data-arg="${p.id}">${ic('more')}</button>`:''}</div>`;
-    return `<button class="btn fill" data-act="save">${ic('save')}現在のEQを保存</button>
-      <div class="card"><h3>マイプリセット<span class="sub">${u.length}件</span></h3><div class="plist">${u.length?u.map(p=>item(p,true)).join(''):'<div style="font-size:13px;color:var(--on2);padding:8px 0">まだありません。EQを調整して保存してください。</div>'}</div></div>
-      <div class="card"><h3>内蔵プリセット</h3><div class="plist">${BUILTIN.map(p=>item(p,false)).join('')}</div></div>`;
-  }
-  sheet(){
-    const sh=this.s.sheet;if(!sh)return '';
-    if(sh.kind==='band'){const b=this.s.bands[this.s.sel];
-      return `<div class="scrim" data-act="scrim"><div class="sheet"><div class="grab"></div><h3>バンド ${this.s.sel+1} の詳細<button class="ib" data-act="close">${ic('close')}</button></h3>
-      <div class="bands" style="margin-bottom:12px">${this.s.bands.map((x,i)=>`<button class="bchip ${i===this.s.sel?'on':''}" data-act="sel" data-arg="${i}"><b>${fmtF(x.f)}</b></button>`).join('')}</div>${this.detail()}</div></div>`;}
-    const p=loadUser().find(x=>x.id===sh.id);
-    return `<div class="scrim" data-act="scrim"><div class="sheet"><div class="grab"></div><h3>${p.name}<button class="ib" data-act="close">${ic('close')}</button></h3>
-      <button class="mitem" data-act="apply" data-arg="${p.id}">${ic('check')}適用</button><button class="mitem" data-act="rename" data-arg="${p.id}">${ic('edit')}名前を変更</button><button class="mitem" data-act="delete" data-arg="${p.id}" style="color:#e5484d">${ic('del')}削除</button></div></div>`;
+  detailSheet(){
+    if(!this.S.sheet)return '';
+    const S=this.S,t=this.T(),b=S.bands[S.sel];
+    return `<div class="scrim" data-act="scrim"><div class="sheet"><div class="grab"></div><h3>${t.bandDetail(S.sel+1)}<button class="ib" data-act="close">${ic('close')}</button></h3>
+      <div class="bands">${S.bands.map((x,i)=>`<button class="bchip ${i===S.sel?'on':''}" data-act="sel" data-arg="${i}">${fmtF(x.f)}</button>`).join('')}</div>
+      <div class="seg">${TYPE_ORDER.map(tp=>`<button class="${b.t===tp?'on':''}" data-act="type" data-arg="${tp}">${TYPES[tp]}</button>`).join('')}</div>
+      ${this.hs('f',t.freq,b.f)}${this.hs('q','Q',b.q)}${this.hs('g','Gain',b.g,b.t>=4)}</div></div>`;
   }
   render(){
-    const s=this.s,o=this.o,v=themeVars(o);
-    const style=Object.entries(v).map(([k,x])=>`--${k}:${x}`).join(';');
-    let body;
-    if(!s.conn) body=`<div class="empty">${ic('usb')}<b>DACが接続されていません</b><div style="font-size:13px;line-height:1.6">Black Pearl を USB-C で接続すると<br>自動で認識します</div><button class="btn tonal" data-act="conn">接続をシミュレート</button></div>`;
-    else body=`<div class="content">${s.tab==='eq'?this.eqScreen():s.tab==='dac'?this.dacScreen():this.presetsScreen()}</div>`;
-    const nav=[['eq','EQ','eq'],['dac','DAC設定','tune'],['presets','プリセット','lib']].map(([k,l,i])=>`<button class="${s.tab===k?'on':''}" data-act="tab" data-arg="${k}"><span class="ico">${ic(i)}</span>${l}</button>`).join('');
-    const prevSc=this.root.querySelector('.content'),sc=prevSc&&this._lastTab===s.tab?prevSc.scrollTop:0;this._lastTab=s.tab;
-    this.root.innerHTML=`<div class="app t-${o.theme}" style="${style}">
-      <div class="sbar"><span>22:30</span><span>▾ ◢ ▮</span></div>
-      <div class="top"><span class="dot ${s.conn?'':'off'}"></span><div class="name"><b>TRN Black Pearl</b><small>${s.conn?'TE-C · FW 0.6 · 接続中':'未接続'}</small></div><button class="ib" data-act="conn" title="接続切替（モック）">${ic('pow')}</button></div>
-      ${body}${s.conn?`<nav class="nav">${nav}</nav>`:''}<div class="gbar"><i></i></div>
-      ${this.sheet()}${s.toast?`<div class="toast">${s.toast}</div>`:''}</div>`;
-    const nc=this.root.querySelector('.content');if(nc)nc.scrollTop=sc;
+    const S=this.S,t=this.T(),prev=this.root.querySelector('.scr'),sc=prev&&S.prevTab===S.tab?prev.scrollTop:0;
+    const anim=S.animDir?`anim-${S.animDir}`:'';S.animDir='';S.prevTab=S.tab;
+    const scr=S.tab==='top'?this.screenTop():S.tab==='eq'?this.screenEq():S.tab==='dac'?this.screenDac():S.tab==='presets'?this.screenPresets():this.screenSettings();
+    const body=!S.conn?`<div class="empty">${ic('usb')}<b>${t.noDac}</b><div style="font-size:12.5px;line-height:1.5">${t.noDacSub}</div><button class="p-btn" style="width:auto;padding:10px 20px" data-act="conn">${t.rescan}</button></div>`
+      :`<div class="body-wrap"><div class="scr ${S.tab==='eq'?'noscroll':''} ${anim}">${scr}</div></div>`;
+    const bnav=S.conn?`<div class="bnav-wrap"><div class="bnav">
+      <button class="side ${S.tab==='eq'?'on':''}" data-act="tab" data-arg="eq">${ic('eq')}${t.tabEq}</button>
+      <button class="side ${S.tab==='presets'?'on':''}" data-act="tab" data-arg="presets">${ic('lib')}${t.tabPresets}</button>
+      <div class="gap"></div>
+      <button class="side ${S.tab==='dac'?'on':''}" data-act="tab" data-arg="dac">${ic('tune')}${t.tabDac}</button>
+      <button class="side ${S.tab==='settings'?'on':''}" data-act="tab" data-arg="settings">${ic('set')}${t.tabSettings}</button>
+    </div><button class="medallion ${S.tab==='top'?'on':''}" data-act="tab" data-arg="top" aria-label="Top">${ic('hp')}</button></div>`:'';
+    this.root.innerHTML=`<div class="dap ${S.light?'light':''} ${S.mono?'mono':''}">
+      <div class="sbar"><span>0:54</span><span>▾ ◢ ▮</span></div>
+      <div class="hdr"><span class="led ${S.conn?'':'off'}"></span><div class="brand"><b>TRN Black Pearl</b><small>${S.conn?t.conn:t.disconn}</small></div>
+        ${S.conn&&S.playing?`<div class="sig-badge"><span class="sig-bars"><i></i><i></i><i></i></span>32/48k</div>`:''}
+        <button class="ib" data-act="conn">${ic('pow')}</button></div>
+      ${body}${bnav}<div class="gbar"><i></i></div>${this.detailSheet()}${S.toast?`<div class="toast">${S.toast}</div>`:''}</div>`;
+    const nc=this.root.querySelector('.scr');if(nc)nc.scrollTop=sc;
+  }
+  bind(){
+    const r=this.root,S=this.S;
+    r.addEventListener('pointerdown',e=>{
+      const el=e.target.closest('[data-drag]');if(!el)return;const k=el.dataset.drag;
+      if(k==='v'){const i=+el.dataset.band,now=Date.now();
+        if(this.lastTap.i===i&&now-this.lastTap.t<320){S.bands[i].g=0;S.eqOn=true;S.dirty=true;log(`Band ${i+1} -> 0.0 dB`);this.render();this.lastTap={i:-1,t:0};return;}
+        this.lastTap={i,t:now};S.sel=i;this.drag={k,band:i,startY:e.clientY,moved:false,sel:`[data-drag="v"][data-band="${i}"]`};
+      }else if(k==='h'){this.drag={k,key:el.dataset.key,moved:true,sel:`[data-drag="h"][data-key="${el.dataset.key}"]`};}
+      else{this.drag={k,moved:true,sel:`[data-drag="${k}"]`};}
+      e.preventDefault();r.setPointerCapture(e.pointerId);if(k!=='v')this.move(e);
+    });
+    r.addEventListener('pointermove',e=>{if(this.drag)this.move(e);});
+    r.addEventListener('pointerup',()=>{if(!this.drag)return;if(this.drag.moved){
+      if(this.drag.k==='v'||this.drag.k==='h')log(`PEQ B${S.sel+1} ${S.bands[S.sel].f}Hz ${fmtG(S.bands[S.sel].g)}dB`);
+      if(this.drag.k==='bal')log(`BAL ${S.bal} dB`);}this.drag=null;});
+    r.addEventListener('click',e=>{
+      const el=e.target.closest('[data-act]');if(!el){if(S.ddOpen){S.ddOpen=false;this.render();}return;}
+      e.stopPropagation();const a=el.dataset.act,arg=el.dataset.arg;if(a!=='dd'&&S.ddOpen)S.ddOpen=false;
+      switch(a){
+        case 'tab':if(S.tab!==arg){S.animDir=TAB_IDX[arg]>=TAB_IDX[S.tab]?'r':'l';S.tab=arg;}break;
+        case 'dd':S.ddOpen=!S.ddOpen;break;
+        case 'eqon':S.eqOn=!S.eqOn;log(S.eqOn?'PEQ ON':'PEQ BYPASS');break;
+        case 'lock':S.locked=!S.locked;break;
+        case 'reset':S.bands=clone(BUILTIN[0].bands);S.preset='flat';S.dirty=false;S.eqOn=true;this.toast(this.T().tFlat);break;
+        case 'save':{const n=prompt(this.T().promptName,'My EQ');if(n){const id='u'+Date.now();S.userPresets.push({id,name:n,bands:clone(S.bands)});S.preset=id;S.dirty=false;this.toast(this.T().tSaved(n));}break;}
+        case 'apply':{const p=this.findPreset(arg);S.bands=clone(p.bands);S.preset=arg;S.dirty=false;S.eqOn=true;this.toast(this.T().tApplied(p.name));break;}
+        case 'delp':S.userPresets=S.userPresets.filter(x=>x.id!==arg);if(S.preset===arg)S.preset=null;this.toast(this.T().tDel);break;
+        case 'sheet':S.sel=+arg;S.sheet=true;break;case 'sel':S.sel=+arg;break;
+        case 'type':{const b=S.bands[S.sel];b.t=+arg;if(b.t>=4){b.g=0;b.q=.71;}S.dirty=true;S.eqOn=true;break;}
+        case 'step':{const [k,d]=arg.split(':'),m=MAP[k],b=S.bands[S.sel];b[k]=clamp(m.round(m.step(b[k],+d)),...LIM[k]);S.dirty=true;S.eqOn=true;break;}
+        case 'close':S.sheet=false;break;case 'scrim':if(e.target===el)S.sheet=false;else return;break;
+        case 'filter':S.filter=+arg;log(`FILTER ${FILTERS[S.filter-1].n}`);break;
+        case 'mode':S.mode=+arg;log(`AMP ${S.mode?'Class-AB':'Class-H'}`);break;
+        case 'gain':S.gain=+arg;log(`GAIN ${S.gain?'High':'Low'}`);break;
+        case 'bal':S.bal=clamp(S.bal+ +arg,-15,15);break;
+        case 'theme':S.light=arg==='light';break;case 'acc':S.mono=arg==='mono';break;case 'lang':S.lang=arg;break;
+        case 'play':S.playing=!S.playing;break;case 'prev':case 'next':S.pos=0;break;
+        case 'conn':S.conn=!S.conn;this.toast(S.conn?this.T().tConn:this.T().tDisconn);break;
+      }
+      this.render();
+    });
+  }
+  move(e){
+    const d=this.drag,el=this.root.querySelector(d.sel);if(!el)return;const rc=el.getBoundingClientRect(),S=this.S;
+    if(d.k==='v'){if(!d.moved&&Math.abs(e.clientY-d.startY)<5)return;d.moved=true;
+      S.bands[d.band].g=Math.round((-10+20*(1-clamp((e.clientY-rc.top)/rc.height,0,1)))*2)/2;S.eqOn=true;S.dirty=true;}
+    else if(d.k==='h'){const m=MAP[d.key];S.bands[S.sel][d.key]=m.round(clamp(m.to(clamp((e.clientX-rc.left)/rc.width,0,1)),...LIM[d.key]));S.eqOn=true;S.dirty=true;}
+    else if(d.k==='bal'){S.bal=Math.round(-15+30*clamp((e.clientX-rc.left)/rc.width,0,1));}
+    else if(d.k==='seek'){S.pos=clamp((e.clientX-rc.left)/rc.width,0,1)*S.dur;}
+    this.render();
   }
 }
 
-/* ================= page wiring ================= */
-const cfg={view:'single',theme:'official',eq:'graph',seed:220,dark:true};
 const stage=document.getElementById('stage');
-let apps=[],mainState=newState();
+let cfg={acc:'bronze',theme:'dark',view:'single'}, apps=[];
 function build(){
   stage.innerHTML='';apps=[];
-  const list=cfg.view==='single'?[{theme:cfg.theme,eq:cfg.eq,cap:null}]:
-    [{theme:'official',eq:'graph',cap:'公式サイト風 × A: グラフ＋詳細',tag:'公式A'},{theme:'official',eq:'sliders',cap:'公式サイト風 × B: 10本スライダー',tag:'公式B'},
-     {theme:'material',eq:'graph',cap:'Android標準風 × A: グラフ＋詳細',tag:'標準A'},{theme:'material',eq:'sliders',cap:'Android標準風 × B: 10本スライダー',tag:'標準B'}];
+  const list=cfg.view==='single'?[{light:cfg.theme==='light',cap:null}]
+    :[{light:false,cap:'ダーク（OLED黒）'},{light:true,cap:'ライト（石膏白）'}];
   list.forEach(x=>{
     const w=document.createElement('div');w.className='pwrap';
     w.innerHTML=(x.cap?`<div class="cap">${x.cap}</div>`:'')+`<div class="phone"><div class="phone-in"></div></div>`;
     stage.appendChild(w);
-    apps.push(new App(w.querySelector('.phone-in'),{theme:x.theme,eq:x.eq,seed:cfg.seed,dark:cfg.dark},x.tag,cfg.view==='single'?mainState:null));
+    const st=newState(x.light);st.mono=cfg.acc==='mono';
+    apps.push(new DapApp(w.querySelector('.phone-in'),st));
   });
-  document.getElementById('c-theme').style.display=document.getElementById('c-eq').style.display=cfg.view==='single'?'':'none';
 }
-function refresh(){if(cfg.view==='single')apps[0].setOpts({theme:cfg.theme,eq:cfg.eq,seed:cfg.seed,dark:cfg.dark});else apps.forEach(a=>a.setOpts({...a.o,seed:cfg.seed,dark:cfg.dark}));}
-function seg(id,key,cb){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;el.querySelectorAll('button[data-v]').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);});}
-seg('c-view','view',v=>{cfg.view=v;build();});
-seg('c-theme','theme',v=>{cfg.theme=v;refresh();});
-seg('c-eq','eq',v=>{cfg.eq=v;refresh();});
-document.querySelector('#c-seed .sw').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.closest('#c-dark'))return;document.querySelectorAll('#c-seed .sw>button').forEach(x=>x.classList.toggle('on',x===b));cfg.seed=+b.dataset.v;refresh();});
-seg('c-dark','dark',v=>{cfg.dark=v==='dark';refresh();});
+setInterval(()=>apps.forEach(a=>{if(a.S.playing&&a.S.conn){a.S.pos=(a.S.pos+.5)%a.S.dur;if(a.S.tab==='top'&&!a.drag)a.render();}}),500);
+function wireSeg(id,cb){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);});}
+wireSeg('c-acc',v=>{cfg.acc=v;apps.forEach(a=>{a.S.mono=v==='mono';a.render();});});
+wireSeg('c-theme',v=>{cfg.theme=v;if(cfg.view==='single')apps.forEach(a=>{a.S.light=v==='light';a.render();});});
+wireSeg('c-view',v=>{cfg.view=v;build();});
 build();
 </script>
 </body>

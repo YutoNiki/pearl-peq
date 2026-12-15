@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -124,11 +125,18 @@ fun EqResponseGraph(
         areaPath.lineTo(graphW, zeroY)
         areaPath.close()
 
-        drawPath(areaPath, color = accent.copy(alpha = 0.14f))
+        drawPath(
+            areaPath,
+            brush = Brush.verticalGradient(
+                colors = listOf(accent.copy(alpha = 0.22f), Color.Transparent),
+                startY = topPad,
+                endY = topPad + graphH
+            )
+        )
         drawPath(
             curvePath,
             color = accent,
-            style = Stroke(width = 2.4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+            style = Stroke(width = 2.0.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
         )
 
         // Band markers
@@ -138,7 +146,7 @@ fun EqResponseGraph(
             else BiquadCalculator.totalMagnitudeDb(bands, band.freqHz.toDouble())
             val y = dbToY(db)
             val isSelected = idx == selectedBand
-            val radius = if (isSelected) 6.dp.toPx() else 4.dp.toPx()
+            val radius = if (isSelected) 5.dp.toPx() else 3.2.dp.toPx()
             drawCircle(
                 color = if (isSelected) accent else surface,
                 radius = radius,
@@ -148,7 +156,7 @@ fun EqResponseGraph(
                 color = if (isSelected) onAccent else accent,
                 radius = radius,
                 center = Offset(x, y),
-                style = Stroke(width = 1.6.dp.toPx())
+                style = Stroke(width = 1.4.dp.toPx())
             )
         }
     }

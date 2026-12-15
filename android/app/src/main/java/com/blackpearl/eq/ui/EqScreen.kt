@@ -1,7 +1,9 @@
 package com.blackpearl.eq.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -18,24 +20,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,7 +56,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -86,38 +86,32 @@ fun EqScreen(
     onUpdateBand: (Int, (EqBand) -> EqBand, Boolean) -> Unit,
     onUpdateBandType: (Int, FilterType) -> Unit
 ) {
+    val s = ui.strings
     var showDetailSheet by remember { mutableStateOf(false) }
     var presetMenuExpanded by remember { mutableStateOf(false) }
     var slidersLocked by remember { mutableStateOf(false) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        // Preset dropdown + reset/save
+    Column(modifier = Modifier.fillMaxSize()) {
+        // Minimal top control strip
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Box {
                 Surface(
                     onClick = { presetMenuExpanded = true },
-                    shape = RoundedCornerShape(999.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh
+                    shape = RoundedCornerShape(6.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Bookmark,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
                         Text(
                             text = ui.currentPresetName(),
                             style = MaterialTheme.typography.labelLarge,
@@ -127,7 +121,8 @@ fun EqScreen(
                         Icon(
                             imageVector = Icons.Default.ArrowDropDown,
                             contentDescription = null,
-                            modifier = Modifier.size(18.dp)
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp)
                         )
                     }
                 }
@@ -137,8 +132,9 @@ fun EqScreen(
                 ) {
                     if (ui.userPresets.isNotEmpty()) {
                         Text(
-                            text = "マイプリセット",
-                            style = MaterialTheme.typography.labelSmall,
+                            text = s.myPresets,
+                            fontSize = 10.sp,
+                            letterSpacing = 1.2.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                         )
@@ -154,14 +150,7 @@ fun EqScreen(
                                     )
                                 },
                                 trailingIcon = if (isSelected) {
-                                    {
-                                        Icon(
-                                            Icons.Default.Check,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(18.dp),
-                                            tint = MaterialTheme.colorScheme.primary
-                                        )
-                                    }
+                                    { Icon(Icons.Default.Check, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary) }
                                 } else null,
                                 onClick = {
                                     presetMenuExpanded = false
@@ -172,8 +161,9 @@ fun EqScreen(
                         HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                     }
                     Text(
-                        text = "内蔵プリセット",
-                        style = MaterialTheme.typography.labelSmall,
+                        text = s.builtInPresets,
+                        fontSize = 10.sp,
+                        letterSpacing = 1.2.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                     )
@@ -189,14 +179,7 @@ fun EqScreen(
                                 )
                             },
                             trailingIcon = if (isSelected) {
-                                {
-                                    Icon(
-                                        Icons.Default.Check,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(18.dp),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
+                                { Icon(Icons.Default.Check, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary) }
                             } else null,
                             onClick = {
                                 presetMenuExpanded = false
@@ -206,169 +189,190 @@ fun EqScreen(
                     }
                 }
             }
+
             Spacer(modifier = Modifier.weight(1f))
+
             Surface(
                 onClick = onToggleEqEnabled,
-                shape = RoundedCornerShape(999.dp),
-                color = if (ui.eqEnabled) MaterialTheme.colorScheme.primaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerHigh
+                shape = RoundedCornerShape(4.dp),
+                color = if (ui.eqEnabled) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                border = BorderStroke(
+                    1.dp,
+                    if (ui.eqEnabled) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+                    else MaterialTheme.colorScheme.outline
+                )
             ) {
                 Text(
-                    text = if (ui.eqEnabled) "EQ ON" else "EQ OFF",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
+                    text = if (ui.eqEnabled) "ON" else "BYPASS",
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 10.5.sp,
+                    letterSpacing = 0.8.sp,
+                    fontWeight = FontWeight.SemiBold,
                     color = if (ui.eqEnabled) MaterialTheme.colorScheme.onPrimaryContainer
                     else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                 )
             }
-            IconButton(onClick = onReset, modifier = Modifier.size(40.dp)) {
-                Icon(Icons.Default.Refresh, contentDescription = "リセット", modifier = Modifier.size(20.dp))
+            IconButton(onClick = onReset, modifier = Modifier.size(34.dp)) {
+                Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            IconButton(onClick = onRequestSave, modifier = Modifier.size(40.dp)) {
-                Icon(Icons.Default.Save, contentDescription = "保存", modifier = Modifier.size(20.dp))
+            IconButton(onClick = onRequestSave, modifier = Modifier.size(34.dp)) {
+                Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
 
-        // Frequency response graph card
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
-        ) {
-            Box(
-                modifier = Modifier
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-                    .alpha(if (ui.eqEnabled) 1f else 0.35f)
-            ) {
-                EqResponseGraph(
-                    bands = ui.bands,
-                    selectedBand = ui.selectedBand,
-                    height = 136.dp
-                )
-            }
-        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
-        // 10-band vertical sliders card (fills remaining space so no scrolling is needed)
-        Card(
+        // Borderless full-width OLED analyzer graph
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 10.dp, vertical = 12.dp)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "ゲイン",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            MaterialTheme.colorScheme.surfaceContainerLow,
+                            MaterialTheme.colorScheme.background
+                        )
                     )
-                    Spacer(modifier = Modifier.weight(1f))
-                    Text(
-                        text = if (slidersLocked) "ロック中" else "周波数タップで詳細",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (slidersLocked) MaterialTheme.colorScheme.primary
+                )
+                .padding(horizontal = 14.dp, vertical = 6.dp)
+                .alpha(if (ui.eqEnabled) 1f else 0.3f)
+        ) {
+            EqResponseGraph(
+                bands = ui.bands,
+                selectedBand = ui.selectedBand,
+                height = 142.dp
+            )
+        }
+
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+        // 10-band Precision Console Faders
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .padding(horizontal = 10.dp, vertical = 8.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "10-BAND PARAMETRIC",
+                    fontSize = 10.sp,
+                    letterSpacing = 1.4.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.weight(1f))
+                Text(
+                    text = if (slidersLocked) s.locked else s.tapFreqDetail,
+                    fontSize = 10.5.sp,
+                    color = if (slidersLocked) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                IconButton(
+                    onClick = { slidersLocked = !slidersLocked },
+                    modifier = Modifier.size(28.dp)
+                ) {
+                    Icon(
+                        imageVector = if (slidersLocked) Icons.Default.Lock else Icons.Default.LockOpen,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = if (slidersLocked) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    IconButton(
-                        onClick = { slidersLocked = !slidersLocked },
-                        modifier = Modifier.size(32.dp)
+                }
+            }
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .alpha(if (ui.eqEnabled) 1f else 0.35f),
+                horizontalArrangement = Arrangement.spacedBy(1.dp)
+            ) {
+                ui.bands.forEachIndexed { idx, band ->
+                    val isSelected = idx == ui.selectedBand
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxSize(),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Icon(
-                            imageVector = if (slidersLocked) Icons.Default.Lock else Icons.Default.LockOpen,
-                            contentDescription = if (slidersLocked) "ロック解除" else "スライダーをロック",
-                            modifier = Modifier.size(18.dp),
-                            tint = if (slidersLocked) MaterialTheme.colorScheme.primary
+                        Text(
+                            text = if (band.type.hasGain) formatGainShort(band.gainDb) else "—",
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 9.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
                             else MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .alpha(if (ui.eqEnabled) 1f else 0.45f),
-                    horizontalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    ui.bands.forEachIndexed { idx, band ->
-                        val isSelected = idx == ui.selectedBand
-                        Column(
+                        Spacer(modifier = Modifier.height(4.dp))
+                        ConsoleFaderSlider(
+                            value = band.gainDb,
+                            selected = isSelected,
+                            enabled = band.type.hasGain && !slidersLocked,
+                            onValueChange = { newGain ->
+                                onUpdateBand(idx, { it.copy(gainDb = newGain) }, false)
+                            },
+                            onValueChangeFinished = {
+                                onUpdateBand(idx, { it }, true)
+                            },
+                            onDoubleTapReset = {
+                                onUpdateBand(idx, { it.copy(gainDb = 0f) }, true)
+                            },
                             modifier = Modifier
+                                .fillMaxWidth()
                                 .weight(1f)
-                                .fillMaxSize(),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth(0.92f)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(
+                                    if (isSelected) MaterialTheme.colorScheme.primaryContainer
+                                    else Color.Transparent
+                                )
+                                .border(
+                                    width = 1.dp,
+                                    color = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+                                    else MaterialTheme.colorScheme.outlineVariant,
+                                    shape = RoundedCornerShape(4.dp)
+                                )
+                                .clickable {
+                                    onSelectBand(idx)
+                                    showDetailSheet = true
+                                }
+                                .padding(vertical = 5.dp),
+                            contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = if (band.type.hasGain) formatGainShort(band.gainDb) else "—",
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                color = if (isSelected) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurface
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            VerticalGainSlider(
-                                value = band.gainDb,
-                                enabled = band.type.hasGain && !slidersLocked,
-                                onValueChange = { newGain ->
-                                    onUpdateBand(idx, { it.copy(gainDb = newGain) }, false)
-                                },
-                                onValueChangeFinished = {
-                                    onUpdateBand(idx, { it }, true)
-                                },
-                                onDoubleTapReset = {
-                                    onUpdateBand(idx, { it.copy(gainDb = 0f) }, true)
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f)
-                            )
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(
-                                        if (isSelected) MaterialTheme.colorScheme.primaryContainer
-                                        else MaterialTheme.colorScheme.surfaceContainerHigh
-                                    )
-                                    .clickable {
-                                        onSelectBand(idx)
-                                        showDetailSheet = true
-                                    }
-                                    .padding(vertical = 5.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = formatFreqShort(band.freqHz),
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
-                                    color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
-                                    else MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(3.dp))
-                            Text(
-                                text = band.type.shortName,
+                                text = formatFreqShort(band.freqHz),
+                                fontFamily = FontFamily.Monospace,
                                 fontSize = 9.5.sp,
-                                textAlign = TextAlign.Center,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
+                                else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
+                        Spacer(modifier = Modifier.height(3.dp))
+                        Text(
+                            text = band.type.shortName,
+                            fontFamily = FontFamily.Monospace,
+                            fontSize = 8.5.sp,
+                            textAlign = TextAlign.Center,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
+                        )
                     }
                 }
             }
@@ -382,6 +386,7 @@ fun EqScreen(
             sheetState = sheetState
         ) {
             BandDetailSheetContent(
+                strings = s,
                 bands = ui.bands,
                 selectedIndex = ui.selectedBand,
                 onSelectBand = onSelectBand,
@@ -394,17 +399,21 @@ fun EqScreen(
 }
 
 @Composable
-private fun VerticalGainSlider(
+private fun ConsoleFaderSlider(
     value: Float,
+    selected: Boolean,
     enabled: Boolean,
     onValueChange: (Float) -> Unit,
     onValueChangeFinished: () -> Unit,
     onDoubleTapReset: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+    val slotColor = MaterialTheme.colorScheme.outline
     val activeColor = MaterialTheme.colorScheme.primary
-    val handleOutline = MaterialTheme.colorScheme.surfaceContainerLow
+    val capTop = MaterialTheme.colorScheme.surfaceContainerHighest
+    val capBottom = MaterialTheme.colorScheme.surfaceContainerLow
+    val capBorder = if (selected) activeColor.copy(alpha = 0.6f) else MaterialTheme.colorScheme.outline
+    val ledColor = MaterialTheme.colorScheme.onPrimaryContainer
 
     fun yToGain(y: Float, height: Float): Float {
         val ratio = (1f - (y / height).coerceIn(0f, 1f))
@@ -414,12 +423,10 @@ private fun VerticalGainSlider(
 
     Canvas(
         modifier = modifier
-            .alpha(if (enabled) 1f else 0.4f)
+            .alpha(if (enabled) 1f else 0.35f)
             .pointerInput(enabled) {
                 if (!enabled) return@pointerInput
-                detectTapGestures(
-                    onDoubleTap = { onDoubleTapReset() }
-                )
+                detectTapGestures(onDoubleTap = { onDoubleTapReset() })
             }
             .pointerInput(enabled) {
                 if (!enabled) return@pointerInput
@@ -432,50 +439,43 @@ private fun VerticalGainSlider(
                 }
             }
     ) {
-        val trackW = 11.dp.toPx()
-        val trackLeft = (size.width - trackW) / 2f
-        val pad = 8.dp.toPx()
+        val pad = 10.dp.toPx()
         val usableH = (size.height - pad * 2).coerceAtLeast(1f)
-        val radius = CornerRadius(trackW / 2f, trackW / 2f)
-
-        // Inactive track
-        drawRoundRect(
-            color = trackColor,
-            topLeft = Offset(trackLeft, pad),
-            size = Size(trackW, usableH),
-            cornerRadius = radius
-        )
-
-        // Active fill from center (0 dB) to current value
+        val cx = size.width / 2f
+        val midY = pad + usableH / 2f
         val norm = ((value.coerceIn(-10f, 10f) + 10f) / 20f)
         val thumbY = pad + (1f - norm) * usableH
-        val midY = pad + usableH / 2f
-        val fillTop = minOf(midY, thumbY)
-        val fillHeight = kotlin.math.abs(thumbY - midY)
-        if (fillHeight > 0.5f) {
-            drawRoundRect(
-                color = activeColor,
-                topLeft = Offset(trackLeft, fillTop),
-                size = Size(trackW, fillHeight),
-                cornerRadius = radius
-            )
-        }
 
-        // M3 horizontal bar thumb with cutout gap
-        val handleW = 24.dp.toPx().coerceAtMost(size.width - 2.dp.toPx())
-        val handleH = 4.dp.toPx()
-        val gapH = 10.dp.toPx()
+        // Recessed hairline slot
+        drawLine(slotColor, Offset(cx, pad), Offset(cx, pad + usableH), strokeWidth = 2.dp.toPx())
+        // Center-zero detent tick
+        drawLine(slotColor, Offset(cx - 5.dp.toPx(), midY), Offset(cx + 5.dp.toPx(), midY), strokeWidth = 1.dp.toPx())
+        // Active line from center to thumb
+        drawLine(activeColor, Offset(cx, midY), Offset(cx, thumbY), strokeWidth = 2.dp.toPx())
+        // Machined rectangular console fader cap
+        val capW = 22.dp.toPx().coerceAtMost(size.width - 2.dp.toPx())
+        val capH = 13.dp.toPx()
+        val capLeft = cx - capW / 2f
+        val capTopY = thumbY - capH / 2f
+        val r = CornerRadius(3.dp.toPx(), 3.dp.toPx())
         drawRoundRect(
-            color = handleOutline,
-            topLeft = Offset((size.width - handleW) / 2f, thumbY - gapH / 2f),
-            size = Size(handleW, gapH),
-            cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+            brush = Brush.verticalGradient(listOf(capTop, capBottom), startY = capTopY, endY = capTopY + capH),
+            topLeft = Offset(capLeft, capTopY),
+            size = Size(capW, capH),
+            cornerRadius = r
         )
         drawRoundRect(
-            color = activeColor,
-            topLeft = Offset((size.width - handleW) / 2f, thumbY - handleH / 2f),
-            size = Size(handleW, handleH),
-            cornerRadius = CornerRadius(handleH / 2f, handleH / 2f)
+            color = capBorder,
+            topLeft = Offset(capLeft, capTopY),
+            size = Size(capW, capH),
+            cornerRadius = r,
+            style = Stroke(width = 1.dp.toPx())
+        )
+        drawLine(
+            color = ledColor,
+            start = Offset(capLeft + 4.dp.toPx(), thumbY),
+            end = Offset(capLeft + capW - 4.dp.toPx(), thumbY),
+            strokeWidth = 1.5.dp.toPx()
         )
     }
 }
@@ -483,6 +483,7 @@ private fun VerticalGainSlider(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun BandDetailSheetContent(
+    strings: AppStrings,
     bands: List<EqBand>,
     selectedIndex: Int,
     onSelectBand: (Int) -> Unit,
@@ -491,7 +492,6 @@ private fun BandDetailSheetContent(
     onClose: () -> Unit
 ) {
     val band = bands[selectedIndex]
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -504,17 +504,18 @@ private fun BandDetailSheetContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "バンド ${selectedIndex + 1} の詳細",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
+                text = strings.bandParams(selectedIndex + 1),
+                fontFamily = FontFamily.Monospace,
+                style = MaterialTheme.typography.titleSmall,
+                letterSpacing = 1.sp,
+                fontWeight = FontWeight.SemiBold
             )
             Spacer(modifier = Modifier.weight(1f))
             IconButton(onClick = onClose) {
-                Icon(Icons.Default.Close, contentDescription = "閉じる")
+                Icon(Icons.Default.Close, contentDescription = null)
             }
         }
 
-        // Band selector row
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -522,15 +523,29 @@ private fun BandDetailSheetContent(
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             bands.forEachIndexed { idx, b ->
-                FilterChip(
-                    selected = idx == selectedIndex,
+                val sel = idx == selectedIndex
+                Surface(
                     onClick = { onSelectBand(idx) },
-                    label = { Text(formatFreqShort(b.freqHz)) }
-                )
+                    shape = RoundedCornerShape(5.dp),
+                    color = if (sel) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                    border = BorderStroke(
+                        1.dp,
+                        if (sel) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+                        else MaterialTheme.colorScheme.outlineVariant
+                    )
+                ) {
+                    Text(
+                        text = formatFreqShort(b.freqHz),
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (sel) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                    )
+                }
             }
         }
 
-        // Filter type segmented buttons
         val types = listOf(
             FilterType.PEAKING,
             FilterType.LOW_SHELF,
@@ -545,15 +560,14 @@ private fun BandDetailSheetContent(
                     onClick = { onUpdateBandType(selectedIndex, type) },
                     shape = SegmentedButtonDefaults.itemShape(index = i, count = types.size)
                 ) {
-                    Text(type.shortName, maxLines = 1)
+                    Text(type.shortName, fontFamily = FontFamily.Monospace, maxLines = 1)
                 }
             }
         }
 
-        // Frequency (log scale 20..20000 Hz)
         val freqPos = (log10(band.freqHz.coerceIn(20, 20000) / 20.0) / 3.0).toFloat()
         ParamSliderRow(
-            label = "周波数",
+            label = strings.freqLabel,
             valueText = "${formatFreqShort(band.freqHz)} Hz",
             sliderPosition = freqPos,
             enabled = true,
@@ -569,7 +583,6 @@ private fun BandDetailSheetContent(
             }
         )
 
-        // Q (log scale 0.10..10.00)
         val qPos = (log10(band.q.coerceIn(0.1f, 10f) / 0.1) / 2.0).toFloat()
         ParamSliderRow(
             label = "Q",
@@ -588,13 +601,13 @@ private fun BandDetailSheetContent(
             }
         )
 
-        // Gain (-10.0..+10.0 dB)
         val gainPos = ((band.gainDb.coerceIn(-10f, 10f) + 10f) / 20f)
         ParamSliderRow(
-            label = "ゲイン",
+            label = "Gain",
             valueText = "${formatGainShort(band.gainDb)} dB",
             sliderPosition = gainPos,
             enabled = band.type.hasGain,
+            bidirectional = true,
             onSliderChange = { pos ->
                 val rounded = ((-10f + 20f * pos) * 10f).roundToInt() / 10f
                 onUpdateBand(selectedIndex, { it.copy(gainDb = rounded.coerceIn(-10f, 10f)) }, false)
@@ -614,6 +627,7 @@ private fun ParamSliderRow(
     valueText: String,
     sliderPosition: Float,
     enabled: Boolean,
+    bidirectional: Boolean = false,
     onSliderChange: (Float) -> Unit,
     onSliderFinished: () -> Unit,
     onStep: (Int) -> Unit
@@ -621,7 +635,7 @@ private fun ParamSliderRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .alpha(if (enabled) 1f else 0.38f),
+            .alpha(if (enabled) 1f else 0.35f),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -629,21 +643,25 @@ private fun ParamSliderRow(
             text = label,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.width(44.dp)
+            modifier = Modifier.width(46.dp)
         )
         StepperButton("−", enabled) { onStep(-1) }
-        Slider(
+        HairlineSlider(
             value = sliderPosition.coerceIn(0f, 1f),
+            enabled = enabled,
+            bidirectional = bidirectional,
             onValueChange = onSliderChange,
             onValueChangeFinished = onSliderFinished,
-            enabled = enabled,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier
+                .weight(1f)
+                .height(30.dp)
         )
         StepperButton("+", enabled) { onStep(1) }
         Text(
             text = valueText,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 12.5.sp,
+            fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.End,
             modifier = Modifier.width(68.dp),
             maxLines = 1
@@ -660,12 +678,13 @@ fun StepperButton(
     Surface(
         onClick = onClick,
         enabled = enabled,
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        modifier = Modifier.size(32.dp)
+        shape = RoundedCornerShape(6.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.size(30.dp)
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Text(text = text, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            Text(text = text, fontSize = 15.sp)
         }
     }
 }

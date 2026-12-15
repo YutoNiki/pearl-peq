@@ -7,6 +7,7 @@ import com.blackpearl.eq.audio.AudioPlaybackInfo
 import com.blackpearl.eq.audio.AudioPlaybackMonitor
 import com.blackpearl.eq.audio.NowPlayingInfo
 import com.blackpearl.eq.audio.NowPlayingTracker
+import com.blackpearl.eq.data.AppLanguage
 import com.blackpearl.eq.data.AppPreferences
 import com.blackpearl.eq.data.ColorPalette
 import com.blackpearl.eq.data.ThemeMode
@@ -27,12 +28,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-enum class AppTab(val label: String) {
-    TOP("Top"),
-    EQ("EQ"),
-    DAC("DAC設定"),
-    PRESETS("プリセット"),
-    SETTINGS("設定")
+enum class AppTab(val label: String, val visualIndex: Int) {
+    EQ("EQ", 0),
+    PRESETS("プリセット", 1),
+    TOP("Top", 2),
+    DAC("DAC設定", 3),
+    SETTINGS("設定", 4)
 }
 
 data class MainUiState(
@@ -50,17 +51,18 @@ data class MainUiState(
     val usb: UsbDeviceState = UsbDeviceState(),
     val audio: AudioPlaybackInfo = AudioPlaybackInfo(),
     val nowPlaying: NowPlayingInfo = NowPlayingInfo(),
-    val demoMode: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val colorPalette: ColorPalette = ColorPalette.DYNAMIC,
+    val colorPalette: ColorPalette = ColorPalette.BRONZE,
+    val language: AppLanguage = AppLanguage.JA,
     val snackbarMessage: String? = null
 ) {
-    val isActive: Boolean get() = usb.isConnected || demoMode
+    val isActive: Boolean get() = usb.isConnected
+    val strings: AppStrings get() = stringsFor(language)
 
     fun currentPresetName(): String {
         val all = DefaultEq.BUILT_IN_PRESETS + userPresets
-        val name = all.firstOrNull { it.id == activePresetId }?.name ?: "カスタム"
-        return if (isDirty) "$name（編集中）" else name
+        val name = all.firstOrNull { it.id == activePresetId }?.name ?: strings.custom
+        return if (isDirty) "$name *" else name
     }
 }
 
@@ -71,7 +73,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         MainUiState(
             userPresets = prefs.loadUserPresets(),
             themeMode = prefs.loadThemeMode(),
-            colorPalette = prefs.loadColorPalette()
+            colorPalette = prefs.loadColorPalette(),
+            language = prefs.loadLanguage()
         )
     )
     val ui: StateFlow<MainUiState> = _ui.asStateFlow()
@@ -108,12 +111,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     init {
         viewModelScope.launch {
             usbClient.state.collect { usbState ->
-                _ui.update { cur ->
-                    cur.copy(
-                        usb = usbState,
-                        demoMode = if (usbState.isConnected) false else cur.demoMode
-                    )
-                }
+                _ui.update { cur -> cur.copy(usb = usbState) }
             }
         }
         usbClient.start()
@@ -160,11 +158,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun disconnectDevice() {
         usbClient.disconnect()
-        _ui.update { it.copy(demoMode = false, snackbarMessage = "接続を解除しました") }
-    }
-
-    fun toggleDemoMode() {
-        _ui.update { it.copy(demoMode = !it.demoMode) }
+        _ui.update { it.copy(snackbarMessage = it.strings.snackDisconnected) }
     }
 
     fun selectTab(tab: AppTab) {
@@ -213,7 +207,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 eqEnabled = true,
                 activePresetId = "flat",
                 isDirty = false,
-                snackbarMessage = "フラットに戻しました"
+                snackbarMessage = it.strings.snackFlat
             )
         }
         scheduleSendBands(flat, immediate = true)
@@ -226,7 +220,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 eqEnabled = true,
                 activePresetId = preset.id,
                 isDirty = false,
-                snackbarMessage = "「${preset.name}」を適用しました"
+                snackbarMessage = it.strings.snackApplied(preset.name)
             )
         }
         scheduleSendBands(preset.bands, immediate = true)
@@ -238,7 +232,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val newPreset = EqPreset(
             id = "u_${System.currentTimeMillis()}",
             name = trimmed,
-            description = "マイプリセット",
+            description = "",
             bands = _ui.value.bands,
             isBuiltIn = false
         )
@@ -249,7 +243,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 userPresets = updated,
                 activePresetId = newPreset.id,
                 isDirty = false,
-                snackbarMessage = "「$trimmed」を保存しました"
+                snackbarMessage = it.strings.snackSaved(trimmed)
             )
         }
     }
@@ -271,7 +265,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             it.copy(
                 userPresets = updated,
                 activePresetId = if (it.activePresetId == id) null else it.activePresetId,
-                snackbarMessage = "プリセットを削除しました"
+                snackbarMessage = it.strings.snackDeleted
             )
         }
     }
@@ -309,6 +303,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setColorPalette(palette: ColorPalette) {
         prefs.saveColorPalette(palette)
         _ui.update { it.copy(colorPalette = palette) }
+    }
+
+    fun setLanguage(lang: AppLanguage) {
+        prefs.saveLanguage(lang)
+        _ui.update { it.copy(language = lang) }
     }
 
     fun clearSnackbar() {

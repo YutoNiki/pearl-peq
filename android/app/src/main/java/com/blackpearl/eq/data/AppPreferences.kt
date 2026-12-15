@@ -7,15 +7,21 @@ import com.blackpearl.eq.dsp.FilterType
 import org.json.JSONArray
 import org.json.JSONObject
 
-enum class ThemeMode(val label: String) {
-    SYSTEM("システム連動"),
-    LIGHT("ライト"),
-    DARK("ダーク")
+enum class ThemeMode {
+    SYSTEM,
+    DARK,
+    LIGHT
 }
 
-enum class ColorPalette(val label: String, val subtitle: String?) {
-    DYNAMIC("端末アクセントカラー", "壁紙の色に合わせる"),
-    GRAYSCALE("グレースケール", null)
+enum class ColorPalette {
+    BRONZE,
+    MONO,
+    DYNAMIC
+}
+
+enum class AppLanguage {
+    JA,
+    EN
 }
 
 class AppPreferences(context: Context) {
@@ -31,12 +37,21 @@ class AppPreferences(context: Context) {
     }
 
     fun loadColorPalette(): ColorPalette {
-        val name = prefs.getString("color_palette", ColorPalette.DYNAMIC.name)
-        return ColorPalette.entries.firstOrNull { it.name == name } ?: ColorPalette.DYNAMIC
+        val name = prefs.getString("color_palette_v3", ColorPalette.BRONZE.name)
+        return ColorPalette.entries.firstOrNull { it.name == name } ?: ColorPalette.BRONZE
     }
 
     fun saveColorPalette(palette: ColorPalette) {
-        prefs.edit().putString("color_palette", palette.name).apply()
+        prefs.edit().putString("color_palette_v3", palette.name).apply()
+    }
+
+    fun loadLanguage(): AppLanguage {
+        val name = prefs.getString("app_language", AppLanguage.JA.name)
+        return AppLanguage.entries.firstOrNull { it.name == name } ?: AppLanguage.JA
+    }
+
+    fun saveLanguage(lang: AppLanguage) {
+        prefs.edit().putString("app_language", lang.name).apply()
     }
 
     fun loadUserPresets(): List<EqPreset> {
@@ -58,7 +73,7 @@ class AppPreferences(context: Context) {
                 EqPreset(
                     id = obj.getString("id"),
                     name = obj.getString("name"),
-                    description = obj.optString("desc", "マイプリセット"),
+                    description = obj.optString("desc", ""),
                     bands = bands,
                     isBuiltIn = false
                 )

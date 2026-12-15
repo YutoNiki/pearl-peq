@@ -17,6 +17,70 @@ import androidx.core.view.WindowCompat
 import com.blackpearl.eq.data.ColorPalette
 import com.blackpearl.eq.data.ThemeMode
 
+// Modern Flagship DAP: Obsidian Black + Restrained Warm Titanium-Bronze
+private val BronzeDark = darkColorScheme(
+    primary = Color(0xFFC9AA78),
+    onPrimary = Color(0xFF14110B),
+    primaryContainer = Color(0xFF282219),
+    onPrimaryContainer = Color(0xFFE2CBA1),
+    secondary = Color(0xFFA89F91),
+    onSecondary = Color(0xFF141311),
+    secondaryContainer = Color(0xFF1F1D19),
+    onSecondaryContainer = Color(0xFFE2CBA1),
+    background = Color(0xFF09090B),
+    onBackground = Color(0xFFF2F2F4),
+    surface = Color(0xFF09090B),
+    onSurface = Color(0xFFF2F2F4),
+    surfaceVariant = Color(0xFF18181C),
+    onSurfaceVariant = Color(0xFF8B8B93),
+    surfaceContainerLowest = Color(0xFF060608),
+    surfaceContainerLow = Color(0xFF111114),
+    surfaceContainer = Color(0xFF141418),
+    surfaceContainerHigh = Color(0xFF18181C),
+    surfaceContainerHighest = Color(0xFF232329),
+    outline = Color(0xFF3A3A42),
+    outlineVariant = Color(0xFF222227)
+)
+
+// Modern Flagship DAP: Warm Alabaster Light + Bronze
+private val BronzeLight = lightColorScheme(
+    primary = Color(0xFF9A7B4C),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFEDE4D4),
+    onPrimaryContainer = Color(0xFF5A4424),
+    secondary = Color(0xFF6C6B66),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFEAE7E0),
+    onSecondaryContainer = Color(0xFF24221E),
+    background = Color(0xFFF5F4F1),
+    onBackground = Color(0xFF141416),
+    surface = Color(0xFFF5F4F1),
+    onSurface = Color(0xFF141416),
+    surfaceVariant = Color(0xFFECEAE4),
+    onSurfaceVariant = Color(0xFF6C6B66),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFF0EEE9),
+    surfaceContainerHigh = Color(0xFFECEAE4),
+    surfaceContainerHighest = Color(0xFFE0DDD5),
+    outline = Color(0xFFC5C2B9),
+    outlineVariant = Color(0xFFE2DFD8)
+)
+
+private val MonoDark = BronzeDark.copy(
+    primary = Color(0xFFE4E4E7),
+    onPrimary = Color(0xFF09090B),
+    primaryContainer = Color(0xFF242429),
+    onPrimaryContainer = Color(0xFFFFFFFF)
+)
+
+private val MonoLight = BronzeLight.copy(
+    primary = Color(0xFF18181B),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFE4E4E7),
+    onPrimaryContainer = Color(0xFF09090B)
+)
+
 private val FallbackDynamicDark = darkColorScheme(
     primary = Color(0xFFADC6FF),
     onPrimary = Color(0xFF002E69),
@@ -65,58 +129,6 @@ private val FallbackDynamicLight = lightColorScheme(
     outlineVariant = Color(0xFFC4C6D0)
 )
 
-private val GrayscaleDark = darkColorScheme(
-    primary = Color(0xFFE6E6E6),
-    onPrimary = Color(0xFF161616),
-    primaryContainer = Color(0xFF343434),
-    onPrimaryContainer = Color(0xFFF2F2F2),
-    secondary = Color(0xFFC4C4C4),
-    onSecondary = Color(0xFF1D1D1D),
-    secondaryContainer = Color(0xFF2F2F2F),
-    onSecondaryContainer = Color(0xFFE8E8E8),
-    tertiary = Color(0xFFA8A8A8),
-    onTertiary = Color(0xFF1A1A1A),
-    background = Color(0xFF0E0E0E),
-    onBackground = Color(0xFFEDEDED),
-    surface = Color(0xFF0E0E0E),
-    onSurface = Color(0xFFEDEDED),
-    surfaceVariant = Color(0xFF333333),
-    onSurfaceVariant = Color(0xFFB5B5B5),
-    surfaceContainerLowest = Color(0xFF090909),
-    surfaceContainerLow = Color(0xFF151515),
-    surfaceContainer = Color(0xFF1B1B1B),
-    surfaceContainerHigh = Color(0xFF242424),
-    surfaceContainerHighest = Color(0xFF2E2E2E),
-    outline = Color(0xFF707070),
-    outlineVariant = Color(0xFF363636)
-)
-
-private val GrayscaleLight = lightColorScheme(
-    primary = Color(0xFF222222),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFDEDEDE),
-    onPrimaryContainer = Color(0xFF121212),
-    secondary = Color(0xFF4D4D4D),
-    onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFE4E4E4),
-    onSecondaryContainer = Color(0xFF1A1A1A),
-    tertiary = Color(0xFF666666),
-    onTertiary = Color(0xFFFFFFFF),
-    background = Color(0xFFFAFAFA),
-    onBackground = Color(0xFF161616),
-    surface = Color(0xFFFAFAFA),
-    onSurface = Color(0xFF161616),
-    surfaceVariant = Color(0xFFE5E5E5),
-    onSurfaceVariant = Color(0xFF525252),
-    surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF3F3F3),
-    surfaceContainer = Color(0xFFEEEEEE),
-    surfaceContainerHigh = Color(0xFFE6E6E6),
-    surfaceContainerHighest = Color(0xFFDDDDDD),
-    outline = Color(0xFF7A7A7A),
-    outlineVariant = Color(0xFFCCCCCC)
-)
-
 @Composable
 fun BlackPearlTheme(
     themeMode: ThemeMode,
@@ -131,7 +143,8 @@ fun BlackPearlTheme(
 
     val context = LocalContext.current
     val colorScheme = when (colorPalette) {
-        ColorPalette.GRAYSCALE -> if (darkTheme) GrayscaleDark else GrayscaleLight
+        ColorPalette.BRONZE -> if (darkTheme) BronzeDark else BronzeLight
+        ColorPalette.MONO -> if (darkTheme) MonoDark else MonoLight
         ColorPalette.DYNAMIC -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)

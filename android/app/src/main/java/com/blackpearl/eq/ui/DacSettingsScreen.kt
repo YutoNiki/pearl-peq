@@ -1,6 +1,10 @@
 package com.blackpearl.eq.ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -8,16 +12,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -27,9 +28,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.blackpearl.eq.dsp.DacFilter
 import com.blackpearl.eq.dsp.DacWorkMode
 import com.blackpearl.eq.dsp.OutputGainMode
@@ -44,195 +48,224 @@ fun DacSettingsScreen(
     onSelectGainMode: (OutputGainMode) -> Unit,
     onBalanceChange: (Int, Boolean) -> Unit
 ) {
+    val s = ui.strings
+    val balText = when {
+        ui.balance == 0 -> "L 0.0  ·  R 0.0 dB"
+        ui.balance < 0 -> "L 0.0  ·  R ${ui.balance}.0 dB"
+        else -> "L -${ui.balance}.0  ·  R 0.0 dB"
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // DAC Digital Filters
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
+        // Digital Filter Section with large impulse-response preview
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = "DACデジタルフィルター",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(bottom = 2.dp)
-                )
+            SectionHeader(title = s.dacFilterSection, value = ui.dacFilter.title)
 
-                DacFilter.entries.forEach { filter ->
-                    val selected = ui.dacFilter == filter
-                    Surface(
-                        onClick = { onSelectFilter(filter) },
-                        shape = RoundedCornerShape(16.dp),
-                        color = if (selected) MaterialTheme.colorScheme.primaryContainer
-                        else MaterialTheme.colorScheme.surfaceContainerHigh
-                    ) {
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(84.dp)
+            ) {
+                FilterImpulseWave(
+                    kind = ui.dacFilter.waveKind,
+                    scale = ui.dacFilter.waveScale,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                )
+            }
+
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column {
+                    DacFilter.entries.forEachIndexed { idx, filter ->
+                        if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        val selected = ui.dacFilter == filter
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 10.dp, vertical = 10.dp),
+                                .background(
+                                    if (selected) MaterialTheme.colorScheme.primaryContainer
+                                    else Color.Transparent
+                                )
+                                .clickable { onSelectFilter(filter) }
+                                .padding(horizontal = 12.dp, vertical = 11.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            RadioButton(
-                                selected = selected,
-                                onClick = { onSelectFilter(filter) },
-                                modifier = Modifier.size(24.dp)
+                            Box(
+                                modifier = Modifier
+                                    .width(3.5.dp)
+                                    .height(24.dp)
+                                    .background(
+                                        if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                        RoundedCornerShape(2.dp)
+                                    )
                             )
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = filter.title,
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = FontFamily.Monospace,
+                                    fontSize = 12.5.sp,
+                                    letterSpacing = 0.5.sp,
+                                    fontWeight = FontWeight.SemiBold,
                                     color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
                                     else MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = filter.description,
+                                    text = s.filterDesc(filter),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
-                                    else MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            FilterImpulseWave(
-                                kind = filter.waveKind,
-                                scale = filter.waveScale,
-                                color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
-                                else MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(width = 60.dp, height = 36.dp)
-                            )
                         }
                     }
                 }
             }
         }
 
-        // DAC Work Mode
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+        // Amp Architecture
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = "DAC動作モード",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold
-                )
-                val modes = DacWorkMode.entries
-                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                    modes.forEachIndexed { idx, mode ->
-                        SegmentedButton(
-                            selected = ui.workMode == mode,
-                            onClick = { onSelectWorkMode(mode) },
-                            shape = SegmentedButtonDefaults.itemShape(index = idx, count = modes.size)
-                        ) {
-                            Text(mode.label)
-                        }
+            SectionHeader(title = s.ampSection, value = ui.workMode.label.uppercase())
+            val modes = DacWorkMode.entries
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                modes.forEachIndexed { idx, mode ->
+                    SegmentedButton(
+                        selected = ui.workMode == mode,
+                        onClick = { onSelectWorkMode(mode) },
+                        shape = SegmentedButtonDefaults.itemShape(index = idx, count = modes.size)
+                    ) {
+                        Text(mode.label)
                     }
                 }
             }
         }
+
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
         // Output Gain
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Text(
-                    text = "出力ゲイン",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold
-                )
-                val gains = OutputGainMode.entries
-                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                    gains.forEachIndexed { idx, gain ->
-                        SegmentedButton(
-                            selected = ui.gainMode == gain,
-                            onClick = { onSelectGainMode(gain) },
-                            shape = SegmentedButtonDefaults.itemShape(index = idx, count = gains.size)
-                        ) {
-                            Text(gain.label)
-                        }
+            SectionHeader(title = s.outGainSection, value = ui.gainMode.label.uppercase())
+            val gains = OutputGainMode.entries
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                gains.forEachIndexed { idx, gain ->
+                    SegmentedButton(
+                        selected = ui.gainMode == gain,
+                        onClick = { onSelectGainMode(gain) },
+                        shape = SegmentedButtonDefaults.itemShape(index = idx, count = gains.size)
+                    ) {
+                        Text(gain.label)
                     }
                 }
             }
         }
 
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
         // Channel Balance
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+            SectionHeader(title = s.balanceSection, value = balText)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "左右バランス",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold
+                    text = "L",
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.width(14.dp),
+                    textAlign = TextAlign.Center
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Text(
-                        text = "L",
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.width(16.dp),
-                        textAlign = TextAlign.Center
-                    )
-                    StepperButton("−", enabled = ui.balance > -15) {
-                        onBalanceChange(ui.balance - 1, true)
-                    }
-                    Slider(
-                        value = ui.balance.toFloat(),
-                        onValueChange = { onBalanceChange(it.roundToInt(), false) },
-                        onValueChangeFinished = { onBalanceChange(ui.balance, true) },
-                        valueRange = -15f..15f,
-                        modifier = Modifier.weight(1f)
-                    )
-                    StepperButton("+", enabled = ui.balance < 15) {
-                        onBalanceChange(ui.balance + 1, true)
-                    }
-                    Text(
-                        text = "R",
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.width(16.dp),
-                        textAlign = TextAlign.Center
-                    )
+                StepperButton("−", enabled = ui.balance > -15) {
+                    onBalanceChange(ui.balance - 1, true)
                 }
-                val balDesc = when {
-                    ui.balance == 0 -> "中央（0 dB）"
-                    ui.balance < 0 -> "L寄り（R ${ui.balance} dB）"
-                    else -> "R寄り（L -${ui.balance} dB）"
+                HairlineSlider(
+                    value = ((ui.balance + 15) / 30f).coerceIn(0f, 1f),
+                    bidirectional = true,
+                    onValueChange = { r -> onBalanceChange((-15f + 30f * r).roundToInt(), false) },
+                    onValueChangeFinished = { onBalanceChange(ui.balance, true) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(30.dp)
+                )
+                StepperButton("+", enabled = ui.balance < 15) {
+                    onBalanceChange(ui.balance + 1, true)
                 }
                 Text(
-                    text = balDesc,
-                    style = MaterialTheme.typography.bodySmall,
+                    text = "R",
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.width(14.dp),
                     textAlign = TextAlign.Center
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+}
+
+@Composable
+fun SectionHeader(
+    title: String,
+    value: String? = null
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = title,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 1.4.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        if (value != null) {
+            Text(
+                text = value,
+                fontFamily = FontFamily.Monospace,
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
     }
 }

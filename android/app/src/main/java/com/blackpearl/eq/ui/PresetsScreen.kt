@@ -1,5 +1,6 @@
 package com.blackpearl.eq.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,9 +23,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -32,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -54,111 +53,115 @@ fun PresetsScreen(
     onRenamePreset: (String, String) -> Unit,
     onDeletePreset: (String) -> Unit
 ) {
+    val s = ui.strings
     var renamingPreset by remember { mutableStateOf<EqPreset?>(null) }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Button(
-            onClick = onRequestSave,
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(999.dp)
-        ) {
-            Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("現在のEQを保存")
-        }
-
-        // User presets
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
-        ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+        Box(modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) {
+            Surface(
+                onClick = onRequestSave,
+                shape = RoundedCornerShape(8.dp),
+                color = MaterialTheme.colorScheme.primaryContainer,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.padding(vertical = 12.dp),
+                    horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = "マイプリセット",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold
+                    Icon(
+                        Icons.Default.Save,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.size(18.dp)
                     )
-                    Spacer(modifier = Modifier.weight(1f))
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "${ui.userPresets.size}件",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        text = s.saveCurrentEq,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        fontWeight = FontWeight.SemiBold
                     )
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                if (ui.userPresets.isEmpty()) {
-                    Text(
-                        text = "まだありません。EQを調整して保存してください。",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(vertical = 8.dp)
-                    )
-                } else {
-                    ui.userPresets.forEachIndexed { idx, preset ->
-                        if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                        PresetRow(
-                            preset = preset,
-                            isActive = ui.activePresetId == preset.id && !ui.isDirty,
-                            onApply = { onApplyPreset(preset) },
-                            onRename = { renamingPreset = preset },
-                            onDelete = { onDeletePreset(preset.id) }
-                        )
-                    }
                 }
             }
         }
 
-        // Built-in presets
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp)
         ) {
-            Column(modifier = Modifier.padding(14.dp)) {
+            SectionHeader(title = s.myPresets, value = s.countPresets(ui.userPresets.size))
+            Spacer(modifier = Modifier.height(8.dp))
+            if (ui.userPresets.isEmpty()) {
                 Text(
-                    text = "内蔵プリセット",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold
+                    text = s.noSavedPresets,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 6.dp)
                 )
-                Spacer(modifier = Modifier.height(8.dp))
-                DefaultEq.BUILT_IN_PRESETS.forEachIndexed { idx, preset ->
-                    if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+            } else {
+                ui.userPresets.forEachIndexed { idx, preset ->
+                    if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     PresetRow(
                         preset = preset,
+                        description = s.presetDesc(preset.id),
                         isActive = ui.activePresetId == preset.id && !ui.isDirty,
+                        renameLabel = s.renameBtn,
+                        deleteLabel = s.deleteBtn,
                         onApply = { onApplyPreset(preset) },
-                        onRename = null,
-                        onDelete = null
+                        onRename = { renamingPreset = preset },
+                        onDelete = { onDeletePreset(preset.id) }
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp)
+        ) {
+            SectionHeader(title = s.builtInPresets)
+            Spacer(modifier = Modifier.height(8.dp))
+            DefaultEq.BUILT_IN_PRESETS.forEachIndexed { idx, preset ->
+                if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                PresetRow(
+                    preset = preset,
+                    description = s.presetDesc(preset.id),
+                    isActive = ui.activePresetId == preset.id && !ui.isDirty,
+                    renameLabel = s.renameBtn,
+                    deleteLabel = s.deleteBtn,
+                    onApply = { onApplyPreset(preset) },
+                    onRename = null,
+                    onDelete = null
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
     }
 
     renamingPreset?.let { target ->
         var text by remember(target.id) { mutableStateOf(target.name) }
         AlertDialog(
             onDismissRequest = { renamingPreset = null },
-            title = { Text("プリセット名を変更") },
+            title = { Text(s.renameDialogTitle) },
             text = {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
                     singleLine = true,
-                    label = { Text("名前") }
+                    label = { Text(s.nameFieldLabel) }
                 )
             },
             confirmButton = {
@@ -168,10 +171,10 @@ fun PresetsScreen(
                         renamingPreset = null
                     },
                     enabled = text.isNotBlank()
-                ) { Text("変更") }
+                ) { Text(s.renameBtn) }
             },
             dismissButton = {
-                TextButton(onClick = { renamingPreset = null }) { Text("キャンセル") }
+                TextButton(onClick = { renamingPreset = null }) { Text(s.cancelBtn) }
             }
         )
     }
@@ -180,7 +183,10 @@ fun PresetsScreen(
 @Composable
 private fun PresetRow(
     preset: EqPreset,
+    description: String,
     isActive: Boolean,
+    renameLabel: String,
+    deleteLabel: String,
     onApply: () -> Unit,
     onRename: (() -> Unit)?,
     onDelete: (() -> Unit)?
@@ -190,55 +196,55 @@ private fun PresetRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onApply)
-            .padding(vertical = 10.dp, horizontal = 4.dp),
+            .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = preset.name,
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                    color = if (isActive) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
                 )
                 if (isActive) {
                     Spacer(modifier = Modifier.width(6.dp))
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = null,
-                        modifier = Modifier.size(16.dp),
+                        modifier = Modifier.size(15.dp),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
             }
             Text(
-                text = preset.description,
+                text = description,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         MiniEqCurve(
             bands = preset.bands,
-            modifier = Modifier.size(width = 72.dp, height = 28.dp)
+            modifier = Modifier.size(width = 64.dp, height = 24.dp)
         )
         if (onRename != null && onDelete != null) {
             Box {
-                IconButton(onClick = { menuExpanded = true }) {
-                    Icon(Icons.Default.MoreVert, contentDescription = "メニュー")
+                IconButton(onClick = { menuExpanded = true }, modifier = Modifier.size(34.dp)) {
+                    Icon(Icons.Default.MoreVert, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                     DropdownMenuItem(
-                        text = { Text("名前を変更") },
-                        leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null) },
+                        text = { Text(renameLabel) },
+                        leadingIcon = { Icon(Icons.Default.Edit, null) },
                         onClick = {
                             menuExpanded = false
                             onRename()
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("削除") },
-                        leadingIcon = { Icon(Icons.Default.Delete, contentDescription = null) },
+                        text = { Text(deleteLabel) },
+                        leadingIcon = { Icon(Icons.Default.Delete, null) },
                         onClick = {
                             menuExpanded = false
                             onDelete()
