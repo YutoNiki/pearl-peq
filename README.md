@@ -19,7 +19,7 @@ Kotlin + Jetpack Compose（Material Design 3）で独自実装し、Android の 
 
 ブラウザ上で 5 画面（Top・EQ・DAC 設定・プリセット・設定）の操作感を確認できます。
 
-👉 **[PearlPEQ UI Mockup を開く（GitHub Pages）](https://eucaly-labs.net/pearl-peq/)**
+👉 **[PearlPEQ App UI Demo を開く（GitHub Pages）](https://eucaly-labs.net/pearl-peq/)**
 
 ## ダウンロード / Download
 
