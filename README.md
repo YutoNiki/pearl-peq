@@ -53,7 +53,7 @@
 
 Download the latest APK from the [Releases](https://github.com/YutoNiki/pearl-peq/releases/latest) page.
 
-1. Download `PearlPEQ-v1.0.0.apk` on your Android device (Android 10+).
+1. Download the latest `PearlPEQ-v*.apk` on your Android device (Android 10+).
 2. Enable **Install unknown apps** when prompted and install the APK.
 3. Connect your TRN Black Pearl via USB-C and grant USB access permission.
 
