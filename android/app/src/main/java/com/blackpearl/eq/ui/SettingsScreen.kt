@@ -119,6 +119,23 @@ fun SettingsScreen(
             }
         }
 
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+        // About & Disclaimer
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            SectionHeader(title = s.aboutSection, value = "MIT")
+            Text(
+                text = s.aboutDisclaimer,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
         Spacer(modifier = Modifier.height(16.dp))
     }
 }

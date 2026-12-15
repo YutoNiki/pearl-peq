@@ -264,7 +264,7 @@ fun SplashOverlay() {
         }
 
         Text(
-            text = "Black Pearl",
+            text = "PearlPEQ",
             color = Color(0xFFE6EAF0).copy(alpha = 0.92f),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,

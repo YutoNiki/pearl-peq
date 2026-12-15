@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BlackPearlEQ"
+rootProject.name = "PearlPEQ"
 include(":app")
