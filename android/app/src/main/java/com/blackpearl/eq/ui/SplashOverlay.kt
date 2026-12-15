@@ -83,19 +83,19 @@ half4 main(float2 fragCoord) {
     float emboss = clamp(slope * 0.55 + 0.5, 0.0, 1.0);
 
     // Base dark glossy obsidian water
-    float3 baseCol = float3(0.012, 0.014, 0.018);
+    float3 baseCol = float3(0.014, 0.012, 0.010);
     float3 col = baseCol;
 
     // Mask out flat untouched areas so pure black stays pure black
     float activity = clamp(length(normal.xy) * 2.6, 0.0, 1.0);
 
-    // Subtle metallic-water embossed shading
-    float3 litTint = float3(0.76, 0.80, 0.86);
-    float3 rimTint = float3(0.42, 0.48, 0.56);
-    col += litTint * (diff1 * 0.14 + emboss * 0.12) * activity;
-    col += litTint * spec1 * 0.68 * activity;
-    col += float3(1.0, 1.0, 1.0) * glint1 * 0.95 * activity;
-    col += rimTint * spec2 * 0.30 * activity;
+    // Warm champagne-bronze embossed shading
+    float3 litTint = float3(0.84, 0.72, 0.52);
+    float3 rimTint = float3(0.56, 0.44, 0.28);
+    col += litTint * (diff1 * 0.16 + emboss * 0.14) * activity;
+    col += litTint * spec1 * 0.72 * activity;
+    col += float3(1.0, 0.94, 0.82) * glint1 * 0.92 * activity;
+    col += rimTint * spec2 * 0.34 * activity;
 
     // Gentle radial vignette + smooth global fade-out near end of animation
     float vig = 1.0 - smoothstep(0.45, 0.95, r);
@@ -147,7 +147,7 @@ fun SplashOverlay() {
                         val radius = baseRadius + (maxRadius - baseRadius) * local
                         val alpha = (1f - local) * (1f - local) * 0.55f
                         drawCircle(
-                            color = Color.White.copy(alpha = alpha),
+                            color = Color(0xFFC9AA78).copy(alpha = alpha),
                             radius = radius,
                             center = center,
                             style = Stroke(width = 3.dp.toPx())
@@ -184,14 +184,14 @@ fun SplashOverlay() {
                     center = Offset(c.x + 3.dp.toPx(), c.y + 5.dp.toPx())
                 )
 
-                // 3D obsidian / Black Pearl sphere body
+                // 3D obsidian / Black Pearl sphere body with subtle warm bronze sheen
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            Color(0xFF3E444F),
-                            Color(0xFF1A1D24),
-                            Color(0xFF0A0B0E),
-                            Color(0xFF232830)
+                            Color(0xFF4A3F32),
+                            Color(0xFF1D1915),
+                            Color(0xFF0A0908),
+                            Color(0xFF2B241B)
                         ),
                         center = Offset(c.x - r * 0.32f, c.y - r * 0.34f),
                         radius = r * 1.32f
@@ -200,12 +200,12 @@ fun SplashOverlay() {
                     center = c
                 )
 
-                // Glossy specular highlight (upper-left)
+                // Glossy champagne-bronze specular highlight (upper-left)
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            Color.White.copy(alpha = 0.42f),
-                            Color.White.copy(alpha = 0.08f),
+                            Color(0xFFF5E5C8).copy(alpha = 0.42f),
+                            Color(0xFFC9AA78).copy(alpha = 0.10f),
                             Color.Transparent
                         ),
                         center = Offset(c.x - r * 0.34f, c.y - r * 0.36f),
@@ -215,13 +215,13 @@ fun SplashOverlay() {
                     center = Offset(c.x - r * 0.34f, c.y - r * 0.36f)
                 )
 
-                // Subtle embossed bevel ring
+                // Subtle bronze embossed bevel ring
                 drawCircle(
                     brush = Brush.linearGradient(
                         colors = listOf(
-                            Color.White.copy(alpha = 0.38f),
+                            Color(0xFFE2CBA1).copy(alpha = 0.48f),
                             Color.Transparent,
-                            Color.White.copy(alpha = 0.12f)
+                            Color(0xFFC9AA78).copy(alpha = 0.20f)
                         ),
                         start = Offset(0f, 0f),
                         end = Offset(size.width, size.height)
@@ -249,10 +249,10 @@ fun SplashOverlay() {
                         size = Size(barW, h),
                         cornerRadius = CornerRadius(barW / 2f, barW / 2f)
                     )
-                    // Metallic silver-white bar
+                    // Champagne-bronze metallic bar
                     drawRoundRect(
                         brush = Brush.verticalGradient(
-                            colors = listOf(Color.White, Color(0xFFB8C0CC)),
+                            colors = listOf(Color(0xFFF3E2C3), Color(0xFFB39058)),
                             startY = bottomY - h,
                             endY = bottomY
                         ),
@@ -265,7 +265,7 @@ fun SplashOverlay() {
 
         Text(
             text = "PearlPEQ",
-            color = Color(0xFFE6EAF0).copy(alpha = 0.92f),
+            color = Color(0xFFE6D6BA).copy(alpha = 0.92f),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 2.sp,
