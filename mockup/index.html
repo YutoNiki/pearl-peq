@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Pearl EQ – デザインモック</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;background:#d9dce3;color:#1b1d22;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+/* ===== page controls ===== */
+.page{display:flex;gap:24px;padding:20px;align-items:flex-start}
+.panel{flex:0 0 330px;width:330px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 12px #0001;position:sticky;top:20px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;gap:14px}
+.panel h1{font-size:17px}
+.panel p.note{font-size:12px;color:#666;line-height:1.5}
+.ctl label{display:block;font-size:12px;color:#555;margin-bottom:6px;font-weight:600}
+.pseg{display:flex;background:#eef0f4;border-radius:10px;padding:3px}
+.pseg button{flex:1;padding:7px 4px;border-radius:8px;font-size:13px}
+.pseg button.on{background:#fff;box-shadow:0 1px 3px #0002;font-weight:700}
+.sw{display:flex;gap:8px;align-items:center}
+.sw>button{width:28px;height:28px;border-radius:50%;border:3px solid transparent}
+.sw>button.on{border-color:#1b1d22}
+.log{flex:1;min-height:120px;background:#11151c;color:#9fe8ff;border-radius:10px;padding:10px;font:11px/1.5 ui-monospace,Menlo,monospace;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.log .c{color:#7d8899}
+.stage{flex:1;min-width:0;display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.pwrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pwrap .cap{font-size:13px;font-weight:700;color:#333;background:#fff;padding:4px 12px;border-radius:99px}
+/* ===== phone ===== */
+.phone{width:390px;height:844px;border-radius:48px;background:#000;padding:10px;box-shadow:0 20px 50px #0004}
+.phone-in{width:100%;height:100%;border-radius:40px;overflow:hidden;position:relative}
+/* ===== app (themed by CSS vars) ===== */
+.app{height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--on);position:relative;user-select:none;-webkit-user-select:none}
+.sbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600}
+.gbar{height:22px;display:flex;justify-content:center;align-items:center;background:var(--nav)}
+.gbar i{width:120px;height:4px;border-radius:2px;background:var(--on);opacity:.5}
+.top{display:flex;align-items:center;gap:10px;padding:6px 16px 10px}
+.top .dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.top .dot.off{background:#888;box-shadow:none}
+.top .name{flex:1;line-height:1.25}
+.top .name b{font-size:16px;display:block}
+.top .name small{font-size:11.5px;color:var(--on2)}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.ib:active{background:var(--surface2)}
+.ib svg,.nav svg,.btn svg{width:22px;height:22px;fill:currentColor}
+.content{flex:1;overflow-y:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.content::-webkit-scrollbar{display:none}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:14px;border:var(--card-border)}
+.card h3{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3 .sub{font-weight:400;color:var(--on2);font-size:12px;margin-left:auto}
+.row{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:var(--r-pill);border:1px solid var(--outline);font-size:13px;white-space:nowrap}
+.chip svg{width:18px;height:18px;fill:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:var(--r-pill);font-size:14px;font-weight:600}
+.btn.fill{background:var(--accent);color:var(--on-accent)}
+.btn.tonal{background:var(--accent-soft);color:var(--on-accent-soft)}
+.btn.out{border:1px solid var(--outline)}
+.btn svg{width:18px;height:18px}
+/* graph */
+.graph{display:block;width:100%;height:auto;touch-action:none}
+.graph .grid{stroke:var(--grid);stroke-width:1}
+.graph .zero{stroke:var(--on2);stroke-width:1;opacity:.5}
+.graph text{fill:var(--on2);font-size:9px}
+.graph .curve{fill:none;stroke:var(--accent);stroke-width:2.5}
+.graph .area{fill:var(--accent);opacity:.13}
+.graph .pt{fill:var(--surface2);stroke:var(--accent);stroke-width:1.5}
+.graph .pt.sel{fill:var(--accent)}
+.graph .ptn{fill:var(--on);font-size:9px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.graph .ptn.sel{fill:var(--on-accent)}
+/* band chips */
+.bands{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.bands::-webkit-scrollbar{display:none}
+.bchip{flex:0 0 auto;min-width:52px;padding:6px 8px;border-radius:var(--r-md);background:var(--surface2);text-align:center;line-height:1.2;border:1px solid transparent}
+.bchip b{display:block;font-size:13px}
+.bchip small{font-size:10.5px;color:var(--on2)}
+.bchip.on{background:var(--accent-soft);color:var(--on-accent-soft);border-color:var(--sel-border)}
+.bchip.on small{color:inherit;opacity:.85}
+/* segmented */
+.seg{display:flex;border:1px solid var(--outline);border-radius:var(--r-pill);overflow:hidden}
+.seg button{flex:1;padding:9px 4px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px}
+.seg button+button{border-left:1px solid var(--outline)}
+.seg button.on{background:var(--accent-soft);color:var(--on-accent-soft)}
+.seg button svg{width:16px;height:16px;fill:currentColor}
+/* horizontal slider */
+.hrow{display:grid;grid-template-columns:48px 30px 1fr 30px 66px;align-items:center;gap:4px;margin-top:12px}
+.hrow.dis{opacity:.35;pointer-events:none}
+.hlab{font-size:12.5px;color:var(--on2)}
+.hval{text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.stp{width:30px;height:30px;border-radius:50%;background:var(--surface2);font-size:17px;line-height:1}
+.htrack{position:relative;height:36px;touch-action:none;cursor:pointer}
+.htrack::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--trk);transform:translateY(-50%);background:var(--track);border-radius:var(--trk)}
+.hfill{position:absolute;top:50%;height:var(--trk);transform:translateY(-50%);background:var(--accent);border-radius:var(--trk)}
+.hthumb{position:absolute;top:50%;transform:translate(-50%,-50%)}
+/* vertical slider */
+.vgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
+.vcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.vval{font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;height:14px}
+.vtrack{position:relative;width:100%;height:190px;touch-action:none;cursor:pointer}
+.vtrack::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--trk);transform:translateX(-50%);background:var(--track);border-radius:var(--trk)}
+.vfill{position:absolute;left:50%;width:var(--trk);transform:translateX(-50%);background:var(--accent);border-radius:var(--trk)}
+.vthumb{position:absolute;left:50%;transform:translate(-50%,-50%)}
+.vcol.sel .vval{color:var(--accent)}
+.vlab{font-size:10.5px;font-weight:700;padding:4px 0;width:100%;border-radius:6px;background:var(--surface2);white-space:nowrap;letter-spacing:-.3px}
+.vcol.sel .vlab{background:var(--accent-soft);color:var(--on-accent-soft)}
+.vtype{font-size:9.5px;color:var(--on2);text-align:center;white-space:nowrap}
+/* filter cards */
+.fcard{display:flex;gap:10px;align-items:center;padding:11px;border-radius:var(--r-md);border:1px solid var(--outline);margin-top:8px;text-align:left;width:100%}
+.fcard.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--sel-glow)}
+.fcard .ft{flex:1;line-height:1.35}
+.fcard .ft b{font-size:13.5px;display:block}
+.fcard.on .ft b{color:var(--accent-strong)}
+.fcard .ft small{font-size:11.5px;color:var(--on2)}
+.fcard svg.w{width:64px;height:38px;flex:0 0 auto}
+.fcard svg.w path{fill:none;stroke:var(--accent);stroke-width:1.6}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--on2);flex:0 0 auto;display:grid;place-items:center}
+.fcard.on .radio{border-color:var(--accent)}
+.fcard.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.bal{display:flex;align-items:center;gap:8px}
+.bal .htrack{flex:1}
+.bal b{width:16px;text-align:center}
+.balv{text-align:center;font-size:13px;color:var(--on2);margin-top:2px}
+/* presets */
+.plist{display:flex;flex-direction:column}
+.pitem{display:flex;align-items:center;gap:12px;padding:10px 4px;border-radius:var(--r-md);text-align:left;width:100%}
+.pitem+.pitem{border-top:1px solid var(--grid)}
+.pitem .pi{flex:1}
+.pitem .pi b{font-size:14px;display:block}
+.pitem .pi small{font-size:11.5px;color:var(--on2)}
+.pitem svg.mini{width:70px;height:28px}
+.pitem svg.mini path{fill:none;stroke:var(--accent);stroke-width:1.6}
+.pitem.on .pi b{color:var(--accent-strong)}
+.pitem .ib svg{width:20px;height:20px}
+/* nav */
+.nav{display:flex;background:var(--nav);border-top:var(--nav-border);padding:8px 8px 6px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--on2)}
+.nav .ico{width:60px;height:32px;border-radius:16px;display:grid;place-items:center}
+.nav button.on{color:var(--nav-on)}
+.nav button.on .ico{background:var(--nav-ind)}
+/* sheet */
+.scrim{position:absolute;inset:0;background:#0007;display:flex;align-items:flex-end;z-index:5}
+.sheet{width:100%;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 18px 24px;border-top:var(--card-border)}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--on2);opacity:.5;margin:0 auto 12px}
+.sheet h3{font-size:16px;margin-bottom:12px;display:flex;align-items:center}
+.sheet h3 .ib{margin-left:auto}
+.mitem{display:flex;gap:14px;align-items:center;width:100%;padding:14px 6px;font-size:15px;text-align:left}
+.mitem svg{width:22px;height:22px;fill:currentColor}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;color:var(--on2)}
+.empty svg{width:72px;height:72px;fill:var(--accent);opacity:.8}
+.empty b{color:var(--on);font-size:17px}
+.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--on);color:var(--bg);padding:9px 16px;border-radius:var(--r-md);font-size:13px;z-index:6;white-space:nowrap;animation:fade 1.6s forwards}
+@keyframes fade{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
+/* ===== theme: official ===== */
+.t-official{--r-lg:12px;--r-md:8px;--r-pill:8px;--trk:4px;--card-border:1px solid #232c3a;--nav-border:1px solid #232c3a;--sel-glow:0 0 0 1px var(--accent),0 0 14px #1ec8f033}
+.t-official .hthumb,.t-official .vthumb{width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #1ec8f033,0 0 10px #1ec8f099}
+.t-official .top .name b{color:var(--accent);letter-spacing:.5px}
+.t-official .card h3::before{content:"";width:3px;height:14px;background:var(--accent);border-radius:2px}
+.t-official .seg button.on{background:var(--accent);color:var(--on-accent)}
+.t-official .nav .ico{height:28px}
+.t-official .nav button.on .ico{background:none}
+.t-official .nav button.on{text-shadow:0 0 10px #1ec8f088}
+.t-official .bchip{border-color:#2a3442}
+/* ===== theme: material ===== */
+.t-material{--r-lg:24px;--r-md:16px;--r-pill:999px;--trk:14px;--card-border:none;--nav-border:none;--sel-glow:none}
+.t-material .hthumb{width:4px;height:34px;border-radius:2px;background:var(--accent);box-shadow:0 0 0 4px var(--surface)}
+.t-material .vthumb{width:30px;height:4px;border-radius:2px;background:var(--accent);box-shadow:0 0 0 4px var(--surface)}
+.t-material .vtrack::before,.t-material .vfill{width:12px}
+.t-material .bchip{border-radius:12px}
+.t-material .fcard{border-color:transparent;background:var(--surface2)}
+.t-material .fcard.on{background:var(--accent-soft);border-color:transparent}
+.t-material .chip{background:var(--surface2);border-color:transparent}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="panel">
+    <h1>Black Pearl EQ デザインモック</h1>
+    <div class="ctl" id="c-view"><label>表示</label><div class="pseg">
+      <button data-v="single" class="on">1台（切替）</button><button data-v="compare">4パターン比較</button></div></div>
+    <div class="ctl" id="c-theme"><label>テーマ</label><div class="pseg">
+      <button data-v="official" class="on">公式サイト風</button><button data-v="material">Android標準風</button></div></div>
+    <div class="ctl" id="c-eq"><label>EQ操作方式</label><div class="pseg">
+      <button data-v="graph" class="on">A: グラフ＋詳細</button><button data-v="sliders">B: 10本スライダー</button></div></div>
+    <div class="ctl" id="c-seed"><label>壁紙カラー（Android標準風のみ）</label><div class="sw">
+      <button data-v="220" style="background:#4a6fb5" class="on"></button>
+      <button data-v="145" style="background:#4f8f5c"></button>
+      <button data-v="330" style="background:#b5577f"></button>
+      <button data-v="30" style="background:#b8783c"></button>
+      <span style="flex:1"></span>
+      <div class="pseg" id="c-dark" style="width:120px"><button data-v="light">ライト</button><button data-v="dark" class="on">ダーク</button></div>
+    </div></div>
+    <p class="note">モック内の操作はすべて動きます（グラフの点をドラッグ、スライダー、プリセット保存など）。下のログは、実機ならDACへ送るHIDコマンドを解析済みプロトコルで計算したものです。</p>
+    <div class="log" id="log"><span class="c">// HID送信ログ（Report ID 0x4B）</span>
+</div>
+  </aside>
+  <div class="stage" id="stage"></div>
+</div>
+<script>
+/* ================= DSP / protocol ================= */
+const FS = 96000;
+const TYPES = {1:'LS',2:'PK',3:'HS',4:'LP',5:'HP'};
+const TYPE_ORDER = [2,1,3,4,5];
+const DEF_F = [31,62,125,250,500,1000,2000,4000,8000,16000];
+function coeffs(b){
+  const A=Math.pow(10,b.g/40), w=2*Math.PI*b.f/FS, cs=Math.cos(w), sn=Math.sin(w), al=sn/(2*b.q);
+  let b0,b1,b2,a0,a1,a2;
+  if(b.t===2){b0=1+al*A;b1=-2*cs;b2=1-al*A;a0=1+al/A;a1=-2*cs;a2=1-al/A;}
+  else if(b.t===1){const s=2*Math.sqrt(A)*al;b0=A*((A+1)-(A-1)*cs+s);b1=2*A*((A-1)-(A+1)*cs);b2=A*((A+1)-(A-1)*cs-s);a0=(A+1)+(A-1)*cs+s;a1=-2*((A-1)+(A+1)*cs);a2=(A+1)+(A-1)*cs-s;}
+  else if(b.t===3){const s=2*Math.sqrt(A)*al;b0=A*((A+1)+(A-1)*cs+s);b1=-2*A*((A-1)+(A+1)*cs);b2=A*((A+1)+(A-1)*cs-s);a0=(A+1)-(A-1)*cs+s;a1=2*((A-1)-(A+1)*cs);a2=(A+1)-(A-1)*cs-s;}
+  else if(b.t===4){b0=(1-cs)/2;b1=1-cs;b2=(1-cs)/2;a0=1+al;a1=-2*cs;a2=1-al;}
+  else {b0=(1+cs)/2;b1=-(1+cs);b2=(1+cs)/2;a0=1+al;a1=-2*cs;a2=1-al;}
+  return [b0/a0,b1/a0,b2/a0,a1/a0,a2/a0];
+}
+function magDb(c,f){
+  const w=2*Math.PI*f/FS,c1=Math.cos(w),c2=Math.cos(2*w),s1=Math.sin(w),s2=Math.sin(2*w);
+  const nr=c[0]+c[1]*c1+c[2]*c2, ni=-(c[1]*s1+c[2]*s2), dr=1+c[3]*c1+c[4]*c2, di=-(c[3]*s1+c[4]*s2);
+  return 10*Math.log10((nr*nr+ni*ni)/(dr*dr+di*di));
+}
+function totalDb(bands,f){let s=0;for(const b of bands){if(b.t===2&&b.g===0)continue;s+=magDb(coeffs(b),f);}return s;}
+const i32=n=>{n=Math.max(-2147483648,Math.min(2147483647,Math.round(n)));return [n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];};
+const u16=n=>{n=Math.round(n)&0xffff;return [n&255,n>>8];};
+function bandCmd(i,b){
+  const c=coeffs(b), out=[1,9,0x18,0,i,0,0];
+  [c[0],c[1],c[2],-c[3],-c[4]].forEach(v=>out.push(...i32(v*1073741824)));
+  out.push(...u16(b.f),...u16(b.q*256),...u16(b.g*256),b.t,0,0);
+  return out;
+}
+const hex=a=>a.map(x=>x.toString(16).padStart(2,'0')).join(' ');
+const logEl=document.getElementById('log');
+function log(tag,label,bytes){
+  logEl.insertAdjacentHTML('beforeend',`<span class="c">// ${tag}${label}</span>\n${bytes?hex(bytes)+'\n':''}`);
+  logEl.scrollTop=logEl.scrollHeight;
+}
+
+/* ================= data ================= */
+const FILTERS=[
+ {n:'FAST-LL',d:'低遅延フィルタ。厚みと力強さのある暖かい音。ボーカルやスローテンポの曲に。',k:'min',s:1},
+ {n:'FAST-PC',d:'位相補償フィルタ。自然な音の再現。テンポの速い、激しい曲に。',k:'lin',s:1},
+ {n:'SLOW-LL',d:'緩やかな低遅延フィルタ。音場と解像感が向上。交響曲などに。',k:'min',s:2.4},
+ {n:'SLOW-PC',d:'緩やかな位相補償フィルタ。クリアで自然、モニター的な音。',k:'lin',s:2.4},
+ {n:'NON-OS',d:'非オーバーサンプリング。信号本来の特性をそのまま保持。',k:'nos',s:1},
+];
+const mk=(gs,extra={})=>DEF_F.map((f,i)=>({f,q:.75,g:gs[i]||0,t:2,...(extra[i]||{})}));
+const BUILTIN=[
+ {id:'flat',name:'Flat',desc:'すべて0 dB',bands:mk([])},
+ {id:'bass',name:'Bass Boost',desc:'低域を強調',bands:mk([0,0,0,0,0,0,0,0,0,0],{0:{t:1,f:80,q:.7,g:6}})},
+ {id:'vocal',name:'Vocal',desc:'中域を前に',bands:mk([-2,-1,0,1,2,3,2.5,1,0,-1])},
+ {id:'bright',name:'Bright',desc:'高域を明るく',bands:mk([0,0,0,0,0,0,1,2,0,0],{8:{t:3,f:6000,q:.7,g:4}})},
+ {id:'v',name:'V-Shape',desc:'ドンシャリ',bands:mk([5,4,2,0,-2,-2,0,2,4,4])},
+];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const loadUser=()=>{try{return JSON.parse(localStorage.getItem('bp_user')||'[]')}catch(e){return[]}};
+const saveUser=u=>localStorage.setItem('bp_user',JSON.stringify(u));
+function newState(){return {tab:'eq',sel:0,bands:clone(BUILTIN[0].bands),preset:'flat',dirty:false,filter:5,mode:1,gain:0,bal:0,conn:true,sheet:null,toast:null};}
+
+/* ================= icons ================= */
+const P={
+ eq:'M10 20h4V4h-4v16zm-6 0h4v-8H4v8zM16 9v11h4V9h-4z',
+ tune:'M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z',
+ lib:'M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z',
+ usb:'M15 7v4h1v2h-3V5h2l-3-4-3 4h2v8H8v-2.07c.7-.37 1.2-1.08 1.2-1.93 0-1.21-.99-2.2-2.2-2.2S4.8 7.79 4.8 9c0 .85.5 1.56 1.2 1.93V13c0 1.11.89 2 2 2h3v3.05c-.71.37-1.2 1.1-1.2 1.95 0 1.22.99 2.2 2.2 2.2s2.2-.98 2.2-2.2c0-.85-.49-1.58-1.2-1.95V15h3c1.11 0 2-.89 2-2v-2h1V7h-4z',
+ pow:'M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z',
+ more:'M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
+ save:'M17 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z',
+ reset:'M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z',
+ check:'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
+ close:'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
+ down:'M7 10l5 5 5-5z',
+ edit:'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z',
+ del:'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z',
+};
+const ic=(k)=>`<svg viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
+
+/* ================= theme ================= */
+function themeVars(o){
+  if(o.theme==='official') return {bg:'#11151c',surface:'#181e27',surface2:'#212935',on:'#e6edf5',on2:'#8693a5',accent:'#1ec8f0','accent-strong':'#4fd8f7','on-accent':'#04212b','accent-soft':'rgba(30,200,240,.13)','on-accent-soft':'#7fe3ff',outline:'#2a3646',grid:'#222b37',track:'#2c3644','sel-border':'#1ec8f0',nav:'#141920','nav-on':'#1ec8f0','nav-ind':'transparent'};
+  const h=o.seed;
+  if(o.dark) return {bg:`hsl(${h} 14% 8%)`,surface:`hsl(${h} 16% 12%)`,surface2:`hsl(${h} 15% 18%)`,on:`hsl(${h} 25% 92%)`,on2:`hsl(${h} 10% 68%)`,accent:`hsl(${h} 65% 78%)`,'accent-strong':`hsl(${h} 70% 82%)`,'on-accent':`hsl(${h} 60% 16%)`,'accent-soft':`hsl(${h} 30% 26%)`,'on-accent-soft':`hsl(${h} 70% 90%)`,outline:`hsl(${h} 8% 36%)`,grid:`hsl(${h} 10% 20%)`,track:`hsl(${h} 25% 25%)`,'sel-border':'transparent',nav:`hsl(${h} 16% 11%)`,'nav-on':`hsl(${h} 25% 92%)`,'nav-ind':`hsl(${h} 30% 28%)`};
+  return {bg:`hsl(${h} 35% 98%)`,surface:`hsl(${h} 35% 94.5%)`,surface2:`hsl(${h} 25% 89%)`,on:`hsl(${h} 20% 12%)`,on2:`hsl(${h} 10% 40%)`,accent:`hsl(${h} 50% 40%)`,'accent-strong':`hsl(${h} 55% 35%)`,'on-accent':'#fff','accent-soft':`hsl(${h} 60% 87%)`,'on-accent-soft':`hsl(${h} 60% 15%)`,outline:`hsl(${h} 10% 72%)`,grid:`hsl(${h} 15% 87%)`,track:`hsl(${h} 40% 84%)`,'sel-border':'transparent',nav:`hsl(${h} 30% 93%)`,'nav-on':`hsl(${h} 20% 12%)`,'nav-ind':`hsl(${h} 60% 85%)`};
+}
+
+/* ================= helpers ================= */
+const fmtF=f=>f>=1000?(+(f/1000).toFixed(f%1000?1:0))+'k':String(f);
+const fmtG=g=>(g>0?'+':'')+g.toFixed(1);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const MAP={
+  f:{to:r=>20*Math.pow(1000,r),from:v=>Math.log10(v/20)/3,round:v=>v<1000?Math.round(v):Math.round(v/10)*10,step:(v,d)=>v*Math.pow(2,d/12),fmt:v=>fmtF(v)+' Hz'},
+  q:{to:r=>0.1*Math.pow(100,r),from:v=>Math.log10(v/0.1)/2,round:v=>Math.round(v*100)/100,step:(v,d)=>v+d*0.05,fmt:v=>v.toFixed(2)},
+  g:{to:r=>-10+20*r,from:v=>(v+10)/20,round:v=>Math.round(v*10)/10,step:(v,d)=>v+d*0.5,fmt:v=>fmtG(v)+' dB',bi:true},
+  bal:{to:r=>-15+30*r,from:v=>(v+15)/30,round:v=>Math.round(v),step:(v,d)=>v+d,fmt:v=>String(v),bi:true},
+};
+const LIM={f:[20,20000],q:[0.1,10],g:[-10,10],bal:[-15,15]};
+function waveD(k,s){ // mini impulse response sketch
+  let d='';const W=64,H=38,mid=H/2;
+  for(let x=0;x<=W;x++){
+    let t,y;
+    if(k==='nos'){t=(x-30)/7;y=Math.exp(-t*t)*0.9-0.08*Math.exp(-(((x-44)/5)**2));}
+    else if(k==='lin'){t=(x-32)/(2.2*s);y=t===0?1:Math.sin(Math.PI*t)/(Math.PI*t);y*=Math.exp(-Math.abs(x-32)/(9*s));}
+    else{t=(x-12)/(2.2*s);y=x<12?Math.exp(-(((x-12)/3)**2)):(t===0?1:Math.sin(Math.PI*t)/(Math.PI*t))*Math.exp(-(x-12)/(10*s));}
+    d+=(x?'L':'M')+x+','+(mid-y*15).toFixed(1);
+  }
+  return d;
+}
+function miniCurve(bands){let d='';for(let i=0;i<=70;i++){const f=20*Math.pow(1000,i/70);const y=14-totalDb(bands,f)*1.1;d+=(i?'L':'M')+i+','+clamp(y,1,27).toFixed(1);}return d;}
+
+/* ================= App ================= */
+class App{
+  constructor(root,opts,tag,state){this.root=root;this.o=opts;this.tag=tag?`[${tag}] `:'';this.s=state||newState();this.drag=null;this.bind();this.render();}
+  setOpts(o){this.o=o;this.render();}
+  bind(){
+    const r=this.root;
+    r.addEventListener('pointerdown',e=>this.down(e));
+    r.addEventListener('pointermove',e=>{if(this.drag)this.move(e)});
+    r.addEventListener('pointerup',e=>this.up(e));
+    r.addEventListener('pointercancel',e=>this.up(e));
+    r.addEventListener('click',e=>this.click(e));
+  }
+  /* ---- sending (mock) ---- */
+  sendBand(i){
+    const b=this.s.bands[i];
+    log(this.tag,`バンド${i+1} ${TYPES[b.t]} ${b.f}Hz Q${b.q.toFixed(2)} ${fmtG(b.g)}dB`,bandCmd(i,b));
+    log(this.tag,'（実機では他9バンドも同時送信）→ 適用',[1,10,4,0,0,0xff,0xff]);
+  }
+  sendAll(label){this.s.bands.forEach((b,i)=>log(this.tag,i?`バンド${i+1}`:label+' バンド1',bandCmd(i,b)));log(this.tag,'適用',[1,10,4,0,0,0xff,0xff]);}
+  sendBal(){const v=this.s.bal;const L=v>0?-v:0,R=v<0?v:0;log(this.tag,`バランス ${v} → L${L}dB R${R}dB`,[1,0x16,4,0,0,L&255,0]);log(this.tag,'',[1,0x16,4,1,0,R&255,0]);}
+  toast(t){this.s.toast=t;clearTimeout(this._tt);this._tt=setTimeout(()=>{this.s.toast=null;this.render()},1600);}
+  markDirty(){this.s.dirty=true;}
+  /* ---- pointer ---- */
+  down(e){
+    const el=e.target.closest('[data-drag]');if(!el)return;
+    const k=el.dataset.drag;
+    if(k==='graph'){
+      const svg=el,rc=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
+      const x=(e.clientX-rc.left)/rc.width*vb.width,y=(e.clientY-rc.top)/rc.height*vb.height;
+      let best=-1,bd=1e9;this.s.bands.forEach((b,i)=>{const p=this.ptPos(b);const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i;}});
+      if(bd>36){return;}
+      this.s.sel=best;this.drag={k,sel:'svg[data-drag="graph"]',band:best};
+    }else if(k==='v'){const i=+el.dataset.band;this.s.sel=i;this.drag={k,sel:`[data-drag="v"][data-band="${i}"]`,band:i};}
+    else{this.drag={k,key:el.dataset.key,sel:`[data-drag="h"][data-key="${el.dataset.key}"]`};}
+    e.preventDefault();this.root.setPointerCapture(e.pointerId);this.drag.moved=false;this.move(e);
+  }
+  move(e){
+    const d=this.drag,el=this.root.querySelector(d.sel);if(!el)return;
+    const rc=el.getBoundingClientRect();d.moved=true;
+    if(d.k==='graph'){
+      const vb=el.viewBox.baseVal,G=this.G;
+      const x=(e.clientX-rc.left)/rc.width*vb.width,y=(e.clientY-rc.top)/rc.height*vb.height;
+      const b=this.s.bands[d.band];
+      b.f=MAP.f.round(clamp(20*Math.pow(1000,x/G.W),20,20000));
+      if(b.t<=3)b.g=clamp(Math.round((15-(y-G.T)/G.H*30)*10)/10,-10,10);
+    }else if(d.k==='v'){
+      const r=1-clamp((e.clientY-rc.top)/rc.height,0,1);
+      this.s.bands[d.band].g=Math.round((-10+20*r)*2)/2;
+    }else{
+      const r=clamp((e.clientX-rc.left)/rc.width,0,1),m=MAP[d.key];
+      const v=m.round(clamp(m.to(r),...LIM[d.key]));
+      if(d.key==='bal')this.s.bal=v;else this.s.bands[this.s.sel][d.key]=v;
+    }
+    if(d.k!=='h'||d.key!=='bal')this.markDirty();
+    this.render();
+  }
+  up(e){
+    const d=this.drag;if(!d)return;this.drag=null;
+    if(d.moved){this.noClick=true;setTimeout(()=>this.noClick=false,50);
+      if(d.key==='bal')this.sendBal();else this.sendBand(d.band??this.s.sel);}
+  }
+  /* ---- click actions ---- */
+  click(e){
+    if(this.noClick)return;
+    const el=e.target.closest('[data-act]');if(!el)return;
+    const s=this.s,a=el.dataset.act,arg=el.dataset.arg;
+    switch(a){
+      case 'tab':s.tab=arg;break;
+      case 'sel':s.sel=+arg;break;
+      case 'type':{const b=s.bands[s.sel];b.t=+arg;if(b.t>=4){b.g=0;b.q=.71;}this.markDirty();this.sendBand(s.sel);break;}
+      case 'step':{const [k,dir]=arg.split(':');const m=MAP[k];
+        if(k==='bal'){s.bal=clamp(m.round(m.step(s.bal,+dir)),...LIM.bal);this.sendBal();}
+        else{const b=s.bands[s.sel];b[k]=clamp(m.round(m.step(b[k],+dir)),...LIM[k]);this.markDirty();this.sendBand(s.sel);}break;}
+      case 'reset':s.bands=clone(BUILTIN[0].bands);s.preset='flat';s.dirty=false;this.sendAll('リセット');this.toast('フラットに戻しました');break;
+      case 'save':{const n=prompt('プリセット名',s.dirty?'My EQ':(this.findPreset(s.preset)?.name||'My EQ'));if(!n)return;
+        const u=loadUser();const id='u'+Date.now();u.push({id,name:n,desc:'マイプリセット',bands:clone(s.bands)});saveUser(u);s.preset=id;s.dirty=false;this.toast(`「${n}」を保存しました`);break;}
+      case 'apply':{const p=this.findPreset(arg);s.bands=clone(p.bands);s.preset=arg;s.dirty=false;this.sendAll(`プリセット「${p.name}」`);this.toast(`「${p.name}」を適用`);break;}
+      case 'pmenu':s.sheet={kind:'preset',id:arg};break;
+      case 'rename':{const u=loadUser(),p=u.find(x=>x.id===arg);const n=prompt('新しい名前',p.name);if(n){p.name=n;saveUser(u);}s.sheet=null;break;}
+      case 'delete':{saveUser(loadUser().filter(x=>x.id!==arg));if(s.preset===arg)s.preset=null;s.sheet=null;this.toast('削除しました');break;}
+      case 'filter':s.filter=+arg;log(this.tag,`DACフィルター ${FILTERS[s.filter-1].n}`,[1,0x11,1,s.filter]);break;
+      case 'mode':s.mode=+arg;log(this.tag,`動作モード ${s.mode?'Class-AB':'Class-H'}`,[1,0x1d,1,s.mode]);break;
+      case 'gain':s.gain=+arg;log(this.tag,`出力ゲイン ${s.gain?'High':'Low'}`,[1,0x19,1,s.gain]);break;
+      case 'sheet':s.sel=+arg;s.sheet={kind:'band'};break;
+      case 'close':s.sheet=null;break;
+      case 'conn':s.conn=!s.conn;if(s.conn){log(this.tag,'接続: 初期化 / 状態読み出し',[1,3,2,0,0]);log(this.tag,'',[0x80,0x0c]);log(this.tag,'',[0x80,0x11]);log(this.tag,'',[0x80,0x1d]);log(this.tag,'',[0x80,0x19]);}break;
+      case 'scrim':if(e.target===el)s.sheet=null;else return;break;
+    }
+    this.render();
+  }
+  findPreset(id){return BUILTIN.find(p=>p.id===id)||loadUser().find(p=>p.id===id);}
+  /* ---- render parts ---- */
+  get G(){return this._G;}
+  ptPos(b){const G=this._G;const x=Math.log10(b.f/20)/3*G.W;const db=b.t<=3?b.g:totalDb(this.s.bands,b.f);return [x,G.T+(15-clamp(db,-15,15))/30*G.H];}
+  graph(h,inter){
+    const W=334,T=8,H=h-T-18;this._G={W,T,H};
+    const gy=db=>T+(15-db)/30*H, fx=f=>Math.log10(f/20)/3*W;
+    let g='';
+    [20,50,100,200,500,1000,2000,5000,10000,20000].forEach(f=>{const x=fx(f);g+=`<line class="grid" x1="${x}" x2="${x}" y1="${T}" y2="${T+H}"/>`;if(f>20&&f<20000)g+=`<text x="${x}" y="${h-4}" text-anchor="middle">${fmtF(f)}</text>`;});
+    [-12,-6,6,12].forEach(db=>{g+=`<line class="grid" x1="0" x2="${W}" y1="${gy(db)}" y2="${gy(db)}"/><text x="3" y="${gy(db)-3}">${db>0?'+':''}${db}</text>`;});
+    g+=`<line class="zero" x1="0" x2="${W}" y1="${gy(0)}" y2="${gy(0)}"/>`;
+    let d='';const N=180;for(let i=0;i<=N;i++){const f=20*Math.pow(1000,i/N);d+=(i?'L':'M')+(i/N*W).toFixed(1)+','+gy(clamp(totalDb(this.s.bands,f),-15,15)).toFixed(1);}
+    g+=`<path class="area" d="${d}L${W},${gy(0)}L0,${gy(0)}Z"/><path class="curve" d="${d}"/>`;
+    this.s.bands.forEach((b,i)=>{const [x,y]=this.ptPos(b),sel=i===this.s.sel,r=inter?(sel?11:9):(sel?7:5);
+      g+=`<circle class="pt ${sel?'sel':''}" cx="${x}" cy="${y}" r="${r}"/>`;if(inter)g+=`<text class="ptn ${sel?'sel':''}" x="${x}" y="${y}">${i+1}</text>`;});
+    return `<svg class="graph" viewBox="0 0 ${W} ${h}" ${inter?'data-drag="graph"':''}>${g}</svg>`;
+  }
+  hs(key,label,val,dis){
+    const m=MAP[key],r=clamp(m.from(val),0,1)*100;
+    const fill=m.bi?`left:${Math.min(50,r)}%;width:${Math.abs(r-50)}%`:`left:0;width:${r}%`;
+    return `<div class="hrow ${dis?'dis':''}"><div class="hlab">${label}</div><button class="stp" data-act="step" data-arg="${key}:-1">−</button>
+      <div class="htrack" data-drag="h" data-key="${key}"><div class="hfill" style="${fill}"></div><div class="hthumb" style="left:${r}%"></div></div>
+      <button class="stp" data-act="step" data-arg="${key}:1">+</button><div class="hval">${m.fmt(val)}</div></div>`;
+  }
+  detail(){
+    const b=this.s.bands[this.s.sel];
+    return `<div class="seg">${TYPE_ORDER.map(t=>`<button class="${b.t===t?'on':''}" data-act="type" data-arg="${t}">${b.t===t?ic('check'):''}${TYPES[t]}</button>`).join('')}</div>
+      ${this.hs('f','周波数',b.f)}${this.hs('q','Q',b.q)}${this.hs('g','ゲイン',b.g,b.t>=4)}`;
+  }
+  presetBar(){
+    const p=this.findPreset(this.s.preset);const name=(p?p.name:'カスタム')+(this.s.dirty?'（編集中）':'');
+    return `<div class="row"><button class="chip" data-act="tab" data-arg="presets">${ic('lib')}${name}${ic('down')}</button><span style="flex:1"></span>
+      <button class="ib" data-act="reset" title="リセット">${ic('reset')}</button><button class="ib" data-act="save" title="保存">${ic('save')}</button></div>`;
+  }
+  eqScreen(){
+    const s=this.s;
+    if(this.o.eq==='graph'){
+      return `${this.presetBar()}
+      <div class="card">${this.graph(220,true)}<div style="font-size:11px;color:var(--on2);text-align:center;margin-top:4px">点をドラッグして周波数・ゲインを調整</div></div>
+      <div class="bands">${s.bands.map((b,i)=>`<button class="bchip ${i===s.sel?'on':''}" data-act="sel" data-arg="${i}"><b>${fmtF(b.f)}</b><small>${TYPES[b.t]} ${b.t<=3?fmtG(b.g):''}</small></button>`).join('')}</div>
+      <div class="card"><h3>バンド ${s.sel+1}<span class="sub">${TYPES[s.bands[s.sel].t]} · ${fmtF(s.bands[s.sel].f)}Hz</span></h3>${this.detail()}</div>`;
+    }
+    return `${this.presetBar()}
+      <div class="card" style="padding:10px 12px">${this.graph(150,false)}</div>
+      <div class="card"><h3>ゲイン<span class="sub">周波数ラベルをタップで詳細</span></h3>
+      <div class="vgrid">${s.bands.map((b,i)=>{const r=(1-(b.g+10)/20)*100;const top=Math.min(50,r),hh=Math.abs(r-50);
+        return `<div class="vcol ${i===s.sel?'sel':''}"><div class="vval">${b.t<=3?fmtG(b.g):'—'}</div>
+        <div class="vtrack" data-drag="v" data-band="${i}" style="${b.t>=4?'opacity:.3;pointer-events:none':''}"><div class="vfill" style="top:${top}%;height:${hh}%"></div><div class="vthumb" style="top:${r}%"></div></div>
+        <button class="vlab" data-act="sheet" data-arg="${i}">${fmtF(b.f)}</button><div class="vtype">${TYPES[b.t]}</div></div>`}).join('')}</div></div>`;
+  }
+  dacScreen(){
+    const s=this.s;const bl=s.bal===0?'中央':s.bal<0?`L寄り（R −${-s.bal} dB）`:`R寄り（L −${s.bal} dB）`;
+    return `<div class="card"><h3>DACデジタルフィルター</h3>${FILTERS.map((f,i)=>`<button class="fcard ${s.filter===i+1?'on':''}" data-act="filter" data-arg="${i+1}"><div class="radio"></div><div class="ft"><b>${f.n}</b><small>${f.d}</small></div><svg class="w" viewBox="0 0 64 38"><path d="${waveD(f.k,f.s)}"/></svg></button>`).join('')}</div>
+      <div class="card"><h3>DAC動作モード</h3><div class="seg"><button class="${s.mode===0?'on':''}" data-act="mode" data-arg="0">${s.mode===0?ic('check'):''}Class-H</button><button class="${s.mode===1?'on':''}" data-act="mode" data-arg="1">${s.mode===1?ic('check'):''}Class-AB</button></div></div>
+      <div class="card"><h3>出力ゲイン</h3><div class="seg"><button class="${s.gain===0?'on':''}" data-act="gain" data-arg="0">${s.gain===0?ic('check'):''}Low</button><button class="${s.gain===1?'on':''}" data-act="gain" data-arg="1">${s.gain===1?ic('check'):''}High</button></div></div>
+      <div class="card"><h3>左右バランス</h3><div class="bal"><b>L</b><button class="stp" data-act="step" data-arg="bal:-1">−</button><div class="htrack" data-drag="h" data-key="bal"><div class="hfill" style="left:${Math.min(50,(s.bal+15)/30*100)}%;width:${Math.abs((s.bal+15)/30*100-50)}%"></div><div class="hthumb" style="left:${(s.bal+15)/30*100}%"></div></div><button class="stp" data-act="step" data-arg="bal:1">+</button><b>R</b></div><div class="balv">${bl}</div></div>`;
+  }
+  presetsScreen(){
+    const s=this.s,u=loadUser();
+    const item=(p,user)=>`<div class="pitem ${s.preset===p.id?'on':''}"><button class="pi" style="text-align:left" data-act="apply" data-arg="${p.id}"><b>${p.name}${s.preset===p.id?' ✓':''}</b><small>${p.desc}</small></button>
+      <svg class="mini" viewBox="0 0 70 28"><path d="${miniCurve(p.bands)}"/></svg>${user?`<button class="ib" data-act="pmenu" data-arg="${p.id}">${ic('more')}</button>`:''}</div>`;
+    return `<button class="btn fill" data-act="save">${ic('save')}現在のEQを保存</button>
+      <div class="card"><h3>マイプリセット<span class="sub">${u.length}件</span></h3><div class="plist">${u.length?u.map(p=>item(p,true)).join(''):'<div style="font-size:13px;color:var(--on2);padding:8px 0">まだありません。EQを調整して保存してください。</div>'}</div></div>
+      <div class="card"><h3>内蔵プリセット</h3><div class="plist">${BUILTIN.map(p=>item(p,false)).join('')}</div></div>`;
+  }
+  sheet(){
+    const sh=this.s.sheet;if(!sh)return '';
+    if(sh.kind==='band'){const b=this.s.bands[this.s.sel];
+      return `<div class="scrim" data-act="scrim"><div class="sheet"><div class="grab"></div><h3>バンド ${this.s.sel+1} の詳細<button class="ib" data-act="close">${ic('close')}</button></h3>
+      <div class="bands" style="margin-bottom:12px">${this.s.bands.map((x,i)=>`<button class="bchip ${i===this.s.sel?'on':''}" data-act="sel" data-arg="${i}"><b>${fmtF(x.f)}</b></button>`).join('')}</div>${this.detail()}</div></div>`;}
+    const p=loadUser().find(x=>x.id===sh.id);
+    return `<div class="scrim" data-act="scrim"><div class="sheet"><div class="grab"></div><h3>${p.name}<button class="ib" data-act="close">${ic('close')}</button></h3>
+      <button class="mitem" data-act="apply" data-arg="${p.id}">${ic('check')}適用</button><button class="mitem" data-act="rename" data-arg="${p.id}">${ic('edit')}名前を変更</button><button class="mitem" data-act="delete" data-arg="${p.id}" style="color:#e5484d">${ic('del')}削除</button></div></div>`;
+  }
+  render(){
+    const s=this.s,o=this.o,v=themeVars(o);
+    const style=Object.entries(v).map(([k,x])=>`--${k}:${x}`).join(';');
+    let body;
+    if(!s.conn) body=`<div class="empty">${ic('usb')}<b>DACが接続されていません</b><div style="font-size:13px;line-height:1.6">Black Pearl を USB-C で接続すると<br>自動で認識します</div><button class="btn tonal" data-act="conn">接続をシミュレート</button></div>`;
+    else body=`<div class="content">${s.tab==='eq'?this.eqScreen():s.tab==='dac'?this.dacScreen():this.presetsScreen()}</div>`;
+    const nav=[['eq','EQ','eq'],['dac','DAC設定','tune'],['presets','プリセット','lib']].map(([k,l,i])=>`<button class="${s.tab===k?'on':''}" data-act="tab" data-arg="${k}"><span class="ico">${ic(i)}</span>${l}</button>`).join('');
+    const prevSc=this.root.querySelector('.content'),sc=prevSc&&this._lastTab===s.tab?prevSc.scrollTop:0;this._lastTab=s.tab;
+    this.root.innerHTML=`<div class="app t-${o.theme}" style="${style}">
+      <div class="sbar"><span>22:30</span><span>▾ ◢ ▮</span></div>
+      <div class="top"><span class="dot ${s.conn?'':'off'}"></span><div class="name"><b>TRN Black Pearl</b><small>${s.conn?'TE-C · FW 0.6 · 接続中':'未接続'}</small></div><button class="ib" data-act="conn" title="接続切替（モック）">${ic('pow')}</button></div>
+      ${body}${s.conn?`<nav class="nav">${nav}</nav>`:''}<div class="gbar"><i></i></div>
+      ${this.sheet()}${s.toast?`<div class="toast">${s.toast}</div>`:''}</div>`;
+    const nc=this.root.querySelector('.content');if(nc)nc.scrollTop=sc;
+  }
+}
+
+/* ================= page wiring ================= */
+const cfg={view:'single',theme:'official',eq:'graph',seed:220,dark:true};
+const stage=document.getElementById('stage');
+let apps=[],mainState=newState();
+function build(){
+  stage.innerHTML='';apps=[];
+  const list=cfg.view==='single'?[{theme:cfg.theme,eq:cfg.eq,cap:null}]:
+    [{theme:'official',eq:'graph',cap:'公式サイト風 × A: グラフ＋詳細',tag:'公式A'},{theme:'official',eq:'sliders',cap:'公式サイト風 × B: 10本スライダー',tag:'公式B'},
+     {theme:'material',eq:'graph',cap:'Android標準風 × A: グラフ＋詳細',tag:'標準A'},{theme:'material',eq:'sliders',cap:'Android標準風 × B: 10本スライダー',tag:'標準B'}];
+  list.forEach(x=>{
+    const w=document.createElement('div');w.className='pwrap';
+    w.innerHTML=(x.cap?`<div class="cap">${x.cap}</div>`:'')+`<div class="phone"><div class="phone-in"></div></div>`;
+    stage.appendChild(w);
+    apps.push(new App(w.querySelector('.phone-in'),{theme:x.theme,eq:x.eq,seed:cfg.seed,dark:cfg.dark},x.tag,cfg.view==='single'?mainState:null));
+  });
+  document.getElementById('c-theme').style.display=document.getElementById('c-eq').style.display=cfg.view==='single'?'':'none';
+}
+function refresh(){if(cfg.view==='single')apps[0].setOpts({theme:cfg.theme,eq:cfg.eq,seed:cfg.seed,dark:cfg.dark});else apps.forEach(a=>a.setOpts({...a.o,seed:cfg.seed,dark:cfg.dark}));}
+function seg(id,key,cb){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;el.querySelectorAll('button[data-v]').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v);});}
+seg('c-view','view',v=>{cfg.view=v;build();});
+seg('c-theme','theme',v=>{cfg.theme=v;refresh();});
+seg('c-eq','eq',v=>{cfg.eq=v;refresh();});
+document.querySelector('#c-seed .sw').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b||b.closest('#c-dark'))return;document.querySelectorAll('#c-seed .sw>button').forEach(x=>x.classList.toggle('on',x===b));cfg.seed=+b.dataset.v;refresh();});
+seg('c-dark','dark',v=>{cfg.dark=v==='dark';refresh();});
+build();
+</script>
+</body>
+</html>
