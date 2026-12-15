@@ -85,6 +85,7 @@ import com.blackpearl.eq.ui.MainViewModel
 import com.blackpearl.eq.ui.PresetsScreen
 import com.blackpearl.eq.ui.ProtrudingBottomBar
 import com.blackpearl.eq.ui.SettingsScreen
+import com.blackpearl.eq.ui.SplashOverlay
 import com.blackpearl.eq.ui.TopScreen
 import com.blackpearl.eq.ui.theme.BlackPearlTheme
 
@@ -136,7 +137,7 @@ private fun BlackPearlApp(
     var showSplash by remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
-        delay(1500)
+        delay(1550)
         showSplash = false
     }
 
@@ -308,99 +309,10 @@ private fun BlackPearlApp(
     AnimatedVisibility(
         visible = showSplash,
         enter = fadeIn(tween(1)),
-        exit = fadeOut(tween(400))
+        exit = fadeOut(tween(durationMillis = 700, easing = FastOutSlowInEasing))
     ) {
         SplashOverlay()
     }
-    }
-}
-
-@Composable
-private fun SplashOverlay() {
-    val progress = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        progress.animateTo(
-            targetValue = 1f,
-            animationSpec = tween(durationMillis = 1450, easing = FastOutSlowInEasing)
-        )
-    }
-    val p = progress.value
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black),
-        contentAlignment = Alignment.Center
-    ) {
-        // Concentric expanding ripples
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val center = Offset(size.width / 2f, size.height / 2f)
-            val maxRadius = size.minDimension * 0.62f
-            val baseRadius = 38.dp.toPx()
-
-            val rippleStarts = floatArrayOf(0.0f, 0.22f, 0.44f)
-            for (start in rippleStarts) {
-                val local = ((p - start) / (1f - start)).coerceIn(0f, 1f)
-                if (local > 0f && local < 1f) {
-                    val eased = 1f - (1f - local) * (1f - local)
-                    val radius = baseRadius + (maxRadius - baseRadius) * eased
-                    val alpha = (1f - local) * (1f - local) * 0.55f
-                    val strokeW = (2.6f - 1.6f * local).dp.toPx()
-                    drawCircle(
-                        color = Color.White.copy(alpha = alpha),
-                        radius = radius,
-                        center = center,
-                        style = Stroke(width = strokeW)
-                    )
-                }
-            }
-        }
-
-        // Center logo (3-bar EQ mark matching app icon)
-        val logoScale = 0.86f + 0.14f * (p * 2.5f).coerceAtMost(1f)
-        val logoAlpha = (p * 4f).coerceIn(0f, 1f)
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.graphicsLayer(
-                scaleX = logoScale,
-                scaleY = logoScale,
-                alpha = logoAlpha
-            )
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(84.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFF141418)),
-                contentAlignment = Alignment.Center
-            ) {
-                Canvas(modifier = Modifier.size(38.dp)) {
-                    val barW = size.width * 0.20f
-                    val gap = size.width * 0.20f
-                    val heights = floatArrayOf(0.56f, 0.92f, 0.44f)
-                    val totalW = barW * 3 + gap * 2
-                    val startX = (size.width - totalW) / 2f
-                    for (i in 0..2) {
-                        val h = size.height * heights[i]
-                        val x = startX + i * (barW + gap)
-                        drawRoundRect(
-                            color = Color.White,
-                            topLeft = Offset(x, size.height - h),
-                            size = Size(barW, h),
-                            cornerRadius = CornerRadius(barW / 2f, barW / 2f)
-                        )
-                    }
-                }
-            }
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                text = "Black Pearl",
-                color = Color.White.copy(alpha = 0.9f),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 1.5.sp
-            )
-        }
     }
 }
 
