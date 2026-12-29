@@ -73,6 +73,10 @@ Download the latest APK from the [Releases](https://github.com/YutoNiki/pearl-pe
   - Amp architecture (`Class-H` / `Class-AB`), output gain (`Low` / `High`), and L/R channel balance (`-15` to `+15 dB`)
 - **Preset Management**
   - 5 built-in presets plus custom user preset creation, renaming, and deletion
+- **Hardware M-Button & Background Control**
+  - Customizable actions for **Single Press**, **Double Press**, **Triple Press**, and **Long Press** (Play/Pause, Next/Previous Track, Toggle EQ ON/BYPASS, Next Preset, Volume Up/Down, or None)
+  - Optional lightweight background service (`connectedDevice` foreground service) so the M button works even with the screen off or in other apps, automatically stopping on USB disconnect
+  - Toggleable **Auto-launch on USB connect** while preserving Android's persistent USB permission
 - **Settings & Personalization**
   - Dark / Light / System theme
   - Bronze, Monochrome, and Dynamic Color (Material You) accent palettes

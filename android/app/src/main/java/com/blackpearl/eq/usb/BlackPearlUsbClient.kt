@@ -49,15 +49,25 @@ data class DeviceReadback(
     val rightAtten: Int? = null
 )
 
+enum class HidButtonEvent {
+    VOLUME_UP,
+    VOLUME_DOWN,
+    M_PRESS,
+    M_RELEASE,
+    VOICE_COMMAND
+}
+
 class BlackPearlUsbClient(
     private val context: Context,
-    private val onReadback: (DeviceReadback) -> Unit
+    private val onReadback: (DeviceReadback) -> Unit,
+    private val onButtonEvent: (HidButtonEvent) -> Unit = {}
 ) {
     companion object {
         const val WALKPLAY_VID = 0x3302
         const val BLACK_PEARL_PID = 0x43E8
         private const val ACTION_USB_PERMISSION = "com.blackpearl.eq.USB_PERMISSION"
         private const val REPORT_SIZE = 64
+        private const val HID_REPORT_ID_BUTTON: Byte = 0x03
         private const val HID_REQ_SET_REPORT = 0x09
         private const val HID_REPORT_TYPE_OUTPUT = 0x02
     }
@@ -76,6 +86,7 @@ class BlackPearlUsbClient(
     private var epOut: UsbEndpoint? = null
     private var readerJob: Job? = null
     private var receiversRegistered = false
+    private var lastButtonMask = 0
 
     private val permissionReceiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) {
@@ -262,6 +273,7 @@ class BlackPearlUsbClient(
         epIn = null
         epOut = null
         activeDevice = null
+        lastButtonMask = 0
         if (conn != null) {
             if (iface != null) runCatching { conn.releaseInterface(iface) }
             runCatching { conn.close() }
@@ -285,6 +297,22 @@ class BlackPearlUsbClient(
     }
 
     private fun handleInputReport(raw: ByteArray, length: Int) {
+        // HID Consumer Control button report: Report ID 0x03, 2 bytes [0x03, bitmask]
+        // bit 0 (0x01) = Vol+, bit 1 (0x02) = Vol-, bit 2 (0x04) = M/PlayPause, bit 3 (0x08) = Voice
+        if (length >= 2 && raw[0] == HID_REPORT_ID_BUTTON) {
+            val mask = raw[1].toInt() and 0xFF
+            val prev = lastButtonMask
+            lastButtonMask = mask
+            val pressed = mask and prev.inv()
+            val released = prev and mask.inv()
+            if ((pressed and 0x01) != 0) onButtonEvent(HidButtonEvent.VOLUME_UP)
+            if ((pressed and 0x02) != 0) onButtonEvent(HidButtonEvent.VOLUME_DOWN)
+            if ((pressed and 0x04) != 0) onButtonEvent(HidButtonEvent.M_PRESS)
+            if ((released and 0x04) != 0) onButtonEvent(HidButtonEvent.M_RELEASE)
+            if ((pressed and 0x08) != 0) onButtonEvent(HidButtonEvent.VOICE_COMMAND)
+            return
+        }
+
         if (length < 4) return
         // First byte may be Report ID 0x4B (75)
         val offset = if (raw[0] == BiquadCalculator.REPORT_ID) 1 else 0

@@ -293,7 +293,10 @@ private fun BlackPearlApp(
                                 ui = ui,
                                 onSelectThemeMode = { vm.setThemeMode(it) },
                                 onSelectColorPalette = { vm.setColorPalette(it) },
-                                onSelectLanguage = { vm.setLanguage(it) }
+                                onSelectLanguage = { vm.setLanguage(it) },
+                                onToggleAutoLaunchOnUsb = { vm.setAutoLaunchOnUsb(it) },
+                                onToggleBackgroundButton = { vm.setBackgroundButtonEnabled(it) },
+                                onSelectMButtonAction = { g, a -> vm.setMButtonAction(g, a) }
                             )
                         }
                     }

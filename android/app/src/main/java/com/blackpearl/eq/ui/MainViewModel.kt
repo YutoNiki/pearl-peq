@@ -3,13 +3,16 @@ package com.blackpearl.eq.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.blackpearl.eq.PearlApplication
 import com.blackpearl.eq.audio.AudioPlaybackInfo
 import com.blackpearl.eq.audio.AudioPlaybackMonitor
 import com.blackpearl.eq.audio.NowPlayingInfo
 import com.blackpearl.eq.audio.NowPlayingTracker
 import com.blackpearl.eq.data.AppLanguage
-import com.blackpearl.eq.data.AppPreferences
 import com.blackpearl.eq.data.ColorPalette
+import com.blackpearl.eq.data.MButtonAction
+import com.blackpearl.eq.data.MButtonConfig
+import com.blackpearl.eq.data.MButtonGesture
 import com.blackpearl.eq.data.ThemeMode
 import com.blackpearl.eq.dsp.DacFilter
 import com.blackpearl.eq.dsp.DacWorkMode
@@ -18,9 +21,7 @@ import com.blackpearl.eq.dsp.EqBand
 import com.blackpearl.eq.dsp.EqPreset
 import com.blackpearl.eq.dsp.FilterType
 import com.blackpearl.eq.dsp.OutputGainMode
-import com.blackpearl.eq.usb.BlackPearlUsbClient
 import com.blackpearl.eq.usb.UsbDeviceState
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,10 +31,10 @@ import kotlinx.coroutines.launch
 
 enum class AppTab(val label: String, val visualIndex: Int) {
     EQ("EQ", 0),
-    PRESETS("プリセット", 1),
+    PRESETS("Presets", 1),
     TOP("Top", 2),
-    DAC("DAC設定", 3),
-    SETTINGS("設定", 4)
+    DAC("DAC", 3),
+    SETTINGS("Settings", 4)
 }
 
 data class MainUiState(
@@ -54,6 +55,9 @@ data class MainUiState(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val colorPalette: ColorPalette = ColorPalette.BRONZE,
     val language: AppLanguage = AppLanguage.JA,
+    val autoLaunchOnUsb: Boolean = true,
+    val backgroundButtonEnabled: Boolean = true,
+    val mButtonConfig: MButtonConfig = MButtonConfig(),
     val snackbarMessage: String? = null
 ) {
     val isActive: Boolean get() = usb.isConnected
@@ -67,56 +71,51 @@ data class MainUiState(
 }
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
-    private val prefs = AppPreferences(application)
+    private val dac = (application as PearlApplication).dacController
+    private val prefs = dac.prefs
 
     private val _ui = MutableStateFlow(
         MainUiState(
-            userPresets = prefs.loadUserPresets(),
+            userPresets = dac.state.value.userPresets,
             themeMode = prefs.loadThemeMode(),
             colorPalette = prefs.loadColorPalette(),
-            language = prefs.loadLanguage()
+            language = prefs.loadLanguage(),
+            autoLaunchOnUsb = prefs.loadAutoLaunchOnUsb(),
+            backgroundButtonEnabled = dac.state.value.backgroundButtonEnabled,
+            mButtonConfig = dac.state.value.mButtonConfig
         )
     )
     val ui: StateFlow<MainUiState> = _ui.asStateFlow()
 
-    private var eqSendJob: Job? = null
-    private var balanceSendJob: Job? = null
-    private var lastLeftAtten = 0
-    private var lastRightAtten = 0
-
     private val audioMonitor = AudioPlaybackMonitor(application)
     private val nowPlayingTracker = NowPlayingTracker(application)
 
-    private val usbClient = BlackPearlUsbClient(application) { rb ->
-        _ui.update { cur ->
-            var bal = cur.balance
-            if (rb.leftAtten != null || rb.rightAtten != null) {
-                if (rb.leftAtten != null) lastLeftAtten = rb.leftAtten
-                if (rb.rightAtten != null) lastRightAtten = rb.rightAtten
-                bal = when {
-                    lastLeftAtten < 0 -> (-lastLeftAtten).coerceIn(-15, 15)
-                    lastRightAtten < 0 -> lastRightAtten.coerceIn(-15, 15)
-                    else -> 0
-                }
-            }
-            cur.copy(
-                dacFilter = rb.filter ?: cur.dacFilter,
-                workMode = rb.workMode ?: cur.workMode,
-                gainMode = rb.gainMode ?: cur.gainMode,
-                balance = bal
-            )
-        }
-    }
-
     init {
-        viewModelScope.launch {
-            usbClient.state.collect { usbState ->
-                _ui.update { cur -> cur.copy(usb = usbState) }
-            }
-        }
-        usbClient.start()
+        dac.ensureConnected()
         audioMonitor.start()
         nowPlayingTracker.start()
+
+        viewModelScope.launch {
+            dac.state.collect { hw ->
+                _ui.update { cur ->
+                    cur.copy(
+                        bands = hw.bands,
+                        eqEnabled = hw.eqEnabled,
+                        selectedBand = hw.selectedBand,
+                        activePresetId = hw.activePresetId,
+                        isDirty = hw.isDirty,
+                        userPresets = hw.userPresets,
+                        dacFilter = hw.dacFilter,
+                        workMode = hw.workMode,
+                        gainMode = hw.gainMode,
+                        balance = hw.balance,
+                        usb = hw.usb,
+                        backgroundButtonEnabled = hw.backgroundButtonEnabled,
+                        mButtonConfig = hw.mButtonConfig
+                    )
+                }
+            }
+        }
         viewModelScope.launch {
             audioMonitor.info.collect { audioInfo ->
                 _ui.update { it.copy(audio = audioInfo) }
@@ -138,7 +137,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     override fun onCleared() {
         nowPlayingTracker.stop()
         audioMonitor.stop()
-        usbClient.stop()
+        // Keep dacController alive if background M-button service is active
+        if (!_ui.value.backgroundButtonEnabled) {
+            dac.disconnectDevice()
+        }
         super.onCleared()
     }
 
@@ -152,12 +154,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun skipToPrevious() = nowPlayingTracker.skipToPrevious()
     fun seekTo(positionMs: Long) = nowPlayingTracker.seekTo(positionMs)
 
-    fun rescanUsb() {
-        usbClient.scanAndConnect()
-    }
+    fun rescanUsb() = dac.ensureConnected()
 
     fun disconnectDevice() {
-        usbClient.disconnect()
+        dac.disconnectDevice()
         _ui.update { it.copy(snackbarMessage = it.strings.snackDisconnected) }
     }
 
@@ -165,135 +165,45 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _ui.update { it.copy(tab = tab) }
     }
 
-    fun selectBand(index: Int) {
-        _ui.update { it.copy(selectedBand = index.coerceIn(0, 9)) }
-    }
+    fun selectBand(index: Int) = dac.selectBand(index)
 
-    fun toggleEqEnabled() {
-        val next = !_ui.value.eqEnabled
-        _ui.update { it.copy(eqEnabled = next) }
-        val toSend = if (next) _ui.value.bands else DefaultEq.flatBands()
-        scheduleSendBands(toSend, immediate = true)
-    }
+    fun toggleEqEnabled() = dac.toggleEqEnabled()
 
-    fun updateBand(index: Int, transform: (EqBand) -> EqBand, immediate: Boolean = false) {
-        val idx = index.coerceIn(0, 9)
-        var updatedBands: List<EqBand> = emptyList()
-        _ui.update { cur ->
-            val list = cur.bands.toMutableList()
-            list[idx] = transform(list[idx])
-            updatedBands = list
-            cur.copy(bands = list, eqEnabled = true, selectedBand = idx, isDirty = true)
-        }
-        scheduleSendBands(updatedBands, immediate)
-    }
+    fun updateBand(index: Int, transform: (EqBand) -> EqBand, immediate: Boolean = false) =
+        dac.updateBand(index, transform, immediate)
 
-    fun updateBandType(index: Int, type: FilterType) {
-        updateBand(
-            index = index,
-            transform = { b ->
-                if (!type.hasGain) b.copy(type = type, gainDb = 0f, q = 0.71f)
-                else b.copy(type = type)
-            },
-            immediate = true
-        )
-    }
+    fun updateBandType(index: Int, type: FilterType) = dac.updateBandType(index, type)
 
     fun resetEq() {
-        val flat = DefaultEq.flatBands()
-        _ui.update {
-            it.copy(
-                bands = flat,
-                eqEnabled = true,
-                activePresetId = "flat",
-                isDirty = false,
-                snackbarMessage = it.strings.snackFlat
-            )
-        }
-        scheduleSendBands(flat, immediate = true)
+        dac.resetEq()
+        _ui.update { it.copy(snackbarMessage = it.strings.snackFlat) }
     }
 
     fun applyPreset(preset: EqPreset) {
-        _ui.update {
-            it.copy(
-                bands = preset.bands,
-                eqEnabled = true,
-                activePresetId = preset.id,
-                isDirty = false,
-                snackbarMessage = it.strings.snackApplied(preset.name)
-            )
-        }
-        scheduleSendBands(preset.bands, immediate = true)
+        dac.applyPreset(preset)
+        _ui.update { it.copy(snackbarMessage = it.strings.snackApplied(preset.name)) }
     }
 
     fun saveCurrentAsPreset(name: String) {
-        val trimmed = name.trim()
-        if (trimmed.isEmpty()) return
-        val newPreset = EqPreset(
-            id = "u_${System.currentTimeMillis()}",
-            name = trimmed,
-            description = "",
-            bands = _ui.value.bands,
-            isBuiltIn = false
-        )
-        val updated = _ui.value.userPresets + newPreset
-        prefs.saveUserPresets(updated)
-        _ui.update {
-            it.copy(
-                userPresets = updated,
-                activePresetId = newPreset.id,
-                isDirty = false,
-                snackbarMessage = it.strings.snackSaved(trimmed)
-            )
+        if (dac.saveCurrentAsPreset(name)) {
+            _ui.update { it.copy(snackbarMessage = it.strings.snackSaved(name.trim())) }
         }
     }
 
-    fun renamePreset(id: String, newName: String) {
-        val trimmed = newName.trim()
-        if (trimmed.isEmpty()) return
-        val updated = _ui.value.userPresets.map {
-            if (it.id == id) it.copy(name = trimmed) else it
-        }
-        prefs.saveUserPresets(updated)
-        _ui.update { it.copy(userPresets = updated) }
-    }
+    fun renamePreset(id: String, newName: String) = dac.renamePreset(id, newName)
 
     fun deletePreset(id: String) {
-        val updated = _ui.value.userPresets.filterNot { it.id == id }
-        prefs.saveUserPresets(updated)
-        _ui.update {
-            it.copy(
-                userPresets = updated,
-                activePresetId = if (it.activePresetId == id) null else it.activePresetId,
-                snackbarMessage = it.strings.snackDeleted
-            )
-        }
+        dac.deletePreset(id)
+        _ui.update { it.copy(snackbarMessage = it.strings.snackDeleted) }
     }
 
-    fun setDacFilter(filter: DacFilter) {
-        _ui.update { it.copy(dacFilter = filter) }
-        viewModelScope.launch { usbClient.sendFilter(filter) }
-    }
+    fun setDacFilter(filter: DacFilter) = dac.setDacFilter(filter)
 
-    fun setWorkMode(mode: DacWorkMode) {
-        _ui.update { it.copy(workMode = mode) }
-        viewModelScope.launch { usbClient.sendWorkMode(mode) }
-    }
+    fun setWorkMode(mode: DacWorkMode) = dac.setWorkMode(mode)
 
-    fun setGainMode(gain: OutputGainMode) {
-        _ui.update { it.copy(gainMode = gain) }
-        viewModelScope.launch { usbClient.sendGain(gain) }
-    }
+    fun setGainMode(gain: OutputGainMode) = dac.setGainMode(gain)
 
-    fun setBalance(balance: Int, immediate: Boolean = false) {
-        val clamped = balance.coerceIn(-15, 15)
-        _ui.update { it.copy(balance = clamped) }
-        balanceSendJob?.cancel()
-        balanceSendJob = viewModelScope.launch {
-            if (!immediate) delay(60)
-            usbClient.sendBalance(clamped)
-        }
-    }
+    fun setBalance(balance: Int, immediate: Boolean = false) = dac.setBalance(balance, immediate)
 
     fun setThemeMode(mode: ThemeMode) {
         prefs.saveThemeMode(mode)
@@ -310,15 +220,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _ui.update { it.copy(language = lang) }
     }
 
-    fun clearSnackbar() {
-        _ui.update { it.copy(snackbarMessage = null) }
+    fun setAutoLaunchOnUsb(enabled: Boolean) {
+        prefs.saveAutoLaunchOnUsb(enabled)
+        _ui.update { it.copy(autoLaunchOnUsb = enabled) }
     }
 
-    private fun scheduleSendBands(bands: List<EqBand>, immediate: Boolean) {
-        eqSendJob?.cancel()
-        eqSendJob = viewModelScope.launch {
-            if (!immediate) delay(80)
-            usbClient.sendAllBands(bands)
-        }
+    fun setBackgroundButtonEnabled(enabled: Boolean) = dac.setBackgroundButtonEnabled(enabled)
+
+    fun setMButtonAction(gesture: MButtonGesture, action: MButtonAction) =
+        dac.setMButtonAction(gesture, action)
+
+    fun clearSnackbar() {
+        _ui.update { it.copy(snackbarMessage = null) }
     }
 }

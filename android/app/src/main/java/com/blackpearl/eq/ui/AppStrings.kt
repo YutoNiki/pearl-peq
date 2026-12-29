@@ -1,6 +1,8 @@
 package com.blackpearl.eq.ui
 
 import com.blackpearl.eq.data.AppLanguage
+import com.blackpearl.eq.data.MButtonAction
+import com.blackpearl.eq.data.MButtonGesture
 import com.blackpearl.eq.dsp.DacFilter
 
 data class AppStrings(
@@ -47,6 +49,14 @@ data class AppStrings(
     val accentMono: String,
     val accentDynamic: String,
     val languageSection: String,
+    val usbSection: String,
+    val autoLaunchLabel: String,
+    val autoLaunchDesc: String,
+    val bgButtonLabel: String,
+    val bgButtonDesc: String,
+    val mButtonSection: String,
+    val mGestureLabel: (MButtonGesture) -> String,
+    val mActionLabel: (MButtonAction) -> String,
     val aboutSection: String,
     val aboutDisclaimer: String,
     val noDacTitle: String,
@@ -114,8 +124,34 @@ fun stringsFor(lang: AppLanguage): AppStrings = when (lang) {
         accentMono = "モノクロ",
         accentDynamic = "端末色",
         languageSection = "言語 / LANGUAGE",
+        usbSection = "USB 接続",
+        autoLaunchLabel = "機器接続時に自動起動",
+        autoLaunchDesc = "DAC を USB-C で接続したときに自動でアプリを開く",
+        bgButtonLabel = "バックグラウンドで M ボタン有効",
+        bgButtonDesc = "画面オフや他アプリ使用中も M ボタン操作を受け付ける",
+        mButtonSection = "M ボタン割り当て",
+        mGestureLabel = { g ->
+            when (g) {
+                MButtonGesture.SINGLE -> "1 回押し"
+                MButtonGesture.DOUBLE -> "2 回押し"
+                MButtonGesture.TRIPLE -> "3 回押し"
+                MButtonGesture.LONG -> "長押し"
+            }
+        },
+        mActionLabel = { a ->
+            when (a) {
+                MButtonAction.PLAY_PAUSE -> "再生 / 一時停止"
+                MButtonAction.NEXT_TRACK -> "次の曲"
+                MButtonAction.PREV_TRACK -> "前の曲"
+                MButtonAction.TOGGLE_EQ -> "EQ ON / BYPASS 切替"
+                MButtonAction.NEXT_PRESET -> "次のプリセットへ切替"
+                MButtonAction.VOLUME_UP -> "音量を上げる"
+                MButtonAction.VOLUME_DOWN -> "音量を下げる"
+                MButtonAction.NONE -> "なし"
+            }
+        },
         aboutSection = "ABOUT",
-        aboutDisclaimer = "PearlPEQ v1.0.1（非公式オープンソースアプリ）\nTRN および Walkplay とは一切関係ありません。本アプリの利用は自己責任でお願いします。",
+        aboutDisclaimer = "PearlPEQ v1.1.0（非公式オープンソースアプリ）\nTRN および Walkplay とは一切関係ありません。本アプリの利用は自己責任でお願いします。",
         noDacTitle = "DAC未接続",
         noDacDesc = "TRN Black Pearl を USB-C で接続すると自動で認識します",
         rescanUsb = "USBデバイスを再検索",
@@ -197,8 +233,34 @@ fun stringsFor(lang: AppLanguage): AppStrings = when (lang) {
         accentMono = "Mono",
         accentDynamic = "Dynamic",
         languageSection = "LANGUAGE / 言語",
+        usbSection = "USB CONNECTION",
+        autoLaunchLabel = "Auto-launch on USB connect",
+        autoLaunchDesc = "Automatically open app when the DAC is plugged in",
+        bgButtonLabel = "Background M-button control",
+        bgButtonDesc = "Keep M-button active while screen is off or in background",
+        mButtonSection = "M BUTTON",
+        mGestureLabel = { g ->
+            when (g) {
+                MButtonGesture.SINGLE -> "Single Press"
+                MButtonGesture.DOUBLE -> "Double Press"
+                MButtonGesture.TRIPLE -> "Triple Press"
+                MButtonGesture.LONG -> "Long Press"
+            }
+        },
+        mActionLabel = { a ->
+            when (a) {
+                MButtonAction.PLAY_PAUSE -> "Play / Pause"
+                MButtonAction.NEXT_TRACK -> "Next Track"
+                MButtonAction.PREV_TRACK -> "Previous Track"
+                MButtonAction.TOGGLE_EQ -> "Toggle EQ (ON / BYPASS)"
+                MButtonAction.NEXT_PRESET -> "Next Preset"
+                MButtonAction.VOLUME_UP -> "Volume Up"
+                MButtonAction.VOLUME_DOWN -> "Volume Down"
+                MButtonAction.NONE -> "None"
+            }
+        },
         aboutSection = "ABOUT",
-        aboutDisclaimer = "PearlPEQ v1.0.1 (Unofficial Open-Source App)\nNot affiliated with or endorsed by TRN or Walkplay. Provided AS IS without warranty.",
+        aboutDisclaimer = "PearlPEQ v1.1.0 (Unofficial Open-Source App)\nNot affiliated with or endorsed by TRN or Walkplay. Provided AS IS without warranty.",
         noDacTitle = "No DAC Connected",
         noDacDesc = "Connect TRN Black Pearl via USB-C to detect automatically",
         rescanUsb = "Rescan USB",

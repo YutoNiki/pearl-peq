@@ -54,6 +54,34 @@ class AppPreferences(context: Context) {
         prefs.edit().putString("app_language", lang.name).apply()
     }
 
+    fun loadAutoLaunchOnUsb(): Boolean = prefs.getBoolean("auto_launch_on_usb", true)
+
+    fun saveAutoLaunchOnUsb(enabled: Boolean) {
+        prefs.edit().putBoolean("auto_launch_on_usb", enabled).apply()
+    }
+
+    fun loadBackgroundButtonEnabled(): Boolean = prefs.getBoolean("bg_button_enabled", true)
+
+    fun saveBackgroundButtonEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("bg_button_enabled", enabled).apply()
+    }
+
+    fun loadMButtonConfig(): MButtonConfig = MButtonConfig(
+        single = MButtonAction.fromName(prefs.getString("m_btn_single", null), MButtonAction.PLAY_PAUSE),
+        double = MButtonAction.fromName(prefs.getString("m_btn_double", null), MButtonAction.NEXT_TRACK),
+        triple = MButtonAction.fromName(prefs.getString("m_btn_triple", null), MButtonAction.PREV_TRACK),
+        longPress = MButtonAction.fromName(prefs.getString("m_btn_long", null), MButtonAction.TOGGLE_EQ)
+    )
+
+    fun saveMButtonConfig(config: MButtonConfig) {
+        prefs.edit()
+            .putString("m_btn_single", config.single.name)
+            .putString("m_btn_double", config.double.name)
+            .putString("m_btn_triple", config.triple.name)
+            .putString("m_btn_long", config.longPress.name)
+            .apply()
+    }
+
     fun loadUserPresets(): List<EqPreset> {
         val raw = prefs.getString("user_presets", null) ?: return emptyList()
         return runCatching {
